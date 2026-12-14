@@ -1,0 +1,53 @@
+name: Bug report
+description: Something in the boilerplate does not work as documented.
+title: "fix: "
+labels: ["type: fix"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: What is wrong, in one or two sentences.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      description: Minimal steps, starting from a fresh project created from the template.
+      placeholder: |
+        1. bun run init
+        2. ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+      description: Include the response body, status code or log line (remove secrets).
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Boilerplate version
+      description: The `boilerplate.version` value in package.json.
+    validations:
+      required: true
+  - type: input
+    id: runtime
+    attributes:
+      label: Bun version and OS
+      placeholder: "Bun 1.4.4, macOS 15"
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional context

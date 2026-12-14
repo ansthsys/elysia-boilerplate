@@ -1,0 +1,104 @@
+name: Enhancement
+description: Improve an existing feature without changing its contract.
+title: "feat: "
+labels: ["type: feat"]
+body:
+  - type: checkboxes
+    id: official-commands
+    attributes:
+      label: Working rule
+      options:
+        - label: Scaffolding, dependencies, migrations and generated files will be created with each tool's official command and committed unmodified before any adjustment.
+          required: true
+  - type: input
+    id: target
+    attributes:
+      label: Existing feature
+      description: Module or docs page being improved.
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Context
+      description: The problem and who needs this.
+    validations:
+      required: true
+  - type: textarea
+    id: dependson
+    attributes:
+      label: Depends on
+      description: Issues that must be merged first (e.g. #12), or "none".
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope
+    validations:
+      required: true
+  - type: textarea
+    id: files
+    attributes:
+      label: Files
+      description: "Table: path · create/modify · template/maintainer · purpose."
+    validations:
+      required: true
+  - type: textarea
+    id: implementation
+    attributes:
+      label: Implementation notes
+      description: Exact exports, signatures and behavior.
+    validations:
+      required: true
+  - type: textarea
+    id: env
+    attributes:
+      label: Environment variables
+      description: Name, default, rule, or "none".
+    validations:
+      required: true
+  - type: textarea
+    id: tests
+    attributes:
+      label: Tests
+      description: Named test cases with the expected result.
+    validations:
+      required: true
+  - type: textarea
+    id: docs
+    attributes:
+      label: Docs
+      description: Pages and the sections they must contain.
+    validations:
+      required: true
+  - type: textarea
+    id: coverage
+    attributes:
+      label: Feature-coverage row
+    validations:
+      required: true
+  - type: textarea
+    id: changelog
+    attributes:
+      label: CHANGELOG line
+    validations:
+      required: true
+  - type: textarea
+    id: outofscope
+    attributes:
+      label: Out of scope
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: Checkbox list; each item verifiable by a command or request.
+    validations:
+      required: true
+  - type: textarea
+    id: commits
+    attributes:
+      label: Commit plan
+      description: Atomic commit messages in order.
