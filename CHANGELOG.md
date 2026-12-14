@@ -1,0 +1,15 @@
+# Changelog
+
+All notable changes to this boilerplate are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+Each release lists the files that changed and links to an upgrade page in `docs/upgrading/` when existing projects need to act.
+
+## [Unreleased]
+
+### Added
+
+### Changed
+
+### Fixed
+
+### Removed

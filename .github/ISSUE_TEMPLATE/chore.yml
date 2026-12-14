@@ -1,0 +1,30 @@
+name: Chore
+description: Tooling, CI, dependencies or repository maintenance.
+title: "chore: "
+labels: ["type: chore"]
+body:
+  - type: checkboxes
+    id: official-commands
+    attributes:
+      label: Working rule
+      options:
+        - label: Scaffolding, dependencies, migrations and generated files will be created with each tool's official command and committed unmodified before any adjustment.
+          required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Context
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+    validations:
+      required: true

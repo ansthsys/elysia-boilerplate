@@ -1,0 +1,88 @@
+name: maintainer
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    types: [opened, edited, synchronize, reopened, labeled, unlabeled]
+
+permissions:
+  contents: read
+  pull-requests: read
+  issues: read
+
+jobs:
+  pr-policy:
+    name: pr-policy
+    if: github.repository == 'ansthsys/elysia-boilerplate'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check branch, title, issue link, commits and changelog
+        if: github.event_name == 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          PR: ${{ github.event.pull_request.number }}
+          BASE: ${{ github.event.pull_request.base.ref }}
+          HEAD: ${{ github.event.pull_request.head.ref }}
+          TITLE: ${{ github.event.pull_request.title }}
+          BODY: ${{ github.event.pull_request.body }}
+          AUTHOR: ${{ github.event.pull_request.user.login }}
+        run: |
+          set -euo pipefail
+          fail() { echo "::error::$1"; exit 1; }
+          TYPES='feat|fix|docs|refactor|test|chore|ci|build|perf'
+          bot=false
+          [ "$AUTHOR" = "dependabot[bot]" ] && bot=true
+
+          if [ "$BASE" = "main" ]; then
+            echo "$HEAD" | grep -Eq '^(develop|release/v[0-9]+\.[0-9]+\.[0-9]+([-.][0-9A-Za-z.]+)?|hotfix/[0-9]+-[a-z0-9-]+)$' \
+              || fail "PRs into main must come from develop, release/vX.Y.Z or hotfix/<issue>-<slug> (got $HEAD)"
+          elif [ "$BASE" = "develop" ]; then
+            if [ "$bot" = false ]; then
+              echo "$HEAD" | grep -Eq "^((${TYPES})/[0-9]+-[a-z0-9-]+|release/v[0-9]+\.[0-9]+\.[0-9]+([-.][0-9A-Za-z.]+)?)$" \
+                || fail "Branch must be <type>/<issue>-<slug> (got $HEAD)"
+            fi
+          else
+            fail "PRs must target develop or main (got $BASE)"
+          fi
+
+          echo "$TITLE" | grep -Eq "^((${TYPES})(\([a-z0-9-]+\))?!?: .+|release: v[0-9]+\.[0-9]+\.[0-9]+.*)$" \
+            || fail "PR title must follow Conventional Commits (got: $TITLE)"
+
+          if [ "$bot" = false ]; then
+            refs=$(printf '%s' "$BODY" | grep -Eo '(Refs|Closes|Fixes) #[0-9]+' | grep -Eo '[0-9]+' || true)
+            [ -n "$refs" ] || fail "PR body must reference an issue with 'Refs #<n>' (or Closes/Fixes)"
+            for n in $refs; do
+              gh issue view "$n" --repo "$REPO" --json number >/dev/null 2>&1 || fail "Referenced issue #$n does not exist"
+            done
+          fi
+
+          gh api "repos/$REPO/pulls/$PR/commits" --paginate --jq '.[].commit.message | split("\n")[0]' > /tmp/subjects
+          while IFS= read -r subject; do
+            echo "$subject" | grep -Eq "^((${TYPES})(\([a-z0-9-]+\))?!?: .+|release: v[0-9]+\.[0-9]+\.[0-9]+.*|Merge pull request .+|Merge branch .+)$" \
+              || fail "Commit subject is not a Conventional Commit: $subject"
+            if [ "$BASE" = "develop" ] && echo "$subject" | grep -Eq '^Merge '; then
+              fail "Merge commits are not allowed in PRs into develop; rebase instead"
+            fi
+          done < /tmp/subjects
+
+          if [ "$BASE" = "develop" ] && [ "$bot" = false ]; then
+            labels=$(gh pr view "$PR" --repo "$REPO" --json labels --jq '.labels[].name')
+            files=$(gh pr diff "$PR" --repo "$REPO" --name-only)
+            if echo "$files" | grep -Eq '^src/' && ! echo "$files" | grep -qx 'CHANGELOG.md' && ! echo "$labels" | grep -qx 'no-changelog'; then
+              fail "Changes under src/ require a CHANGELOG.md entry (or the no-changelog label)"
+            fi
+          fi
+          echo "pr-policy passed"
+      - name: Non-PR event
+        if: github.event_name != 'pull_request'
+        run: echo "pr-policy only applies to pull requests"
+
+  codemod:
+    name: codemod
+    if: github.repository == 'ansthsys/elysia-boilerplate'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: echo "placeholder until issue 4"
