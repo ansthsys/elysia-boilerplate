@@ -14,27 +14,27 @@ jobs:
     name: lint
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: oven-sh/setup-bun@v2
       - run: if [ -f package.json ]; then bun install --frozen-lockfile && bun run lint; else echo "no package.json yet"; fi
   typecheck:
     name: typecheck
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: oven-sh/setup-bun@v2
       - run: if [ -f package.json ]; then bun install --frozen-lockfile && bun run typecheck; else echo "no package.json yet"; fi
   test:
     name: test
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: oven-sh/setup-bun@v2
       - run: if [ -f package.json ]; then bun install --frozen-lockfile && bun test; else echo "no package.json yet"; fi
   build:
     name: build
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: oven-sh/setup-bun@v2
       - run: if [ -f package.json ]; then bun install --frozen-lockfile && bun run build; else echo "no package.json yet"; fi
