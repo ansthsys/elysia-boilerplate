@@ -34,3 +34,5 @@ Every Elysia capability and boilerplate feature has a status: **core** (always p
 | Core | API keys (@better-auth/api-key) | core | src/infra/auth/index.ts, src/http/plugins/auth-guard.ts | test/api-keys.test.ts | docs/guides/auth.md | API_KEYS_ENABLED=false |
 | Example | GitHub OAuth | example (off) | src/infra/auth/index.ts | test/oauth.test.ts | docs/guides/auth.md | leave GITHUB_* unset |
 | Docs-only | Other Better Auth plugins (bearer, 2FA, passkey, organization, magic link) | docs | docs/recipes/new-auth-plugin.md | — | docs/recipes/new-auth-plugin.md | follow the recipe |
+| Core | Email (SMTP via Nodemailer, console fallback) | core | src/infra/mail.ts | test/mail.test.ts | docs/guides/email.md | unset SMTP_HOST |
+| Core | Mail templates (pure functions) | core | src/mail | test/mail.test.ts | docs/guides/email.md | — |
