@@ -1,3 +1,5 @@
+type Level = 'fatal' | 'error' | 'warn' | 'info' | 'debug' | 'trace' | 'silent'
+
 const errors: string[] = []
 
 function read(name: string): string | undefined {
@@ -45,6 +47,11 @@ export const env = {
 	PORT: int('PORT', 3000, 1, 65535),
 	APP_NAME: str('APP_NAME', 'Elysia Boilerplate'),
 	APP_URL: url('APP_URL', 'http://localhost:3000'),
+	LOG_LEVEL: oneOf<Level>(
+		'LOG_LEVEL',
+		['fatal', 'error', 'warn', 'info', 'debug', 'trace', 'silent'],
+		NODE_ENV === 'test' ? 'silent' : 'info',
+	),
 } as const
 
 export const isProduction = env.NODE_ENV === 'production'
