@@ -30,6 +30,7 @@ Each release lists the files that changed and links to an upgrade page in `docs/
 - API key authentication for auth-protected routes, switchable with API_KEYS_ENABLED.
 - GitHub OAuth sign-in, enabled when GITHUB_CLIENT_ID and GITHUB_CLIENT_SECRET are set.
 - Auth guide (switches, roles, API keys, OAuth) and recipe for adding Better Auth plugins.
+- Email sending over SMTP with a console fallback, Mailpit for development, template helpers and production sender guardrails.
 
 ### Changed
 
