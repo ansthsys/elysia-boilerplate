@@ -38,6 +38,7 @@ export const openapiPlugin = authDocs
 							in: 'cookie',
 							name: isProduction ? '__Secure-better-auth.session_token' : 'better-auth.session_token',
 						},
+						...(env.API_KEYS_ENABLED && { apiKey: { type: 'apiKey', in: 'header', name: 'X-Api-Key' } }),
 					},
 				},
 			} as Documentation,

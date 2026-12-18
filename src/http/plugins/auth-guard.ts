@@ -1,17 +1,41 @@
+import { eq } from 'drizzle-orm'
 import { Elysia } from 'elysia'
 import { env } from '#config/env'
 import { ForbiddenError, NotFoundError, UnauthorizedError } from '#http/errors'
 import { setRequestUser } from '#http/plugins/request-logger'
-import { auth } from '#infra/auth/index'
+import { type AuthSession, type AuthUser, auth } from '#infra/auth/index'
+import { db } from '#infra/db/client'
+import { users } from '#infra/db/schema/auth'
 import { hasPermission, type Permissions, type Role } from '#shared'
 
-const security = [{ sessionCookie: [] }]
+const security: Record<string, string[]>[] = env.API_KEYS_ENABLED
+	? [{ sessionCookie: [] }, { apiKey: [] }]
+	: [{ sessionCookie: [] }]
 
-async function requireUser(request: Request) {
-	const session = env.AUTH_ENABLED ? await auth.api.getSession({ headers: request.headers }) : null
-	if (!session) throw new UnauthorizedError()
-	setRequestUser(request, session.user.id)
-	return { user: session.user, session: session.session }
+async function findUserById(id: string) {
+	const [user] = await db.select().from(users).where(eq(users.id, id)).limit(1)
+	return user
+}
+
+async function requireUser(request: Request): Promise<{ user: AuthUser; session: AuthSession['session'] | null }> {
+	if (!env.AUTH_ENABLED) throw new UnauthorizedError()
+	const session = await auth.api.getSession({ headers: request.headers })
+	if (session) {
+		setRequestUser(request, session.user.id)
+		return { user: session.user, session: session.session }
+	}
+	const key = env.API_KEYS_ENABLED ? request.headers.get('x-api-key') : null
+	if (key) {
+		const result = await auth.api.verifyApiKey({ body: { key } })
+		if (result.valid && result.key) {
+			const user = await findUserById(result.key.referenceId)
+			if (user && !user.banned) {
+				setRequestUser(request, user.id)
+				return { user, session: null }
+			}
+		}
+	}
+	throw new UnauthorizedError()
 }
 
 function requireAdminFeature() {

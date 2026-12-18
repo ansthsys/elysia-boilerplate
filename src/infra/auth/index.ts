@@ -26,7 +26,8 @@ export const auth = betterAuth({
 	plugins: [
 		...(env.OPENAPI_ENABLED ? [openAPI({ disableDefaultReference: true })] : []),
 		...(env.ADMIN_ENABLED ? [admin({ ac, roles, defaultRole: DEFAULT_ROLE, adminRoles: ['admin'] })] : []),
-		...(env.API_KEYS_ENABLED ? [apiKey({ apiKeyHeaders: 'x-api-key' })] : []),
+		// The plugin's default per-key limit is 10 requests a day; the app-wide per-IP limiter applies instead.
+		...(env.API_KEYS_ENABLED ? [apiKey({ apiKeyHeaders: 'x-api-key', rateLimit: { enabled: false } })] : []),
 	],
 })
 
