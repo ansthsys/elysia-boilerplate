@@ -14,3 +14,6 @@ Every Elysia capability and boilerplate feature has a status: **core** (always p
 | Core | Error handling | core | src/http/plugins/error-handler.ts | test/error-handler.test.ts | docs/guides/validation-and-errors.md | replace plugin |
 | Core | Logging (pino, request id) | core | src/infra/logger.ts, src/http/plugins/request-logger.ts | test/request-logger.test.ts | docs/guides/logging.md | LOG_LEVEL=silent |
 | Docs-only | OpenTelemetry / Sentry | docs | docs/guides/logging.md | — | docs/guides/logging.md | add the plugin |
+| Core | Security headers | core | src/http/plugins/security-headers.ts | test/security.test.ts | docs/guides/security.md | remove plugin |
+| Core | CORS (@elysia/cors) | core | src/http/plugins/cors.ts | test/security.test.ts | docs/guides/security.md | CORS_ORIGINS |
+| Core | Rate limiting (elysia-rate-limit) | core | src/http/plugins/rate-limit.ts | test/security.test.ts | docs/guides/security.md | RATE_LIMIT_ENABLED=false |

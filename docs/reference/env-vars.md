@@ -19,3 +19,13 @@ Every variable the app reads, grouped by area. Bun loads them from `.env` and `.
 | Variable    | Default                                | Required | Description                                                    |
 | ----------- | -------------------------------------- | -------- | -------------------------------------------------------------- |
 | `LOG_LEVEL` | `info` (`silent` when `NODE_ENV=test`) | no       | `fatal`, `error`, `warn`, `info`, `debug`, `trace` or `silent` |
+
+## HTTP
+
+| Variable               | Default                                 | Required | Description                                                                                    |
+| ---------------------- | --------------------------------------- | -------- | ---------------------------------------------------------------------------------------------- |
+| `CORS_ORIGINS`         | `http://localhost:5173`                 | no       | Comma-separated origins allowed with credentials; `*` is rejected                              |
+| `TRUST_PROXY`          | `false`                                 | no       | `true` reads the client IP from the first `X-Forwarded-For` entry; only behind a reverse proxy |
+| `RATE_LIMIT_ENABLED`   | `true` (`false` in `.env.test.example`) | no       | Turns the per-IP rate limiter on or off                                                        |
+| `RATE_LIMIT_MAX`       | `100`                                   | no       | Requests per window and client IP, at least 1                                                  |
+| `RATE_LIMIT_WINDOW_MS` | `60000`                                 | no       | Window length in milliseconds, at least 1000                                                   |
