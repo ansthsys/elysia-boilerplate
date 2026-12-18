@@ -79,3 +79,9 @@ export async function countByAuthors(authorIds: string[]) {
 	const rows = await repository.countByAuthors(authorIds)
 	return new Map(rows.map((row) => [row.authorId, row.count]))
 }
+
+export async function countByStatus() {
+	const counts = { draft: 0, pending_review: 0, published: 0 }
+	for (const row of await repository.countByStatus()) counts[row.status] = row.count
+	return counts
+}

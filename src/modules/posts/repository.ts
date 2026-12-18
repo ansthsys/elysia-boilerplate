@@ -70,3 +70,7 @@ export async function update(id: string, input: PostUpdate & { publishedAt?: Dat
 export async function remove(id: string) {
 	await db.delete(posts).where(eq(posts.id, id))
 }
+
+export async function countByStatus() {
+	return db.select({ status: posts.status, count: count() }).from(posts).groupBy(posts.status)
+}
