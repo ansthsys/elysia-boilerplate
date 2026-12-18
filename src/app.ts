@@ -8,6 +8,7 @@ import { rateLimitPlugin } from '#http/plugins/rate-limit'
 import { requestLogger } from '#http/plugins/request-logger'
 import { securityHeaders } from '#http/plugins/security-headers'
 import { ok } from '#http/responses'
+import { categoriesModule } from '#modules/categories/index'
 import { healthModule } from '#modules/health/index'
 import pkg from '../package.json'
 
@@ -24,5 +25,7 @@ export const app = new Elysia({ name: 'app' })
 	})
 	.use(healthModule)
 	.use(authRoutes)
+	// Examples: removable, see docs/recipes/remove-an-example.md
+	.use(categoriesModule)
 
 export type App = typeof app
