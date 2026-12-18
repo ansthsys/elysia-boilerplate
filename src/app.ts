@@ -9,6 +9,7 @@ import { requestLogger } from '#http/plugins/request-logger'
 import { securityHeaders } from '#http/plugins/security-headers'
 import { ok } from '#http/responses'
 import { adminModule } from '#modules/admin/index'
+import { auditModule } from '#modules/audit/index'
 import { categoriesModule } from '#modules/categories/index'
 import { filesModule } from '#modules/files/index'
 import { healthModule } from '#modules/health/index'
@@ -35,5 +36,6 @@ export const app = new Elysia({ name: 'app' })
 	.use(filesModule)
 	.use(adminModule)
 	.use(notificationsModule)
+	.use(auditModule)
 
 export type App = typeof app
