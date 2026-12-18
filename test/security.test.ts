@@ -36,3 +36,20 @@ describe('cors', () => {
 		expect(result.message).toContain('CORS_ORIGINS')
 	})
 })
+
+describe('rate limit', () => {
+	it('limits requests and returns the error envelope', async () => {
+		const result = (
+			await runFixture('rate-limit', { RATE_LIMIT_ENABLED: 'true', RATE_LIMIT_MAX: '2', TRUST_PROXY: 'false' })
+		).json()
+		expect(result.statuses).toEqual([200, 200, 429])
+		expect(result.body).toMatchObject({ error: { code: 'RATE_LIMITED' } })
+	})
+
+	it('uses X-Forwarded-For only when TRUST_PROXY is true', async () => {
+		const result = (
+			await runFixture('rate-limit', { RATE_LIMIT_ENABLED: 'true', RATE_LIMIT_MAX: '1', TRUST_PROXY: 'true' })
+		).json()
+		expect(result.statuses).toEqual([200, 200, 429])
+	})
+})
