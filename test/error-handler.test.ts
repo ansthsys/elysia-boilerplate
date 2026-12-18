@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test'
-import { Elysia, t } from 'elysia'
+import { Elysia, fileType, t } from 'elysia'
 import { ForbiddenError, UnprocessableError } from '#http/errors'
 import { errorHandler } from '#http/plugins/error-handler'
 import type { ErrorBody } from '#shared'
@@ -16,6 +16,15 @@ const app = new Elysia()
 		throw new Error('db password leaked')
 	})
 	.post('/posts', ({ body }) => body, { body: t.Object({ title: t.String({ minLength: 1 }) }) })
+	.post(
+		'/check-type',
+		async ({ body }) => {
+			await fileType(body.file, ['image/png'])
+			return 'ok'
+		},
+		{ body: t.Object({ file: t.File() }) },
+	)
+	.post('/schema-type', () => 'ok', { body: t.Object({ file: t.File({ type: ['image/png'] }) }) })
 
 const request = (path: string, init?: RequestInit) => app.handle(new Request(`http://localhost${path}`, init))
 
@@ -65,5 +74,17 @@ describe('errorHandler', () => {
 		const text = await response.text()
 		expect(JSON.parse(text)).toEqual({ error: { code: 'INTERNAL_ERROR', message: 'Internal server error' } })
 		expect(text).not.toContain('leaked')
+	})
+
+	it('maps invalid file types to 415', async () => {
+		for (const path of ['/check-type', '/schema-type']) {
+			const form = new FormData()
+			form.append('file', new File(['not an image'], 'photo.png', { type: 'image/png' }))
+			const response = await request(path, { method: 'POST', body: form })
+			expect(response.status).toBe(415)
+			expect(await response.json()).toEqual({
+				error: { code: 'UNSUPPORTED_MEDIA_TYPE', message: 'Unsupported file type' },
+			})
+		}
 	})
 })

@@ -1,4 +1,4 @@
-import { Elysia, ParseError, NotFoundError as RouteNotFoundError, ValidationError } from 'elysia'
+import { Elysia, InvalidFileType, ParseError, NotFoundError as RouteNotFoundError, ValidationError } from 'elysia'
 import { AppError } from '#http/errors'
 import { requestIdOf } from '#http/plugins/request-logger'
 import { logger } from '#infra/logger'
@@ -30,6 +30,11 @@ export const errorHandler = new Elysia({ name: 'plugin.error-handler' }).onError
 					requestId,
 				},
 			}
+		}
+		// Thrown by fileType() and t.File({ type }) when the content does not match; it is the client's file, not a server fault.
+		if (error instanceof InvalidFileType) {
+			set.status = 415
+			return { error: { code: 'UNSUPPORTED_MEDIA_TYPE', message: 'Unsupported file type', requestId } }
 		}
 		if (error instanceof RouteNotFoundError) {
 			set.status = 404
