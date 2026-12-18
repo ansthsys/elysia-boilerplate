@@ -39,14 +39,15 @@ Every variable the app reads, grouped by area. Bun loads them from `.env` and `.
 
 ## Auth
 
-| Variable               | Default | Required                | Description                                                                                                                            |
-| ---------------------- | ------- | ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
-| `AUTH_ENABLED`         | `true`  | no                      | `false` turns off Better Auth: `/api/auth/*` answers 404                                                                               |
-| `BETTER_AUTH_SECRET`   | —       | yes when `AUTH_ENABLED` | Signs sessions and tokens; at least 32 characters (`openssl rand -base64 32`). The `.env.example` value is rejected in production      |
-| `ADMIN_ENABLED`        | `true`  | no                      | Roles, admin endpoints and `role` / `permission` guards; `false` hides them (404) and makes `can()` return `false`                     |
-| `API_KEYS_ENABLED`     | `false` | no                      | Better Auth API keys: `auth: true` routes also accept a valid `X-Api-Key` header                                                       |
-| `GITHUB_CLIENT_ID`     | —       | no                      | GitHub OAuth app client ID; set together with the secret to enable GitHub sign-in. Callback URL: `${APP_URL}/api/auth/callback/github` |
-| `GITHUB_CLIENT_SECRET` | —       | no                      | GitHub OAuth app client secret; set together with the ID                                                                               |
+| Variable                          | Default | Required                | Description                                                                                                                            |
+| --------------------------------- | ------- | ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| `AUTH_ENABLED`                    | `true`  | no                      | `false` turns off Better Auth: `/api/auth/*` answers 404                                                                               |
+| `BETTER_AUTH_SECRET`              | —       | yes when `AUTH_ENABLED` | Signs sessions and tokens; at least 32 characters (`openssl rand -base64 32`). The `.env.example` value is rejected in production      |
+| `AUTH_REQUIRE_EMAIL_VERIFICATION` | `false` | no                      | Users must verify their email before signing in; a verification email is sent on sign-up. In production it requires `SMTP_HOST`        |
+| `ADMIN_ENABLED`                   | `true`  | no                      | Roles, admin endpoints and `role` / `permission` guards; `false` hides them (404) and makes `can()` return `false`                     |
+| `API_KEYS_ENABLED`                | `false` | no                      | Better Auth API keys: `auth: true` routes also accept a valid `X-Api-Key` header                                                       |
+| `GITHUB_CLIENT_ID`                | —       | no                      | GitHub OAuth app client ID; set together with the secret to enable GitHub sign-in. Callback URL: `${APP_URL}/api/auth/callback/github` |
+| `GITHUB_CLIENT_SECRET`            | —       | no                      | GitHub OAuth app client secret; set together with the ID                                                                               |
 
 ## Mail
 
