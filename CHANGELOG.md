@@ -18,6 +18,7 @@ Each release lists the files that changed and links to an upgrade page in `docs/
 - Response envelope, typed error classes, per-status OpenAPI error models and a global error handler.
 - Structured JSON request logging with request ids, redaction and correlated error logs.
 - Security headers, CORS allow-list with credentials, and per-IP rate limiting with trusted-proxy support.
+- OpenAPI document and Scalar UI at /docs, with an export script for type generation.
 
 ### Changed
 

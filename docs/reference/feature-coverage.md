@@ -17,3 +17,4 @@ Every Elysia capability and boilerplate feature has a status: **core** (always p
 | Core | Security headers | core | src/http/plugins/security-headers.ts | test/security.test.ts | docs/guides/security.md | remove plugin |
 | Core | CORS (@elysia/cors) | core | src/http/plugins/cors.ts | test/security.test.ts | docs/guides/security.md | CORS_ORIGINS |
 | Core | Rate limiting (elysia-rate-limit) | core | src/http/plugins/rate-limit.ts | test/security.test.ts | docs/guides/security.md | RATE_LIMIT_ENABLED=false |
+| Core | OpenAPI + Scalar (@elysia/openapi) | core | src/http/plugins/openapi.ts | test/openapi.test.ts | docs/guides/openapi.md | OPENAPI_ENABLED=false |
