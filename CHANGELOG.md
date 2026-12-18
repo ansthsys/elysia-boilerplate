@@ -39,6 +39,7 @@ Each release lists the files that changed and links to an upgrade page in `docs/
 - Admin example with an overview and enriched user listing on top of Better Auth's admin endpoints.
 - Background jobs and schedules with pg-boss (queued email, welcome email, weekday digest), in-process or as a separate worker.
 - Notifications example with unread state and queued email, triggered when a post is published.
+- Audit log example recording post and category changes, queryable by admins.
 
 ### Changed
 
