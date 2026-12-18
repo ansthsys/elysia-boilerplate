@@ -78,6 +78,8 @@ export const env = {
 	RATE_LIMIT_WINDOW_MS: int('RATE_LIMIT_WINDOW_MS', 60000, 1000),
 	OPENAPI_ENABLED: bool('OPENAPI_ENABLED', !isProduction),
 	DATABASE_URL: str('DATABASE_URL'),
+	AUTH_ENABLED: bool('AUTH_ENABLED', true),
+	BETTER_AUTH_SECRET: read('BETTER_AUTH_SECRET') ?? '',
 	VERCEL: Boolean(read('VERCEL')),
 } as const
 
@@ -85,6 +87,12 @@ if (isProduction && !env.APP_URL.startsWith('https://')) errors.push('APP_URL mu
 
 if (env.DATABASE_URL && !/^postgres(ql)?:\/\//.test(env.DATABASE_URL))
 	errors.push('DATABASE_URL must be a postgres:// URL')
+
+const EXAMPLE_AUTH_SECRET = 'replace-me-with-openssl-rand-base64-32-output'
+if (env.AUTH_ENABLED && env.BETTER_AUTH_SECRET.length < 32)
+	errors.push('BETTER_AUTH_SECRET must be at least 32 characters (generate one with: openssl rand -base64 32)')
+if (isProduction && env.BETTER_AUTH_SECRET === EXAMPLE_AUTH_SECRET)
+	errors.push('BETTER_AUTH_SECRET must not use the example value in production')
 
 for (const origin of env.CORS_ORIGINS) {
 	if (origin === '*') errors.push('CORS_ORIGINS must list explicit origins; "*" is not allowed with credentials')
