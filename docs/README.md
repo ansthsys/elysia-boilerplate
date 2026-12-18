@@ -13,7 +13,7 @@ One page per topic: which options exist, which one to pick, what to change and h
 - [Auth](guides/auth.md): sessions, roles, permissions, API keys and GitHub OAuth
 - [Database](guides/database.md): Drizzle on Bun SQL, migrations, seeding
 - [Email](guides/email.md): console and SMTP transports, templates
-- Storage: local disk and S3-compatible storage (planned)
+- [Storage](guides/storage.md): local disk and S3-compatible storage
 - Background jobs: pg-boss workers (planned)
 - Scheduling: recurring jobs (planned)
 - [Logging](guides/logging.md): structured logs and request ids

@@ -40,3 +40,4 @@ Every Elysia capability and boilerplate feature has a status: **core** (always p
 | Docs-only | Resend / provider SDKs | docs | docs/recipes/swap-email-provider.md | — | docs/recipes/swap-email-provider.md | follow the recipe |
 | Docs-only | React Email templates | docs | docs/guides/email.md | — | docs/guides/email.md | — |
 | Docs-only | Bounce/complaint webhooks | docs | docs/reference/email-deliverability.md | — | docs/reference/email-deliverability.md | — |
+| Core | File storage (Bun.file / Bun S3Client) | core | src/infra/storage.ts | test/storage.test.ts | docs/guides/storage.md | unset S3_BUCKET for local |
