@@ -18,7 +18,7 @@ One page per topic: which options exist, which one to pick, what to change and h
 - Scheduling: recurring jobs (planned)
 - [Logging](guides/logging.md): structured logs and request ids
 - [Validation and errors](guides/validation-and-errors.md): error model and response envelope
-- Security: headers, CORS and rate limiting (planned)
+- [Security](guides/security.md): headers, CORS and rate limiting
 - OpenAPI: generated API documentation (planned)
 - Testing: test database, helpers and factories (planned)
 - Client typing: typed client exports for consumers (planned)

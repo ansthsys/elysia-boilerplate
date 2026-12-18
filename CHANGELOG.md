@@ -17,6 +17,7 @@ Each release lists the files that changed and links to an upgrade page in `docs/
 - Validated environment configuration with a single startup error listing every problem.
 - Response envelope, typed error classes, per-status OpenAPI error models and a global error handler.
 - Structured JSON request logging with request ids, redaction and correlated error logs.
+- Security headers, CORS allow-list with credentials, and per-IP rate limiting with trusted-proxy support.
 
 ### Changed
 
