@@ -6,6 +6,7 @@ import { env, isProduction } from '#config/env'
 import { db } from '#infra/db/client'
 import * as schema from '#infra/db/schema/index'
 import { sendMail } from '#infra/mail'
+import { welcomeHooks } from '#jobs/welcome'
 import { resetPassword } from '#mail/reset-password'
 import { verifyEmail } from '#mail/verify-email'
 import { ac, DEFAULT_ROLE, roles } from '#shared'
@@ -26,6 +27,8 @@ export const auth = betterAuth({
 		env.GITHUB_CLIENT_ID && env.GITHUB_CLIENT_SECRET
 			? { github: { clientId: env.GITHUB_CLIENT_ID, clientSecret: env.GITHUB_CLIENT_SECRET } }
 			: {},
+	// Example: background jobs (docs/examples/background-jobs.md)
+	databaseHooks: welcomeHooks,
 	emailAndPassword: {
 		enabled: true,
 		minPasswordLength: 8,
