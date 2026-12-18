@@ -1,10 +1,10 @@
 import { betterAuth } from 'better-auth'
 import { drizzleAdapter } from 'better-auth/adapters/drizzle'
-import { openAPI } from 'better-auth/plugins'
+import { admin, openAPI } from 'better-auth/plugins'
 import { env, isProduction } from '#config/env'
 import { db } from '#infra/db/client'
 import * as schema from '#infra/db/schema/index'
-import { DEFAULT_ROLE } from '#shared'
+import { ac, DEFAULT_ROLE, roles } from '#shared'
 
 export const auth = betterAuth({
 	appName: env.APP_NAME,
@@ -22,7 +22,10 @@ export const auth = betterAuth({
 	session: { expiresIn: 60 * 60 * 24 * 7, updateAge: 60 * 60 * 24 },
 	rateLimit: { enabled: env.RATE_LIMIT_ENABLED, window: 60, max: 20 },
 	advanced: { useSecureCookies: isProduction },
-	plugins: [...(env.OPENAPI_ENABLED ? [openAPI({ disableDefaultReference: true })] : [])],
+	plugins: [
+		...(env.OPENAPI_ENABLED ? [openAPI({ disableDefaultReference: true })] : []),
+		...(env.ADMIN_ENABLED ? [admin({ ac, roles, defaultRole: DEFAULT_ROLE, adminRoles: ['admin'] })] : []),
+	],
 })
 
 export type AuthSession = typeof auth.$Infer.Session
