@@ -15,6 +15,13 @@
       "when": 1797604405237,
       "tag": "0001_admin",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797604631945,
+      "tag": "0002_api-keys",
+      "breakpoints": true
     }
   ]
 }
