@@ -10,6 +10,7 @@ Each release lists the files that changed and links to an upgrade page in `docs/
 
 - Project tooling: Bun, TypeScript, Biome, package imports/exports.
 - Agent entry files and Elysia skills for AI-assisted development.
+- CI pipeline: lint, typecheck, test (PostgreSQL service) and build.
 
 ### Changed
 
