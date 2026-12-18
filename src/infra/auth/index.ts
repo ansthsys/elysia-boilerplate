@@ -1,3 +1,4 @@
+import { apiKey } from '@better-auth/api-key'
 import { betterAuth } from 'better-auth'
 import { drizzleAdapter } from 'better-auth/adapters/drizzle'
 import { admin, openAPI } from 'better-auth/plugins'
@@ -25,6 +26,7 @@ export const auth = betterAuth({
 	plugins: [
 		...(env.OPENAPI_ENABLED ? [openAPI({ disableDefaultReference: true })] : []),
 		...(env.ADMIN_ENABLED ? [admin({ ac, roles, defaultRole: DEFAULT_ROLE, adminRoles: ['admin'] })] : []),
+		...(env.API_KEYS_ENABLED ? [apiKey({ apiKeyHeaders: 'x-api-key' })] : []),
 	],
 })
 
