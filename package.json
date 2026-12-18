@@ -3,7 +3,7 @@
 	"version": "0.1.0",
 	"scripts": {
 		"test": "bun test",
-		"build": "bun build --target=bun --minify --sourcemap=linked --outdir=dist --root=src src/index.ts src/infra/db/migrate.ts src/infra/db/seed.ts",
+		"build": "bun build --target=bun --minify --sourcemap=linked --outdir=dist --root=src src/index.ts src/worker.ts src/infra/db/migrate.ts src/infra/db/seed.ts",
 		"typecheck": "tsc --noEmit",
 		"lint": "biome check .",
 		"format": "biome check --write .",
@@ -16,7 +16,8 @@
 		"db:seed": "bun src/infra/db/seed.ts",
 		"db:studio": "drizzle-kit studio",
 		"auth:generate": "ADMIN_ENABLED=true API_KEYS_ENABLED=true bunx --bun auth@1.7.30 generate --config src/infra/auth/index.ts --output src/infra/db/schema/auth.ts --yes",
-		"mail:test": "bun scripts/send-test-mail.ts"
+		"mail:test": "bun scripts/send-test-mail.ts",
+		"worker": "bun src/worker.ts"
 	},
 	"dependencies": {
 		"@better-auth/api-key": "1.7.30",
