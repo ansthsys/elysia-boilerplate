@@ -1,4 +1,5 @@
 import { env } from '#config/env'
+import { closeDatabase } from '#infra/db/client'
 import { logger } from '#infra/logger'
 import { app } from './app'
 
@@ -15,6 +16,7 @@ if (import.meta.main && !env.VERCEL) {
 		logger.info({ signal }, 'shutting down')
 		try {
 			await app.stop()
+			await closeDatabase()
 			process.exit(0)
 		} catch (error) {
 			logger.error({ err: error }, 'shutdown failed')
