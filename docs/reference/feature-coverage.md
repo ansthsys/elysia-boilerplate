@@ -49,3 +49,4 @@ Every Elysia capability and boilerplate feature has a status: **core** (always p
 | Example | Scheduled jobs (pg-boss schedule) | example (off) | src/jobs/posts-digest.ts | test/jobs.test.ts | docs/guides/scheduling.md | POSTS_DIGEST_ENABLED=false |
 | Docs-only | @elysia/cron | docs | docs/guides/scheduling.md | — | docs/guides/scheduling.md | add the plugin in src/index.ts |
 | Docs-only | Serverless background work (waitUntil, push queues) | docs | docs/guides/background-jobs.md | — | docs/guides/background-jobs.md | — |
+| Example | Notifications (database + email) | example | src/modules/notifications | test/notifications.test.ts | docs/examples/notifications.md | remove the example |
