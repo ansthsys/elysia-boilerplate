@@ -67,3 +67,16 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: docker build -t app:ci .
+      - name: Smoke test the container
+        run: |
+          docker run -d --name api -p 3000:3000 -e APP_URL=https://ci.example.test app:ci
+          for i in $(seq 1 30); do
+            if curl -fsS http://localhost:3000/health; then
+              echo
+              echo "health ok"
+              exit 0
+            fi
+            sleep 1
+          done
+          docker logs api
+          exit 1
