@@ -70,6 +70,15 @@ Better Auth's admin plugin stays; `ADMIN_ENABLED` controls it.
 7. Delete `test/jobs.test.ts`, `docs/guides/background-jobs.md`, `docs/guides/scheduling.md`, `docs/recipes/new-job.md`, `docs/examples/background-jobs.md` and their coverage rows. Drop the `pgboss` schema in existing databases: `DROP SCHEMA pgboss CASCADE`.
 8. Notifications queue their emails with `queueMail`: remove them first, or switch them to `sendMail`.
 
+### Notifications
+
+1. Remove the realtime example first (it pushes notifications).
+2. In `src/modules/posts/service.ts`, delete the `NotificationService.notify(...)` call in `publish` (under its pointer comment) and the import.
+3. In `src/app.ts`, remove `.use(notificationsModule)` and its import.
+4. Delete `src/modules/notifications/`, `src/infra/db/schema/notifications.ts` and `src/mail/notification.ts`; remove the export and `notificationsRelations`.
+5. `bun run db:generate --name remove-notifications` (drops `notifications`).
+6. Delete `test/notifications.test.ts`, `docs/examples/notifications.md` and its coverage row.
+
 ## Verify
 
 ```bash
