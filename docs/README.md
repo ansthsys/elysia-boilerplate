@@ -19,7 +19,7 @@ One page per topic: which options exist, which one to pick, what to change and h
 - [Logging](guides/logging.md): structured logs and request ids
 - [Validation and errors](guides/validation-and-errors.md): error model and response envelope
 - [Security](guides/security.md): headers, CORS and rate limiting
-- OpenAPI: generated API documentation (planned)
+- [OpenAPI](guides/openapi.md): generated API documentation
 - Testing: test database, helpers and factories (planned)
 - Client typing: typed client exports for consumers (planned)
 
@@ -60,7 +60,7 @@ One page per topic: which options exist, which one to pick, what to change and h
 ## Reference
 
 - [Environment variables](reference/env-vars.md): every variable, its default and validation rule
-- Scripts (planned)
+- [Scripts](reference/scripts.md): every `package.json` script
 - Choices: the opinions this project takes and how to opt out (planned)
 - [Feature coverage](reference/feature-coverage.md): status of every feature
 - Email deliverability (planned)
