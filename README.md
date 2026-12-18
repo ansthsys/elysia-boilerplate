@@ -28,6 +28,7 @@ Production-ready Elysia v1 + Bun REST API boilerplate: official libraries used d
 - **Core** Agent entry files and the official Elysia skills.
 - **Core** Better Auth: email/password with cookie sessions, `auth` / `role` / `permission` route guards and a role/permission table. Admin user management on by default; API keys and GitHub OAuth opt in by environment.
 - **Core** Email over SMTP (any provider) with a console fallback, Mailpit in development, pure templates, verification and password-reset emails, and production sender guardrails.
+- **Core** File storage on the local disk or any S3-compatible service (AWS S3, R2, Spaces, B2, Supabase) with Bun's built-in APIs, plus presigned URLs.
 
 Planned. See the roadmap issue.
 
@@ -79,7 +80,12 @@ Details: [Email guide](docs/guides/email.md).
 
 ### Storage
 
-Planned. See the roadmap issue.
+| Option                 | Use when                                                 | You change     |
+| ---------------------- | -------------------------------------------------------- | -------------- |
+| Local folder (default) | development and a single server with a persistent volume | `STORAGE_PATH` |
+| S3-compatible          | serverless, several servers, CDN, large files            | `S3_*`         |
+
+Details: [Storage guide](docs/guides/storage.md).
 
 ### Background jobs
 

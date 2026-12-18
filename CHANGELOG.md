@@ -33,6 +33,7 @@ Each release lists the files that changed and links to an upgrade page in `docs/
 - Email sending over SMTP with a console fallback, Mailpit for development, template helpers and production sender guardrails.
 - Verification and password-reset emails with templates and a production guardrail.
 - Email guide, provider settings, deliverability checklist and provider SDK recipe.
+- File storage on the local disk or any S3-compatible service using Bun's built-in APIs.
 
 ### Changed
 
