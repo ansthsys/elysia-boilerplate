@@ -59,7 +59,7 @@ One page per topic: which options exist, which one to pick, what to change and h
 
 ## Reference
 
-- Environment variables (planned)
+- [Environment variables](reference/env-vars.md): every variable, its default and validation rule
 - Scripts (planned)
 - Choices: the opinions this project takes and how to opt out (planned)
 - [Feature coverage](reference/feature-coverage.md): status of every feature
