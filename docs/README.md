@@ -17,7 +17,7 @@ One page per topic: which options exist, which one to pick, what to change and h
 - Background jobs: pg-boss workers (planned)
 - Scheduling: recurring jobs (planned)
 - Logging: structured logs and request ids (planned)
-- Validation and errors: error model and response envelope (planned)
+- [Validation and errors](guides/validation-and-errors.md): error model and response envelope
 - Security: headers, CORS and rate limiting (planned)
 - OpenAPI: generated API documentation (planned)
 - Testing: test database, helpers and factories (planned)
