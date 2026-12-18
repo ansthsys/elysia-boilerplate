@@ -15,7 +15,8 @@
 		"db:migrate": "bun src/infra/db/migrate.ts",
 		"db:seed": "bun src/infra/db/seed.ts",
 		"db:studio": "drizzle-kit studio",
-		"auth:generate": "ADMIN_ENABLED=true API_KEYS_ENABLED=true bunx --bun auth@1.7.30 generate --config src/infra/auth/index.ts --output src/infra/db/schema/auth.ts --yes"
+		"auth:generate": "ADMIN_ENABLED=true API_KEYS_ENABLED=true bunx --bun auth@1.7.30 generate --config src/infra/auth/index.ts --output src/infra/db/schema/auth.ts --yes",
+		"mail:test": "bun scripts/send-test-mail.ts"
 	},
 	"dependencies": {
 		"@better-auth/api-key": "1.7.30",
