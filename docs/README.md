@@ -1,0 +1,66 @@
+# Documentation
+
+One page per topic: which options exist, which one to pick, what to change and how to verify it. Pages marked `(planned)` are tracked in the roadmap issue and get a link when they land.
+
+## Getting started
+
+- [Installation](getting-started/installation.md): prerequisites, creating a project, first run
+- [Configuration](getting-started/configuration.md): how `.env` and `.env.test` are loaded
+- [Project structure](getting-started/project-structure.md): folder roles and where to add code
+
+## Guides
+
+- Auth: sessions, roles, permissions, API keys and GitHub OAuth (planned)
+- Database: Drizzle on Bun SQL, migrations, seeding (planned)
+- Email: console and SMTP transports, templates (planned)
+- Storage: local disk and S3-compatible storage (planned)
+- Background jobs: pg-boss workers (planned)
+- Scheduling: recurring jobs (planned)
+- Logging: structured logs and request ids (planned)
+- Validation and errors: error model and response envelope (planned)
+- Security: headers, CORS and rate limiting (planned)
+- OpenAPI: generated API documentation (planned)
+- Testing: test database, helpers and factories (planned)
+- Client typing: typed client exports for consumers (planned)
+
+## Examples
+
+- Posts and categories: CRUD module reference (planned)
+- Files: upload and download (planned)
+- Admin: overview and user listing (planned)
+- Notifications: in-app and email (planned)
+- Audit log: who changed what (planned)
+- Realtime: authenticated WebSocket (planned)
+- Cache: Redis cache-aside (planned)
+
+## Recipes
+
+- New module: add a module with model, repository, service and controller (planned)
+- New table: add a Drizzle table, migration and factory (planned)
+- New auth plugin: enable another Better Auth plugin (planned)
+- New job: add a pg-boss job and its worker (planned)
+- Swap email provider: use a provider SDK instead of SMTP (planned)
+- Switch database: use another database with Drizzle (planned)
+- Remove an example: delete an example module cleanly (planned)
+- Add an Elysia plugin: register an official plugin in the app (planned)
+
+## Deployment
+
+- Overview: comparison of the deployment options (planned)
+- Docker Compose on a VPS (planned)
+- Container platforms (planned)
+- Vercel (planned)
+- Bun with systemd (planned)
+- Database backups: dump, restore and a nightly job (planned)
+
+## Upgrading
+
+- Elysia 2: moving this project from Elysia 1.4 to 2 (planned)
+
+## Reference
+
+- Environment variables (planned)
+- Scripts (planned)
+- Choices: the opinions this project takes and how to opt out (planned)
+- [Feature coverage](reference/feature-coverage.md): status of every feature
+- Email deliverability (planned)
