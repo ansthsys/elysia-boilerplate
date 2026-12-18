@@ -99,7 +99,7 @@ Expected: the local and S3 tests pass (6 tests, none skipped).
 | S3, private   | check access in the route, then redirect to `presignedUrl(key)`                                   |
 | Public assets | a public bucket or a CDN in front of it; store the key and build the URL in the client            |
 
-The files example (planned) implements upload and download with ownership checks.
+The [files example](../examples/files.md) implements upload and download with ownership checks.
 
 ## Uploads
 

@@ -45,3 +45,7 @@ Every Elysia capability and boilerplate feature has a status: **core** (always p
 | Core | Routing, groups, params, query | core | src/modules/* | test/posts.test.ts | docs/recipes/new-module.md | — |
 | Example | File upload + download (t.File, fileType) | example | src/modules/files | test/files.test.ts | docs/examples/files.md | remove the example |
 | Example | Admin overview and user listing | example | src/modules/admin | test/admin.test.ts | docs/examples/admin.md | remove the example |
+| Example | Background jobs (pg-boss) | example | src/jobs, src/infra/boss.ts, src/worker.ts | test/jobs.test.ts | docs/guides/background-jobs.md | remove the example |
+| Example | Scheduled jobs (pg-boss schedule) | example (off) | src/jobs/posts-digest.ts | test/jobs.test.ts | docs/guides/scheduling.md | POSTS_DIGEST_ENABLED=false |
+| Docs-only | @elysia/cron | docs | docs/guides/scheduling.md | — | docs/guides/scheduling.md | add the plugin in src/index.ts |
+| Docs-only | Serverless background work (waitUntil, push queues) | docs | docs/guides/background-jobs.md | — | docs/guides/background-jobs.md | — |

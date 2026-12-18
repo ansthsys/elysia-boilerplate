@@ -2,14 +2,14 @@
 
 The API ships with safe default headers, an explicit CORS allow-list that works with cookie sessions, and per-IP rate limiting that trusts proxy headers only when told to. These are core plugins registered in `src/app.ts`.
 
-| Protection       | Where                                  | Default                                  | Details                                           |
-| ---------------- | -------------------------------------- | ---------------------------------------- | ------------------------------------------------- |
-| Security headers | `src/http/plugins/security-headers.ts` | on                                       | [Headers](#headers)                               |
-| CORS             | `src/http/plugins/cors.ts`             | `http://localhost:5173` with credentials | [CORS](#cors)                                     |
-| Rate limit       | `src/http/plugins/rate-limit.ts`       | 100 requests per minute per IP           | [Rate limiting](#rate-limiting)                   |
-| Auth rate limit  | Better Auth's own limiter              | added with auth                          | planned                                           |
-| Input validation | route schemas                          | every route                              | [Validation and errors](validation-and-errors.md) |
-| Log redaction    | `src/infra/logger.ts`                  | on                                       | [Logging](logging.md#what-is-never-logged)        |
+| Protection       | Where                                      | Default                                            | Details                                           |
+| ---------------- | ------------------------------------------ | -------------------------------------------------- | ------------------------------------------------- |
+| Security headers | `src/http/plugins/security-headers.ts`     | on                                                 | [Headers](#headers)                               |
+| CORS             | `src/http/plugins/cors.ts`                 | `http://localhost:5173` with credentials           | [CORS](#cors)                                     |
+| Rate limit       | `src/http/plugins/rate-limit.ts`           | 100 requests per minute per IP                     | [Rate limiting](#rate-limiting)                   |
+| Auth rate limit  | Better Auth's own limiter on `/api/auth/*` | 20 requests per 60 s, follows `RATE_LIMIT_ENABLED` | [Auth](auth.md)                                   |
+| Input validation | route schemas                              | every route                                        | [Validation and errors](validation-and-errors.md) |
+| Log redaction    | `src/infra/logger.ts`                      | on                                                 | [Logging](logging.md#what-is-never-logged)        |
 
 ## How it works
 
