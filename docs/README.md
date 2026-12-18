@@ -26,7 +26,7 @@ One page per topic: which options exist, which one to pick, what to change and h
 ## Examples
 
 - [Posts and categories](examples/posts-categories.md): CRUD module reference
-- Files: upload and download (planned)
+- [Files](examples/files.md): upload and download
 - Admin: overview and user listing (planned)
 - Notifications: in-app and email (planned)
 - Audit log: who changed what (planned)
