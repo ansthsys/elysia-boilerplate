@@ -18,6 +18,7 @@
 		"auth:generate": "ADMIN_ENABLED=true API_KEYS_ENABLED=true bunx --bun auth@1.7.30 generate --config src/infra/auth/index.ts --output src/infra/db/schema/auth.ts --yes"
 	},
 	"dependencies": {
+		"@better-auth/api-key": "1.7.30",
 		"@elysia/cors": "1.4.3",
 		"@elysia/openapi": "1.4.17",
 		"@sinclair/typebox": "0.34.52",
