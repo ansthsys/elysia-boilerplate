@@ -8,6 +8,8 @@ Each release lists the files that changed and links to an upgrade page in `docs/
 
 ### Added
 
+- Project tooling: Bun, TypeScript, Biome, package imports/exports.
+
 ### Changed
 
 ### Fixed
