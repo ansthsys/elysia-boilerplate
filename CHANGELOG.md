@@ -28,6 +28,7 @@ Each release lists the files that changed and links to an upgrade page in `docs/
 - Route guards (auth, role, permission), role/permission table and can() helper for services.
 - Admin plugin with roles and user management, switchable with ADMIN_ENABLED without migrations.
 - API key authentication for auth-protected routes, switchable with API_KEYS_ENABLED.
+- GitHub OAuth sign-in, enabled when GITHUB_CLIENT_ID and GITHUB_CLIENT_SECRET are set.
 
 ### Changed
 

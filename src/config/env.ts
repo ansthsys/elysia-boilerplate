@@ -82,6 +82,8 @@ export const env = {
 	BETTER_AUTH_SECRET: read('BETTER_AUTH_SECRET') ?? '',
 	ADMIN_ENABLED: bool('ADMIN_ENABLED', true),
 	API_KEYS_ENABLED: bool('API_KEYS_ENABLED', false),
+	GITHUB_CLIENT_ID: read('GITHUB_CLIENT_ID'),
+	GITHUB_CLIENT_SECRET: read('GITHUB_CLIENT_SECRET'),
 	VERCEL: Boolean(read('VERCEL')),
 } as const
 
@@ -89,6 +91,9 @@ if (isProduction && !env.APP_URL.startsWith('https://')) errors.push('APP_URL mu
 
 if (env.DATABASE_URL && !/^postgres(ql)?:\/\//.test(env.DATABASE_URL))
 	errors.push('DATABASE_URL must be a postgres:// URL')
+
+if (Boolean(env.GITHUB_CLIENT_ID) !== Boolean(env.GITHUB_CLIENT_SECRET))
+	errors.push('GITHUB_CLIENT_ID and GITHUB_CLIENT_SECRET must be set together')
 
 const EXAMPLE_AUTH_SECRET = 'replace-me-with-openssl-rand-base64-32-output'
 if (env.AUTH_ENABLED && env.BETTER_AUTH_SECRET.length < 32)
