@@ -26,6 +26,7 @@ Production-ready Elysia v1 + Bun REST API boilerplate: official libraries used d
 - **Core** CI pipeline: lint, typecheck, test (PostgreSQL service), build and a Docker image build.
 - **Core** Docker Compose for development: PostgreSQL, Mailpit and an optional S3-compatible service, all on named volumes.
 - **Core** Agent entry files and the official Elysia skills.
+- **Core** Better Auth: email/password with cookie sessions, `auth` / `role` / `permission` route guards and a role/permission table. Admin user management on by default; API keys and GitHub OAuth opt in by environment.
 
 Planned. See the roadmap issue.
 
@@ -77,7 +78,15 @@ Planned. See the roadmap issue.
 
 ### Auth
 
-Planned. See the roadmap issue.
+| Option             | Use when                                               | You change                                  |
+| ------------------ | ------------------------------------------------------ | ------------------------------------------- |
+| Sessions (default) | a web frontend signs users in                          | nothing                                     |
+| Admin & roles      | some actions need an admin; admin user management      | `ADMIN_ENABLED` (on by default)             |
+| API keys           | scripts, CI, server-to-server or customer integrations | `API_KEYS_ENABLED=true`                     |
+| GitHub OAuth       | users sign in with GitHub                              | `GITHUB_CLIENT_ID` + `GITHUB_CLIENT_SECRET` |
+| No auth            | the API is entirely public                             | `AUTH_ENABLED=false`                        |
+
+Details: [Auth guide](docs/guides/auth.md).
 
 ### Deployment
 
