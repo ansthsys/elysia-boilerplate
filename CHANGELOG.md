@@ -39,6 +39,7 @@ Each release lists the files that changed and links to an upgrade page in `docs/
 
 ### Fixed
 
+- Uploads rejected by a file content check answer 415 instead of 500; `file-type` is now a pinned dependency.
 - Rate-limited requests are logged with status 429 and their error body includes the request id.
 - `bun run init` also removes the maintainer-only consumer typing check.
 
