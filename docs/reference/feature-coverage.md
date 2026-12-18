@@ -20,3 +20,4 @@ Every Elysia capability and boilerplate feature has a status: **core** (always p
 | Core | OpenAPI + Scalar (@elysia/openapi) | core | src/http/plugins/openapi.ts | test/openapi.test.ts | docs/guides/openapi.md | OPENAPI_ENABLED=false |
 | Core | Health check | core | src/modules/health | test/health.test.ts | docs/deployment/overview.md | — |
 | Core | Graceful shutdown | core | src/index.ts | test/entry.test.ts | docs/deployment/overview.md | — |
+| Core | Eden Treaty typing | core | src/client.ts | test/client.test.ts + maintainer consumers job | docs/guides/client-typing.md | use OpenAPI types |
