@@ -1,0 +1,16 @@
+{
+	"compilerOptions": {
+		"target": "ESNext",
+		"lib": ["ESNext", "DOM"],
+		"module": "ESNext",
+		"moduleResolution": "bundler",
+		"strict": true,
+		"skipLibCheck": true,
+		"noEmit": true,
+		"paths": {
+			"elysia-boilerplate/client": ["../be/src/client.ts"],
+			"elysia": ["./node_modules/elysia"]
+		}
+	},
+	"include": ["src"]
+}
