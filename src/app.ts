@@ -12,6 +12,7 @@ import { adminModule } from '#modules/admin/index'
 import { categoriesModule } from '#modules/categories/index'
 import { filesModule } from '#modules/files/index'
 import { healthModule } from '#modules/health/index'
+import { notificationsModule } from '#modules/notifications/index'
 import { postsModule } from '#modules/posts/index'
 import pkg from '../package.json'
 
@@ -33,5 +34,6 @@ export const app = new Elysia({ name: 'app' })
 	.use(postsModule)
 	.use(filesModule)
 	.use(adminModule)
+	.use(notificationsModule)
 
 export type App = typeof app
