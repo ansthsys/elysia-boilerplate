@@ -9,6 +9,9 @@ concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
 
+env:
+  NODE_ENV: test
+
 jobs:
   lint:
     name: lint
@@ -16,25 +19,44 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: oven-sh/setup-bun@v2
-      - run: if [ -f package.json ]; then bun install --frozen-lockfile && bun run lint; else echo "no package.json yet"; fi
+      - run: bun install --frozen-lockfile
+      - run: bun run lint
+
   typecheck:
     name: typecheck
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: oven-sh/setup-bun@v2
-      - run: if [ -f package.json ]; then bun install --frozen-lockfile && bun run typecheck; else echo "no package.json yet"; fi
+      - run: bun install --frozen-lockfile
+      - run: bun run typecheck
+
   test:
     name: test
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: app
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s --health-timeout 5s --health-retries 10
     steps:
       - uses: actions/checkout@v4
       - uses: oven-sh/setup-bun@v2
-      - run: if [ -f package.json ]; then bun install --frozen-lockfile && bun test; else echo "no package.json yet"; fi
+      - run: bun install --frozen-lockfile
+      - run: cp .env.test.example .env.test
+      - run: bun test
+
   build:
     name: build
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: oven-sh/setup-bun@v2
-      - run: if [ -f package.json ]; then bun install --frozen-lockfile && bun run build; else echo "no package.json yet"; fi
+      - run: bun install --frozen-lockfile
+      - run: bun run build
