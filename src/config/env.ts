@@ -77,10 +77,14 @@ export const env = {
 	RATE_LIMIT_MAX: int('RATE_LIMIT_MAX', 100, 1),
 	RATE_LIMIT_WINDOW_MS: int('RATE_LIMIT_WINDOW_MS', 60000, 1000),
 	OPENAPI_ENABLED: bool('OPENAPI_ENABLED', !isProduction),
+	DATABASE_URL: str('DATABASE_URL'),
 	VERCEL: Boolean(read('VERCEL')),
 } as const
 
 if (isProduction && !env.APP_URL.startsWith('https://')) errors.push('APP_URL must use https:// in production')
+
+if (env.DATABASE_URL && !/^postgres(ql)?:\/\//.test(env.DATABASE_URL))
+	errors.push('DATABASE_URL must be a postgres:// URL')
 
 for (const origin of env.CORS_ORIGINS) {
 	if (origin === '*') errors.push('CORS_ORIGINS must list explicit origins; "*" is not allowed with credentials')
