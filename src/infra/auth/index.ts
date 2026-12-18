@@ -5,6 +5,9 @@ import { admin, openAPI } from 'better-auth/plugins'
 import { env, isProduction } from '#config/env'
 import { db } from '#infra/db/client'
 import * as schema from '#infra/db/schema/index'
+import { sendMail } from '#infra/mail'
+import { resetPassword } from '#mail/reset-password'
+import { verifyEmail } from '#mail/verify-email'
 import { ac, DEFAULT_ROLE, roles } from '#shared'
 
 export const auth = betterAuth({
@@ -23,7 +26,23 @@ export const auth = betterAuth({
 		env.GITHUB_CLIENT_ID && env.GITHUB_CLIENT_SECRET
 			? { github: { clientId: env.GITHUB_CLIENT_ID, clientSecret: env.GITHUB_CLIENT_SECRET } }
 			: {},
-	emailAndPassword: { enabled: true, minPasswordLength: 8, maxPasswordLength: 128 },
+	emailAndPassword: {
+		enabled: true,
+		minPasswordLength: 8,
+		maxPasswordLength: 128,
+		requireEmailVerification: env.AUTH_REQUIRE_EMAIL_VERIFICATION,
+		resetPasswordTokenExpiresIn: 60 * 60,
+		sendResetPassword: async ({ user, url }) => {
+			await sendMail(user.email, resetPassword({ appName: env.APP_NAME, name: user.name, url, expiresInMinutes: 60 }))
+		},
+	},
+	emailVerification: {
+		sendOnSignUp: env.AUTH_REQUIRE_EMAIL_VERIFICATION,
+		autoSignInAfterVerification: true,
+		sendVerificationEmail: async ({ user, url }) => {
+			await sendMail(user.email, verifyEmail({ appName: env.APP_NAME, name: user.name, url }))
+		},
+	},
 	session: { expiresIn: 60 * 60 * 24 * 7, updateAge: 60 * 60 * 24 },
 	rateLimit: { enabled: env.RATE_LIMIT_ENABLED, window: 60, max: 20 },
 	advanced: { useSecureCookies: isProduction },
