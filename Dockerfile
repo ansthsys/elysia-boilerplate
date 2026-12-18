@@ -19,4 +19,5 @@ COPY --from=build /app/dist ./dist
 RUN mkdir -p /app/storage && chown -R bun:bun /app/storage
 USER bun
 EXPOSE 3000
+HEALTHCHECK --interval=30s --timeout=5s --start-period=10s CMD wget -qO- http://127.0.0.1:3000/health || exit 1
 CMD ["bun", "dist/index.js"]
