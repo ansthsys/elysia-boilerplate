@@ -46,7 +46,7 @@ Prefer the browser? Use the **Use this template** button on GitHub, then clone y
 
 `bun run init` prepares a template copy:
 
-- removes the maintainer files (contribution guides, issue and PR templates, maintainer workflow, upgrade rules, codemod check);
+- removes the maintainer files (contribution guides, issue and PR templates, maintainer workflow, upgrade rules, codemod and consumer typing checks);
 - sets the package name, resets the version to `0.1.0` and drops the `repository` field and the `init` script;
 - creates `.env` and `.env.test` from the examples when they do not exist;
 - deletes itself.
@@ -54,7 +54,7 @@ Prefer the browser? Use the **Use this template** button on GitHub, then clone y
 Manual equivalent:
 
 ```bash
-rm -rf CONTRIBUTING.md CHANGELOG.md SECURITY.md CODE_OF_CONDUCT.md SUPPORT.md .github/ISSUE_TEMPLATE .github/pull_request_template.md .github/workflows/maintainer.yml upgrades scripts/codemod-check.ts scripts/init.ts
+rm -rf CONTRIBUTING.md CHANGELOG.md SECURITY.md CODE_OF_CONDUCT.md SUPPORT.md .github/ISSUE_TEMPLATE .github/pull_request_template.md .github/workflows/maintainer.yml upgrades scripts/codemod-check.ts scripts/check-consumers.ts test/consumers scripts/init.ts
 cp .env.example .env
 cp .env.test.example .env.test
 ```
