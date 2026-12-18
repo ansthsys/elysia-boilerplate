@@ -118,6 +118,9 @@ if (
 	errors.push('MAIL_FROM must use a domain you own in production')
 if (env.MAIL_REPLY_TO && !env.MAIL_REPLY_TO.includes('@')) errors.push('MAIL_REPLY_TO must be an email address')
 
+if (isProduction && env.AUTH_ENABLED && env.AUTH_REQUIRE_EMAIL_VERIFICATION && !env.SMTP_HOST)
+	errors.push('SMTP_HOST is required in production when AUTH_REQUIRE_EMAIL_VERIFICATION=true')
+
 const EXAMPLE_AUTH_SECRET = 'replace-me-with-openssl-rand-base64-32-output'
 if (env.AUTH_ENABLED && env.BETTER_AUTH_SECRET.length < 32)
 	errors.push('BETTER_AUTH_SECRET must be at least 32 characters (generate one with: openssl rand -base64 32)')
