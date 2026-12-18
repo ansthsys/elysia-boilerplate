@@ -43,3 +43,4 @@ Every Elysia capability and boilerplate feature has a status: **core** (always p
 | Core | File storage (Bun.file / Bun S3Client) | core | src/infra/storage.ts | test/storage.test.ts | docs/guides/storage.md | unset S3_BUCKET for local |
 | Example | CRUD, ownership, pagination (posts/categories) | example | src/modules/posts, src/modules/categories | test/posts.test.ts, test/categories.test.ts | docs/examples/posts-categories.md | remove the example |
 | Core | Routing, groups, params, query | core | src/modules/* | test/posts.test.ts | docs/recipes/new-module.md | — |
+| Example | File upload + download (t.File, fileType) | example | src/modules/files | test/files.test.ts | docs/examples/files.md | remove the example |

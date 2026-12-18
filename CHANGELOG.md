@@ -35,6 +35,7 @@ Each release lists the files that changed and links to an upgrade page in `docs/
 - Email guide, provider settings, deliverability checklist and provider SDK recipe.
 - File storage on the local disk or any S3-compatible service using Bun's built-in APIs.
 - Posts and categories example with ownership, permissions, pagination, filters and a review workflow; new-module and remove-an-example recipes.
+- File upload example with content-type detection, ownership and local/S3 downloads.
 
 ### Changed
 

@@ -39,6 +39,16 @@ files (independent)
 
 `optionalUser()` in `src/http/plugins/auth-guard.ts` is core; keep it.
 
+### Files
+
+1. In `src/app.ts`, remove `.use(filesModule)` and its import.
+2. Delete `src/modules/files/`, `src/infra/db/schema/files.ts` and `src/infra/db/factories/files.ts`.
+3. Remove its export from `src/infra/db/schema/index.ts`, `filesRelations` from `relations.ts`, and the factory re-export from `test/helpers.ts`.
+4. Remove the `file` statement from `src/shared/permissions.ts` if nothing else uses it.
+5. `bun run db:generate --name remove-files` (drops `files`). Stored bytes are not deleted: clean `STORAGE_PATH` or the bucket prefix `files/` yourself.
+6. Delete `test/files.test.ts`, `test/fixtures/files-oversize.ts`, `docs/examples/files.md` and its coverage row.
+7. Remove the admin overview's file counts first if the admin example stays.
+
 ## Verify
 
 ```bash
