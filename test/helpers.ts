@@ -22,4 +22,6 @@ export async function actingAs(role: Role = 'member') {
 	return { user, headers: await signIn(user.email, user.password) }
 }
 
+export * from '#infra/db/factories/categories'
+export * from '#infra/db/factories/posts'
 export * from '#infra/db/factories/users'
