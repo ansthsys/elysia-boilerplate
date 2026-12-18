@@ -16,6 +16,7 @@ Each release lists the files that changed and links to an upgrade page in `docs/
 - README, documentation index, getting-started guides and the `bun run init` project initializer.
 - Validated environment configuration with a single startup error listing every problem.
 - Response envelope, typed error classes, per-status OpenAPI error models and a global error handler.
+- Structured JSON request logging with request ids, redaction and correlated error logs.
 
 ### Changed
 

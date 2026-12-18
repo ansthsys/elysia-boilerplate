@@ -16,7 +16,7 @@ One page per topic: which options exist, which one to pick, what to change and h
 - Storage: local disk and S3-compatible storage (planned)
 - Background jobs: pg-boss workers (planned)
 - Scheduling: recurring jobs (planned)
-- Logging: structured logs and request ids (planned)
+- [Logging](guides/logging.md): structured logs and request ids
 - [Validation and errors](guides/validation-and-errors.md): error model and response envelope
 - Security: headers, CORS and rate limiting (planned)
 - OpenAPI: generated API documentation (planned)
