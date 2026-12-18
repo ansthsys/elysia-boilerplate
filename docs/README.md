@@ -21,7 +21,7 @@ One page per topic: which options exist, which one to pick, what to change and h
 - [Security](guides/security.md): headers, CORS and rate limiting
 - [OpenAPI](guides/openapi.md): generated API documentation
 - Testing: test database, helpers and factories (planned)
-- Client typing: typed client exports for consumers (planned)
+- [Client typing](guides/client-typing.md): typed client exports for consumers
 
 ## Examples
 

@@ -20,6 +20,7 @@ Each release lists the files that changed and links to an upgrade page in `docs/
 - Security headers, CORS allow-list with credentials, and per-IP rate limiting with trusted-proxy support.
 - OpenAPI document and Scalar UI at /docs, with an export script for type generation.
 - Health endpoint, server entry with graceful shutdown, and container health check.
+- Typed client exports for Eden and OpenAPI consumers, verified against four project setups.
 
 ### Changed
 
