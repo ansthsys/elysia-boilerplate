@@ -1,0 +1,57 @@
+const errors: string[] = []
+
+function read(name: string): string | undefined {
+	const value = process.env[name]?.trim()
+	return value === '' ? undefined : value
+}
+
+function str(name: string, fallback?: string): string {
+	const value = read(name) ?? fallback
+	if (value === undefined) errors.push(`${name} is required`)
+	return value ?? ''
+}
+
+function int(name: string, fallback: number, min = 0, max = Number.MAX_SAFE_INTEGER): number {
+	const value = read(name)
+	if (value === undefined) return fallback
+	const parsed = Number(value)
+	if (!Number.isInteger(parsed) || parsed < min || parsed > max)
+		errors.push(`${name} must be an integer between ${min} and ${max}`)
+	return parsed
+}
+
+function oneOf<T extends string>(name: string, allowed: readonly T[], fallback: T): T {
+	const value = read(name) ?? fallback
+	if (!allowed.includes(value as T)) errors.push(`${name} must be one of: ${allowed.join(', ')}`)
+	return value as T
+}
+
+function url(name: string, fallback?: string): string {
+	const value = str(name, fallback)
+	if (!value) return value
+	try {
+		new URL(value)
+	} catch {
+		errors.push(`${name} must be a valid URL`)
+	}
+	return value.replace(/\/+$/, '')
+}
+
+const NODE_ENV = oneOf('NODE_ENV', ['development', 'test', 'production'] as const, 'development')
+
+export const env = {
+	NODE_ENV,
+	HOST: str('HOST', '0.0.0.0'),
+	PORT: int('PORT', 3000, 1, 65535),
+	APP_NAME: str('APP_NAME', 'Elysia Boilerplate'),
+	APP_URL: url('APP_URL', 'http://localhost:3000'),
+} as const
+
+export const isProduction = env.NODE_ENV === 'production'
+export const isTest = env.NODE_ENV === 'test'
+
+if (isProduction && !env.APP_URL.startsWith('https://')) errors.push('APP_URL must use https:// in production')
+
+if (errors.length > 0) {
+	throw new Error(`Invalid environment:\n${errors.map((error) => `  - ${error}`).join('\n')}`)
+}
