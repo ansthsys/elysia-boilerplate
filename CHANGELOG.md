@@ -26,4 +26,6 @@ Each release lists the files that changed and links to an upgrade page in `docs/
 
 ### Fixed
 
+- Rate-limited requests are logged with status 429 and their error body includes the request id.
+
 ### Removed
