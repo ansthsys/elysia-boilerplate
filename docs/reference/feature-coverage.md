@@ -26,3 +26,5 @@ Every Elysia capability and boilerplate feature has a status: **core** (always p
 | Core | Table-derived schemas (drizzle-typebox) | core | src/infra/db/typebox.ts | test/posts.test.ts | docs/recipes/new-table.md | write schemas by hand |
 | Docs-only | MySQL / SQLite | docs | docs/recipes/switch-database.md | — | docs/recipes/switch-database.md | follow the recipe |
 | Docs-only | Database backups | docs | docs/deployment/database-backups.md | — | docs/deployment/database-backups.md | — |
+| Core | Better Auth email/password | core | src/infra/auth/index.ts | test/auth.test.ts | docs/guides/auth.md | AUTH_ENABLED=false |
+| Core | Cookie sessions | core | src/infra/auth/index.ts | test/auth.test.ts | docs/guides/auth.md | — |

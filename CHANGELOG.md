@@ -24,6 +24,7 @@ Each release lists the files that changed and links to an upgrade page in `docs/
 - PostgreSQL via Drizzle on Bun SQL, migrations as a release step, seeding CLI and a disposable test database.
 - Table-derived validation schemas through a single TypeBox adapter, plus factory and seeder conventions.
 - Database guide, switch-database recipe and backup/persistence guide.
+- Better Auth email/password authentication with cookie sessions, mounted at /api/auth and switchable with AUTH_ENABLED.
 
 ### Changed
 
