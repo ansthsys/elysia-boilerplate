@@ -23,9 +23,13 @@ describe('POST /api/auth/sign-up/email', () => {
 
 	it('ignores a role sent at sign-up', async () => {
 		const response = await post('/api/auth/sign-up/email', { ...buildUser(), role: 'admin' })
-		expect(response.status).toBe(200)
-		const body = (await response.json()) as { user: { role: string } }
-		expect(body.user.role).toBe('member')
+		// With the admin plugin loaded, Better Auth rejects the field; without it, the field is ignored.
+		if (response.status === 200) {
+			const body = (await response.json()) as { user: { role: string } }
+			expect(body.user.role).toBe('member')
+		} else {
+			expect(response.status).toBe(400)
+		}
 	})
 })
 
