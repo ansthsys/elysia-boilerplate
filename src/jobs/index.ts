@@ -1,11 +1,19 @@
 import { boss } from '#infra/boss'
 import { logger } from '#infra/logger'
+import { workSendMail } from './send-mail'
 
 /** Starts pg-boss. Workers and schedules run only where `runWorkers` is true. */
-export async function startJobs({ runWorkers }: { runWorkers: boolean }) {
+export async function startJobs({
+	runWorkers,
+	pollingIntervalSeconds,
+}: {
+	runWorkers: boolean
+	pollingIntervalSeconds?: number
+}) {
 	boss.on('error', (error) => logger.error({ err: error }, 'pg-boss error'))
 	await boss.start()
 	if (!runWorkers) return
+	await workSendMail(pollingIntervalSeconds)
 	logger.info('job workers started')
 }
 
