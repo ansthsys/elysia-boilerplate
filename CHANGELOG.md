@@ -12,6 +12,7 @@ Each release lists the files that changed and links to an upgrade page in `docs/
 - Agent entry files and Elysia skills for AI-assisted development.
 - CI pipeline: lint, typecheck, test (PostgreSQL service) and build.
 - Maintainer CI check that keeps the code compatible with the official Elysia 2 codemod.
+- Dockerfile and development compose (PostgreSQL, Mailpit, optional S3) with persistent named volumes.
 
 ### Changed
 
