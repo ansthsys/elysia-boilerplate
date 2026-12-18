@@ -61,6 +61,18 @@ Every variable the app reads, grouped by area. Bun loads them from `.env` and `.
 | `SMTP_USER`     | —                                         | no                                      | SMTP user name                                                                                                                                   |
 | `SMTP_PASSWORD` | —                                         | when `SMTP_USER` is set                 | SMTP password or provider API key                                                                                                                |
 
+## Storage
+
+| Variable                | Default     | Required                | Description                                                         |
+| ----------------------- | ----------- | ----------------------- | ------------------------------------------------------------------- |
+| `STORAGE_PATH`          | `./storage` | no                      | Folder for local storage (git-ignored); `./storage/test` in tests   |
+| `STORAGE_MAX_FILE_SIZE` | `5m`        | no                      | Upload size limit: bytes with an optional `k` or `m` suffix         |
+| `S3_BUCKET`             | —           | no                      | Bucket name; empty means local storage                              |
+| `S3_REGION`             | `us-east-1` | no                      | Region (`auto` for Cloudflare R2)                                   |
+| `S3_ENDPOINT`           | —           | no                      | Endpoint URL for non-AWS services (R2, MinIO, Spaces, B2, Supabase) |
+| `S3_ACCESS_KEY_ID`      | —           | when `S3_BUCKET` is set | Access key                                                          |
+| `S3_SECRET_ACCESS_KEY`  | —           | when `S3_BUCKET` is set | Secret key                                                          |
+
 ## Platform
 
 | Variable | Default | Required | Description                                                                                                  |
