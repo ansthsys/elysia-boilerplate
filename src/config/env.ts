@@ -94,6 +94,13 @@ export const env = {
 	SMTP_SECURE: bool('SMTP_SECURE', false),
 	SMTP_USER: read('SMTP_USER'),
 	SMTP_PASSWORD: read('SMTP_PASSWORD'),
+	STORAGE_PATH: str('STORAGE_PATH', './storage'),
+	STORAGE_MAX_FILE_SIZE: str('STORAGE_MAX_FILE_SIZE', '5m'),
+	S3_BUCKET: read('S3_BUCKET'),
+	S3_REGION: str('S3_REGION', 'us-east-1'),
+	S3_ENDPOINT: read('S3_ENDPOINT'),
+	S3_ACCESS_KEY_ID: read('S3_ACCESS_KEY_ID'),
+	S3_SECRET_ACCESS_KEY: read('S3_SECRET_ACCESS_KEY'),
 	VERCEL: Boolean(read('VERCEL')),
 } as const
 
@@ -120,6 +127,12 @@ if (env.MAIL_REPLY_TO && !env.MAIL_REPLY_TO.includes('@')) errors.push('MAIL_REP
 
 if (isProduction && env.AUTH_ENABLED && env.AUTH_REQUIRE_EMAIL_VERIFICATION && !env.SMTP_HOST)
 	errors.push('SMTP_HOST is required in production when AUTH_REQUIRE_EMAIL_VERIFICATION=true')
+
+if (!/^\d+[km]?$/.test(env.STORAGE_MAX_FILE_SIZE))
+	errors.push('STORAGE_MAX_FILE_SIZE must be a number of bytes with an optional k or m suffix, e.g. 5m')
+if (env.S3_ENDPOINT && !URL.canParse(env.S3_ENDPOINT)) errors.push('S3_ENDPOINT must be a valid URL')
+if (env.S3_BUCKET && !env.S3_ACCESS_KEY_ID) errors.push('S3_ACCESS_KEY_ID is required when S3_BUCKET is set')
+if (env.S3_BUCKET && !env.S3_SECRET_ACCESS_KEY) errors.push('S3_SECRET_ACCESS_KEY is required when S3_BUCKET is set')
 
 const EXAMPLE_AUTH_SECRET = 'replace-me-with-openssl-rand-base64-32-output'
 if (env.AUTH_ENABLED && env.BETTER_AUTH_SECRET.length < 32)
