@@ -36,7 +36,7 @@ One page per topic: which options exist, which one to pick, what to change and h
 ## Recipes
 
 - New module: add a module with model, repository, service and controller (planned)
-- New table: add a Drizzle table, migration and factory (planned)
+- [New table](recipes/new-table.md): add a Drizzle table, migration and factory
 - New auth plugin: enable another Better Auth plugin (planned)
 - New job: add a pg-boss job and its worker (planned)
 - Swap email provider: use a provider SDK instead of SMTP (planned)

@@ -23,3 +23,4 @@ Every Elysia capability and boilerplate feature has a status: **core** (always p
 | Core | Eden Treaty typing | core | src/client.ts | test/client.test.ts + maintainer consumers job | docs/guides/client-typing.md | use OpenAPI types |
 | Core | Drizzle ORM on Bun SQL (PostgreSQL) | core | src/infra/db | test/db.test.ts | docs/guides/database.md | — |
 | Core | Testing (bun test + Eden + disposable DB) | core | test/ | all | docs/guides/testing.md | — |
+| Core | Table-derived schemas (drizzle-typebox) | core | src/infra/db/typebox.ts | test/posts.test.ts | docs/recipes/new-table.md | write schemas by hand |
