@@ -16,13 +16,13 @@ export const categoriesModule = new Elysia({
 		response: { 200: CategoryListResponse, ...errorResponses() },
 		detail: { summary: 'List categories' },
 	})
-	.post('/', async ({ body, status }) => status(201, ok(await CategoryService.create(body))), {
+	.post('/', async ({ body, user, status }) => status(201, ok(await CategoryService.create(user, body))), {
 		permission: { category: ['create'] },
 		body: CategoryCreate,
 		response: { 201: CategoryResponse, ...errorResponses(401, 403, 404, 409) },
 		detail: { summary: 'Create a category' },
 	})
-	.patch('/:id', async ({ params, body }) => ok(await CategoryService.update(params.id, body)), {
+	.patch('/:id', async ({ params, body, user }) => ok(await CategoryService.update(user, params.id, body)), {
 		permission: { category: ['update'] },
 		params: IdParams,
 		body: CategoryUpdate,
@@ -31,8 +31,8 @@ export const categoriesModule = new Elysia({
 	})
 	.delete(
 		'/:id',
-		async ({ params, status }) => {
-			await CategoryService.remove(params.id)
+		async ({ params, user, status }) => {
+			await CategoryService.remove(user, params.id)
 			return status(204, undefined)
 		},
 		{

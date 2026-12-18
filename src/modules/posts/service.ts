@@ -1,6 +1,7 @@
 import { env } from '#config/env'
 import { ConflictError, ForbiddenError, NotFoundError, UnprocessableError } from '#http/errors'
 import { type Actor, can } from '#infra/auth/access'
+import * as AuditService from '#modules/audit/service'
 import * as CategoryService from '#modules/categories/service'
 import * as NotificationService from '#modules/notifications/service'
 import { pageMeta } from '#shared'
@@ -56,6 +57,7 @@ export async function update(actor: Actor, id: string, input: PostUpdate) {
 	await assertCategory(input.categoryId)
 	const updated = await repository.update(id, { ...input, ...(publishing && { publishedAt: new Date() }) })
 	if (!updated) throw new NotFoundError('Post')
+	await AuditService.record(actor, 'post.updated', { type: 'post', id }, { fields: Object.keys(input) })
 	return updated
 }
 
@@ -63,13 +65,15 @@ export async function remove(actor: Actor, id: string) {
 	const post = await get(id)
 	if (!isOwnerOr(actor, post, 'delete')) throw new ForbiddenError()
 	await repository.remove(id)
+	await AuditService.record(actor, 'post.deleted', { type: 'post', id })
 }
 
-export async function publish(id: string) {
+export async function publish(actor: Actor, id: string) {
 	const post = await get(id)
 	if (post.status === 'published') throw new ConflictError('Post is already published')
 	const published = await repository.update(id, { status: 'published', publishedAt: new Date() })
 	if (!published) throw new NotFoundError('Post')
+	await AuditService.record(actor, 'post.published', { type: 'post', id })
 	// Example: notifications (docs/examples/notifications.md)
 	await NotificationService.notify(published.authorId, {
 		type: 'post.published',

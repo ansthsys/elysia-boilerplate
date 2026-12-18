@@ -68,7 +68,7 @@ export const postsModule = new Elysia({ name: 'module.posts', prefix: '/api/post
 			detail: { summary: 'Delete a post' },
 		},
 	)
-	.post('/:id/publish', async ({ params }) => ok(await PostService.publish(params.id)), {
+	.post('/:id/publish', async ({ params, user }) => ok(await PostService.publish(user, params.id)), {
 		permission: { post: ['update'] },
 		params: IdParams,
 		response: { 200: PostResponse, ...errorResponses(401, 403, 404, 409) },
