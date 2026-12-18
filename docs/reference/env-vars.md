@@ -13,3 +13,9 @@ Every variable the app reads, grouped by area. Bun loads them from `.env` and `.
 | `PORT`     | `3000`                  | no              | Port the server listens on, 1–65535                                 |
 | `APP_NAME` | `Elysia Boilerplate`    | no              | Display name used in API info and generated documentation           |
 | `APP_URL`  | `http://localhost:3000` | production: yes | Public base URL, without a trailing slash; `https://` in production |
+
+## Logging
+
+| Variable    | Default                                | Required | Description                                                    |
+| ----------- | -------------------------------------- | -------- | -------------------------------------------------------------- |
+| `LOG_LEVEL` | `info` (`silent` when `NODE_ENV=test`) | no       | `fatal`, `error`, `warn`, `info`, `debug`, `trace` or `silent` |
