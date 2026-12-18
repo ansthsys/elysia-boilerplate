@@ -13,7 +13,7 @@ The API ships with safe default headers, an explicit CORS allow-list that works 
 
 ## How it works
 
-`src/app.ts` registers the plugins in this order: security headers, request logger, error handler, CORS, rate limit. Headers are set in `onRequest`, so they are present on every response, including errors and unknown routes.
+`src/app.ts` registers the plugins in this order: security headers, request logger, rate limit, error handler, CORS. The rate limiter comes before the error handler so its `Retry-After` header reaches 429 responses. Headers are set in `onRequest`, so they are present on every response, including errors and unknown routes.
 
 ## Configuration
 
@@ -89,7 +89,7 @@ Expected: `access-control-allow-origin: https://app.example.com` and `access-con
 
 ## Rate limiting
 
-[`elysia-rate-limit`](https://github.com/rayriffy/elysia-rate-limit) counts requests per client IP in memory. Over the limit, the API answers `429` with `{ "error": { "code": "RATE_LIMITED", "message": "Too many requests" } }` and `Retry-After` / `RateLimit-*` headers.
+[`elysia-rate-limit`](https://github.com/rayriffy/elysia-rate-limit) counts requests per client IP in memory. Allowed responses carry `RateLimit-Limit`, `RateLimit-Remaining` and `RateLimit-Reset`. Over the limit, the API answers `429` with `{ "error": { "code": "RATE_LIMITED", "message": "Too many requests", "requestId": "..." } }` and `Retry-After` set to the window length in seconds, an upper bound on the wait.
 
 **Change**
 
