@@ -16,6 +16,9 @@ async function waitFor<T>(find: () => T | undefined | Promise<T | undefined>, ti
 	throw new Error('waitFor: timed out')
 }
 
+// Queued work is polled for up to 15 s; the test timeout must outlast that window (Bun's default is 5 s).
+const POLL_TIMEOUT_MS = 20_000
+
 beforeAll(async () => {
 	await startJobs({ runWorkers: true, pollingIntervalSeconds: 0.5 })
 })
@@ -25,37 +28,49 @@ afterAll(async () => {
 })
 
 describe('jobs', () => {
-	it('sends a queued email through the worker', async () => {
-		const subject = `Queued ${Bun.randomUUIDv7()}`
-		await queueMail('q@example.test', { subject, text: 'x' })
-		const mail = await waitFor(() => recentMails.find((entry) => entry.subject === subject))
-		expect(mail.to).toEqual(['q@example.test'])
-	})
+	it(
+		'sends a queued email through the worker',
+		async () => {
+			const subject = `Queued ${Bun.randomUUIDv7()}`
+			await queueMail('q@example.test', { subject, text: 'x' })
+			const mail = await waitFor(() => recentMails.find((entry) => entry.subject === subject))
+			expect(mail.to).toEqual(['q@example.test'])
+		},
+		POLL_TIMEOUT_MS,
+	)
 
-	it('retries a failing job', async () => {
-		const queue = `test-retry-${Bun.randomUUIDv7()}`
-		await boss.createQueue(queue)
-		let attempts = 0
-		await boss.work(queue, { pollingIntervalSeconds: 0.5 }, async () => {
-			attempts += 1
-			if (attempts === 1) throw new Error('first attempt fails')
-		})
-		const id = await boss.send(queue, {}, { retryLimit: 1, retryDelay: 1 })
-		const job = await waitFor(async () => {
-			const current = id ? await boss.getJobById(queue, id) : null
-			return current?.state === 'completed' ? current : undefined
-		}, 15_000)
-		expect(attempts).toBe(2)
-		expect(job.retryCount).toBe(1)
-	})
+	it(
+		'retries a failing job',
+		async () => {
+			const queue = `test-retry-${Bun.randomUUIDv7()}`
+			await boss.createQueue(queue)
+			let attempts = 0
+			await boss.work(queue, { pollingIntervalSeconds: 0.5 }, async () => {
+				attempts += 1
+				if (attempts === 1) throw new Error('first attempt fails')
+			})
+			const id = await boss.send(queue, {}, { retryLimit: 1, retryDelay: 1 })
+			const job = await waitFor(async () => {
+				const current = id ? await boss.getJobById(queue, id) : null
+				return current?.state === 'completed' ? current : undefined
+			}, 15_000)
+			expect(attempts).toBe(2)
+			expect(job.retryCount).toBe(1)
+		},
+		POLL_TIMEOUT_MS,
+	)
 
-	it('queues a welcome email on sign-up', async () => {
-		const user = await createUser()
-		const mail = await waitFor(() =>
-			recentMails.find((entry) => entry.to.includes(user.email) && entry.subject.startsWith('Welcome to')),
-		)
-		expect(mail.text).toContain(user.name)
-	})
+	it(
+		'queues a welcome email on sign-up',
+		async () => {
+			const user = await createUser()
+			const mail = await waitFor(() =>
+				recentMails.find((entry) => entry.to.includes(user.email) && entry.subject.startsWith('Welcome to')),
+			)
+			expect(mail.text).toContain(user.name)
+		},
+		POLL_TIMEOUT_MS,
+	)
 
 	it('sends the digest to admins when posts are pending', async () => {
 		const admin = await createUser({ role: 'admin' })
