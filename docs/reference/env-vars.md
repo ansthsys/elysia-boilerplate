@@ -73,6 +73,13 @@ Every variable the app reads, grouped by area. Bun loads them from `.env` and `.
 | `S3_ACCESS_KEY_ID`      | —           | when `S3_BUCKET` is set | Access key                                                          |
 | `S3_SECRET_ACCESS_KEY`  | —           | when `S3_BUCKET` is set | Secret key                                                          |
 
+## Jobs
+
+| Variable               | Default | Required | Description                                                                                                     |
+| ---------------------- | ------- | -------- | --------------------------------------------------------------------------------------------------------------- |
+| `JOBS_IN_PROCESS`      | `true`  | no       | The server runs the pg-boss workers and schedules; `false` when `bun run worker` runs them separately (example) |
+| `POSTS_DIGEST_ENABLED` | `false` | no       | Weekday 08:00 UTC email to admins about posts pending review (example)                                          |
+
 ## Platform
 
 | Variable | Default | Required | Description                                                                                                  |
