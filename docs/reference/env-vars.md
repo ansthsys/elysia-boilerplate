@@ -30,3 +30,9 @@ Every variable the app reads, grouped by area. Bun loads them from `.env` and `.
 | `RATE_LIMIT_MAX`       | `100`                                            | no       | Requests per window and client IP, at least 1                                                  |
 | `RATE_LIMIT_WINDOW_MS` | `60000`                                          | no       | Window length in milliseconds, at least 1000                                                   |
 | `OPENAPI_ENABLED`      | `true` outside production, `false` in production | no       | Serves the OpenAPI document at `/docs/json` and the Scalar UI at `/docs`                       |
+
+## Platform
+
+| Variable | Default | Required | Description                                                                                                  |
+| -------- | ------- | -------- | ------------------------------------------------------------------------------------------------------------ |
+| `VERCEL` | —       | no       | Set by Vercel; when present, `src/index.ts` exports the app without calling `listen`. Do not set it yourself |
