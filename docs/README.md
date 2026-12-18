@@ -51,7 +51,7 @@ One page per topic: which options exist, which one to pick, what to change and h
 - Container platforms (planned)
 - Vercel (planned)
 - Bun with systemd (planned)
-- Database backups: dump, restore and a nightly job (planned)
+- [Database backups](deployment/database-backups.md): dump, restore and a nightly job
 
 ## Upgrading
 
