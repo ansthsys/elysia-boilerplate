@@ -31,6 +31,7 @@ Each release lists the files that changed and links to an upgrade page in `docs/
 - GitHub OAuth sign-in, enabled when GITHUB_CLIENT_ID and GITHUB_CLIENT_SECRET are set.
 - Auth guide (switches, roles, API keys, OAuth) and recipe for adding Better Auth plugins.
 - Email sending over SMTP with a console fallback, Mailpit for development, template helpers and production sender guardrails.
+- Verification and password-reset emails with templates and a production guardrail.
 
 ### Changed
 

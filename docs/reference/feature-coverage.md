@@ -36,3 +36,4 @@ Every Elysia capability and boilerplate feature has a status: **core** (always p
 | Docs-only | Other Better Auth plugins (bearer, 2FA, passkey, organization, magic link) | docs | docs/recipes/new-auth-plugin.md | — | docs/recipes/new-auth-plugin.md | follow the recipe |
 | Core | Email (SMTP via Nodemailer, console fallback) | core | src/infra/mail.ts | test/mail.test.ts | docs/guides/email.md | unset SMTP_HOST |
 | Core | Mail templates (pure functions) | core | src/mail | test/mail.test.ts | docs/guides/email.md | — |
+| Core | Email verification and password reset | core | src/infra/auth/index.ts, src/mail | test/auth-emails.test.ts | docs/guides/email.md | AUTH_REQUIRE_EMAIL_VERIFICATION=false |
