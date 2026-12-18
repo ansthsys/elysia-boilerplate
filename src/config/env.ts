@@ -13,6 +13,15 @@ function str(name: string, fallback?: string): string {
 	return value ?? ''
 }
 
+function bool(name: string, fallback: boolean): boolean {
+	const value = read(name)
+	if (value === undefined) return fallback
+	if (value === 'true') return true
+	if (value === 'false') return false
+	errors.push(`${name} must be "true" or "false"`)
+	return fallback
+}
+
 function int(name: string, fallback: number, min = 0, max = Number.MAX_SAFE_INTEGER): number {
 	const value = read(name)
 	if (value === undefined) return fallback
@@ -60,6 +69,10 @@ export const env = {
 		NODE_ENV === 'test' ? 'silent' : 'info',
 	),
 	CORS_ORIGINS: list('CORS_ORIGINS', 'http://localhost:5173'),
+	TRUST_PROXY: bool('TRUST_PROXY', false),
+	RATE_LIMIT_ENABLED: bool('RATE_LIMIT_ENABLED', true),
+	RATE_LIMIT_MAX: int('RATE_LIMIT_MAX', 100, 1),
+	RATE_LIMIT_WINDOW_MS: int('RATE_LIMIT_WINDOW_MS', 60000, 1000),
 } as const
 
 export const isProduction = env.NODE_ENV === 'production'
