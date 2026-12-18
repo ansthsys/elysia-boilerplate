@@ -40,7 +40,7 @@ One page per topic: which options exist, which one to pick, what to change and h
 - New auth plugin: enable another Better Auth plugin (planned)
 - New job: add a pg-boss job and its worker (planned)
 - Swap email provider: use a provider SDK instead of SMTP (planned)
-- Switch database: use another database with Drizzle (planned)
+- [Switch database](recipes/switch-database.md): use another database with Drizzle
 - Remove an example: delete an example module cleanly (planned)
 - Add an Elysia plugin: register an official plugin in the app (planned)
 
