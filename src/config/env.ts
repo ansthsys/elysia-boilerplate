@@ -28,6 +28,13 @@ function oneOf<T extends string>(name: string, allowed: readonly T[], fallback: 
 	return value as T
 }
 
+function list(name: string, fallback: string): string[] {
+	return (read(name) ?? fallback)
+		.split(',')
+		.map((item) => item.trim())
+		.filter(Boolean)
+}
+
 function url(name: string, fallback?: string): string {
 	const value = str(name, fallback)
 	if (!value) return value
@@ -52,12 +59,19 @@ export const env = {
 		['fatal', 'error', 'warn', 'info', 'debug', 'trace', 'silent'],
 		NODE_ENV === 'test' ? 'silent' : 'info',
 	),
+	CORS_ORIGINS: list('CORS_ORIGINS', 'http://localhost:5173'),
 } as const
 
 export const isProduction = env.NODE_ENV === 'production'
 export const isTest = env.NODE_ENV === 'test'
 
 if (isProduction && !env.APP_URL.startsWith('https://')) errors.push('APP_URL must use https:// in production')
+
+for (const origin of env.CORS_ORIGINS) {
+	if (origin === '*') errors.push('CORS_ORIGINS must list explicit origins; "*" is not allowed with credentials')
+	else if (!URL.canParse(origin) || new URL(origin).origin !== origin)
+		errors.push(`CORS_ORIGINS entry "${origin}" must be an origin such as https://app.example.com`)
+}
 
 if (errors.length > 0) {
 	throw new Error(`Invalid environment:\n${errors.map((error) => `  - ${error}`).join('\n')}`)
