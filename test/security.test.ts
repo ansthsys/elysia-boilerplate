@@ -43,7 +43,9 @@ describe('rate limit', () => {
 			await runFixture('rate-limit', { RATE_LIMIT_ENABLED: 'true', RATE_LIMIT_MAX: '2', TRUST_PROXY: 'false' })
 		).json()
 		expect(result.statuses).toEqual([200, 200, 429])
-		expect(result.body).toMatchObject({ error: { code: 'RATE_LIMITED' } })
+		expect(result.body).toMatchObject({ error: { code: 'RATE_LIMITED', requestId: result.headers['x-request-id'] } })
+		expect(result.headers['retry-after']).toBe('60')
+		expect(result.headers['access-control-allow-origin']).toBe('http://localhost:5173')
 	})
 
 	it('uses X-Forwarded-For only when TRUST_PROXY is true', async () => {
