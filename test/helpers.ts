@@ -23,5 +23,6 @@ export async function actingAs(role: Role = 'member') {
 }
 
 export * from '#infra/db/factories/categories'
+export * from '#infra/db/factories/files'
 export * from '#infra/db/factories/posts'
 export * from '#infra/db/factories/users'
