@@ -7,7 +7,8 @@
 		"typecheck": "tsc --noEmit",
 		"lint": "biome check .",
 		"format": "biome check --write .",
-		"init": "bun scripts/init.ts"
+		"init": "bun scripts/init.ts",
+		"openapi:export": "bun scripts/openapi-export.ts"
 	},
 	"dependencies": {
 		"@elysia/cors": "1.4.3",
