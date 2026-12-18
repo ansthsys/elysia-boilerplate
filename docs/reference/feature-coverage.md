@@ -31,3 +31,4 @@ Every Elysia capability and boilerplate feature has a status: **core** (always p
 | Core | Macros (auth/role/permission guards) | core | src/http/plugins/auth-guard.ts | test/guards.test.ts | docs/guides/auth.md | remove the macro option |
 | Core | Lifecycle (onRequest/onAfterResponse/resolve) | core | src/http/plugins | test/request-logger.test.ts | docs/guides/logging.md | — |
 | Core | Better Auth admin plugin (roles, user management) | core | src/infra/auth/index.ts | test/auth-matrix.test.ts | docs/guides/auth.md | ADMIN_ENABLED=false |
+| Core | API keys (@better-auth/api-key) | core | src/infra/auth/index.ts, src/http/plugins/auth-guard.ts | test/api-keys.test.ts | docs/guides/auth.md | API_KEYS_ENABLED=false |
