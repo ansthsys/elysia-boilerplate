@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'bun:test'
 import { Writable } from 'node:stream'
+import { Elysia } from 'elysia'
 import pino from 'pino'
+import { requestLogger } from '#http/plugins/request-logger'
 import { loggerOptions } from '#infra/logger'
 
 describe('logger', () => {
@@ -16,5 +18,31 @@ describe('logger', () => {
 		logger.info({ headers: { authorization: 'Bearer x' }, password: 'p' }, 'request')
 		expect(output).toContain('[REDACTED]')
 		expect(output).not.toContain('Bearer x')
+	})
+})
+
+const app = new Elysia().use(requestLogger).get('/ok', () => 'ok')
+
+const get = (path: string, headers?: Record<string, string>) =>
+	app.handle(new Request(`http://localhost${path}`, { headers }))
+
+describe('requestLogger', () => {
+	it('generates a request id', async () => {
+		const response = await get('/ok')
+		expect(response.headers.get('x-request-id')).toMatch(
+			/^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/,
+		)
+	})
+
+	it('reuses a valid incoming request id', async () => {
+		const response = await get('/ok', { 'x-request-id': 'abc-123' })
+		expect(response.headers.get('x-request-id')).toBe('abc-123')
+	})
+
+	it('replaces an invalid incoming request id', async () => {
+		const response = await get('/ok', { 'x-request-id': 'bad id!' })
+		const id = response.headers.get('x-request-id')
+		expect(id).not.toBe('bad id!')
+		expect(id).toMatch(/^[0-9a-f-]{36}$/)
 	})
 })
