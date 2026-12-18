@@ -27,6 +27,7 @@ Production-ready Elysia v1 + Bun REST API boilerplate: official libraries used d
 - **Core** Docker Compose for development: PostgreSQL, Mailpit and an optional S3-compatible service, all on named volumes.
 - **Core** Agent entry files and the official Elysia skills.
 - **Core** Better Auth: email/password with cookie sessions, `auth` / `role` / `permission` route guards and a role/permission table. Admin user management on by default; API keys and GitHub OAuth opt in by environment.
+- **Core** Email over SMTP (any provider) with a console fallback, Mailpit in development, pure templates, verification and password-reset emails, and production sender guardrails.
 
 Planned. See the roadmap issue.
 
@@ -66,7 +67,15 @@ Then edit `name` in `package.json`, delete the `init` script entry, and keep `bo
 
 ### Email
 
-Planned. See the roadmap issue.
+| Option                   | Use when                                             | You change                                |
+| ------------------------ | ---------------------------------------------------- | ----------------------------------------- |
+| Console (no `SMTP_HOST`) | tests, or a quick start without Docker               | nothing                                   |
+| Mailpit                  | local development with a real inbox                  | nothing (`.env.example` points to it)     |
+| SMTP provider            | production                                           | `SMTP_*` and `MAIL_FROM`                  |
+| Provider SDK             | batch API or provider-only features                  | `src/infra/mail.ts`                       |
+| Queued sending           | high volume or slow providers; non-blocking requests | enqueue a job instead of `await sendMail` |
+
+Details: [Email guide](docs/guides/email.md).
 
 ### Storage
 
