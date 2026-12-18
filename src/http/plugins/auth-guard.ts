@@ -38,6 +38,15 @@ async function requireUser(request: Request): Promise<{ user: AuthUser; session:
 	throw new UnauthorizedError()
 }
 
+/** The signed-in user for routes that also serve anonymous visitors; `null` when auth is off or there is no session. */
+export async function optionalUser(request: Request): Promise<AuthUser | null> {
+	if (!env.AUTH_ENABLED) return null
+	const session = await auth.api.getSession({ headers: request.headers })
+	if (!session) return null
+	setRequestUser(request, session.user.id)
+	return session.user
+}
+
 function requireAdminFeature() {
 	if (!env.AUTH_ENABLED || !env.ADMIN_ENABLED) throw new NotFoundError('Route')
 }
