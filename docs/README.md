@@ -10,7 +10,7 @@ One page per topic: which options exist, which one to pick, what to change and h
 
 ## Guides
 
-- Auth: sessions, roles, permissions, API keys and GitHub OAuth (planned)
+- [Auth](guides/auth.md): sessions, roles, permissions, API keys and GitHub OAuth
 - [Database](guides/database.md): Drizzle on Bun SQL, migrations, seeding
 - Email: console and SMTP transports, templates (planned)
 - Storage: local disk and S3-compatible storage (planned)
@@ -37,7 +37,7 @@ One page per topic: which options exist, which one to pick, what to change and h
 
 - New module: add a module with model, repository, service and controller (planned)
 - [New table](recipes/new-table.md): add a Drizzle table, migration and factory
-- New auth plugin: enable another Better Auth plugin (planned)
+- [New auth plugin](recipes/new-auth-plugin.md): enable another Better Auth plugin
 - New job: add a pg-boss job and its worker (planned)
 - Swap email provider: use a provider SDK instead of SMTP (planned)
 - [Switch database](recipes/switch-database.md): use another database with Drizzle
