@@ -14,8 +14,8 @@ One page per topic: which options exist, which one to pick, what to change and h
 - [Database](guides/database.md): Drizzle on Bun SQL, migrations, seeding
 - [Email](guides/email.md): console and SMTP transports, templates
 - [Storage](guides/storage.md): local disk and S3-compatible storage
-- Background jobs: pg-boss workers (planned)
-- Scheduling: recurring jobs (planned)
+- [Background jobs](guides/background-jobs.md): pg-boss workers, serverless options
+- [Scheduling](guides/scheduling.md): recurring jobs
 - [Logging](guides/logging.md): structured logs and request ids
 - [Validation and errors](guides/validation-and-errors.md): error model and response envelope
 - [Security](guides/security.md): headers, CORS and rate limiting
@@ -28,6 +28,7 @@ One page per topic: which options exist, which one to pick, what to change and h
 - [Posts and categories](examples/posts-categories.md): CRUD module reference
 - [Files](examples/files.md): upload and download
 - [Admin](examples/admin.md): overview and user listing
+- [Background jobs](examples/background-jobs.md): queued email, welcome email, weekday digest
 - Notifications: in-app and email (planned)
 - Audit log: who changed what (planned)
 - Realtime: authenticated WebSocket (planned)
@@ -38,7 +39,7 @@ One page per topic: which options exist, which one to pick, what to change and h
 - [New module](recipes/new-module.md): add a module with model, repository, service and controller
 - [New table](recipes/new-table.md): add a Drizzle table, migration and factory
 - [New auth plugin](recipes/new-auth-plugin.md): enable another Better Auth plugin
-- New job: add a pg-boss job and its worker (planned)
+- [New job](recipes/new-job.md): add a pg-boss job and its worker
 - [Swap email provider](recipes/swap-email-provider.md): use a provider SDK instead of SMTP
 - [Switch database](recipes/switch-database.md): use another database with Drizzle
 - [Remove an example](recipes/remove-an-example.md): delete an example module cleanly

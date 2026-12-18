@@ -37,6 +37,7 @@ Each release lists the files that changed and links to an upgrade page in `docs/
 - Posts and categories example with ownership, permissions, pagination, filters and a review workflow; new-module and remove-an-example recipes.
 - File upload example with content-type detection, ownership and local/S3 downloads.
 - Admin example with an overview and enriched user listing on top of Better Auth's admin endpoints.
+- Background jobs and schedules with pg-boss (queued email, welcome email, weekday digest), in-process or as a separate worker.
 
 ### Changed
 

@@ -107,6 +107,7 @@ Expected: `x-request-id: abc-123`.
 **Gotchas**
 
 - `requestIdOf(request)` returns the id inside handlers and plugins; read it there instead of the header.
+- Background jobs: pass `requestIdOf(request)` from the controller when queueing on behalf of a request (`queueMail(to, message, requestId)`); the worker's `job completed` line then carries the same `requestId`.
 - CORS must expose `X-Request-Id` for browsers to read it (the CORS plugin does).
 
 ## Shipping logs

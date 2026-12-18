@@ -59,6 +59,17 @@ files (independent)
 
 Better Auth's admin plugin stays; `ADMIN_ENABLED` controls it.
 
+### Background jobs
+
+1. In `src/index.ts`, delete the `startJobs(...)` and `stopJobs()` lines (each under `// Example: background jobs`) and the import.
+2. In `src/infra/auth/index.ts`, delete `databaseHooks: welcomeHooks` (under its pointer comment) and the import.
+3. Delete `src/jobs/`, `src/infra/boss.ts`, `src/worker.ts`, `src/mail/welcome.ts` and `src/mail/posts-pending-review.ts`.
+4. Remove `JOBS_IN_PROCESS` and `POSTS_DIGEST_ENABLED` from `src/config/env.ts`, `.env.example`, `.env.test.example` and the environment reference.
+5. `bun pm pkg delete scripts.worker`, drop `src/worker.ts` from the `build` script, then `bun remove pg-boss`.
+6. Remove `PostService.listPendingReview()` and `AdminService.listAdminEmails()` if nothing else uses them.
+7. Delete `test/jobs.test.ts`, `docs/guides/background-jobs.md`, `docs/guides/scheduling.md`, `docs/recipes/new-job.md`, `docs/examples/background-jobs.md` and their coverage rows. Drop the `pgboss` schema in existing databases: `DROP SCHEMA pgboss CASCADE`.
+8. Notifications queue their emails with `queueMail`: remove them first, or switch them to `sendMail`.
+
 ## Verify
 
 ```bash
