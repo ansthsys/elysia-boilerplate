@@ -1,5 +1,6 @@
 import { Elysia } from 'elysia'
 import { env } from '#config/env'
+import { authRoutes } from '#http/plugins/auth-routes'
 import { corsPlugin } from '#http/plugins/cors'
 import { errorHandler } from '#http/plugins/error-handler'
 import { openapiPlugin } from '#http/plugins/openapi'
@@ -22,5 +23,6 @@ export const app = new Elysia({ name: 'app' })
 		detail: { hide: true },
 	})
 	.use(healthModule)
+	.use(authRoutes)
 
 export type App = typeof app
