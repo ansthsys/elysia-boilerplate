@@ -30,7 +30,7 @@ One page per topic: which options exist, which one to pick, what to change and h
 - [Admin](examples/admin.md): overview and user listing
 - [Background jobs](examples/background-jobs.md): queued email, welcome email, weekday digest
 - [Notifications](examples/notifications.md): in-app and email
-- Audit log: who changed what (planned)
+- [Audit log](examples/audit-log.md): who changed what
 - Realtime: authenticated WebSocket (planned)
 - Cache: Redis cache-aside (planned)
 

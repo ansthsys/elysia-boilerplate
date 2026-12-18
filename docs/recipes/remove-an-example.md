@@ -79,6 +79,15 @@ Better Auth's admin plugin stays; `ADMIN_ENABLED` controls it.
 5. `bun run db:generate --name remove-notifications` (drops `notifications`).
 6. Delete `test/notifications.test.ts`, `docs/examples/notifications.md` and its coverage row.
 
+### Audit log
+
+1. Delete the `AuditService.record(...)` calls and the `AuditService` imports in `src/modules/posts/service.ts` and `src/modules/categories/service.ts` (`grep -rn AuditService src`). The `actor` parameters can stay.
+2. In `src/app.ts`, remove `.use(auditModule)` and its import.
+3. Delete `src/modules/audit/` and `src/infra/db/schema/audit-logs.ts`; remove its export.
+4. Remove the `audit` statement from `src/shared/permissions.ts`.
+5. `bun run db:generate --name remove-audit-logs` (drops `audit_logs`).
+6. Delete `test/audit.test.ts`, the `auditList` check in the auth-matrix fixture and test, `docs/examples/audit-log.md` and its coverage row.
+
 ## Verify
 
 ```bash
