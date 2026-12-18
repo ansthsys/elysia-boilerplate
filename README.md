@@ -1,3 +1,131 @@
 # elysia-boilerplate
 
-Production-ready Elysia v1 + Bun REST API boilerplate. Under active construction. See the pinned roadmap issue for progress.
+[![ci](https://github.com/ansthsys/elysia-boilerplate/actions/workflows/ci.yml/badge.svg)](https://github.com/ansthsys/elysia-boilerplate/actions/workflows/ci.yml)
+[![license](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![elysia](https://img.shields.io/badge/elysia-1.4-blueviolet.svg)](https://elysiajs.com)
+[![bun](https://img.shields.io/badge/bun-%E2%89%A51.3-black.svg)](https://bun.com)
+
+Production-ready Elysia v1 + Bun REST API boilerplate: official libraries used directly, a manual in `docs/`, and variations documented as copy-paste recipes. It is under active construction; progress is tracked in the [roadmap issue](https://github.com/ansthsys/elysia-boilerplate/issues/53).
+
+## Contents
+
+- [Features](#features)
+- [Quick start](#quick-start)
+- [Start your project](#start-your-project)
+- [Choose your setup](#choose-your-setup)
+- [Project structure](#project-structure)
+- [Scripts](#scripts)
+- [Documentation](#documentation)
+- [Upgrading](#upgrading)
+- [Contributing](#contributing)
+- [License](#license)
+
+## Features
+
+- **Core** Bun, strict TypeScript and Biome, with `#` import aliases.
+- **Core** CI pipeline: lint, typecheck, test (PostgreSQL service), build and a Docker image build.
+- **Core** Docker Compose for development: PostgreSQL, Mailpit and an optional S3-compatible service, all on named volumes.
+- **Core** Agent entry files and the official Elysia skills.
+
+Planned. See the roadmap issue.
+
+## Quick start
+
+```bash
+gh repo create my-app --template ansthsys/elysia-boilerplate --private --clone
+cd my-app
+bun install
+bun run init
+docker compose up -d
+bun dev
+```
+
+Prefer the browser? Use the **Use this template** button on GitHub, then clone your new repository. If you use `git clone` instead, run `rm -rf .git && git init` first.
+
+## Start your project
+
+`bun run init` prepares a template copy:
+
+- removes the maintainer files (contribution guides, issue and PR templates, maintainer workflow, upgrade rules, codemod check);
+- sets the package name, resets the version to `0.1.0` and drops the `repository` field and the `init` script;
+- creates `.env` and `.env.test` from the examples when they do not exist;
+- deletes itself.
+
+Manual equivalent:
+
+```bash
+rm -rf CONTRIBUTING.md CHANGELOG.md SECURITY.md CODE_OF_CONDUCT.md SUPPORT.md .github/ISSUE_TEMPLATE .github/pull_request_template.md .github/workflows/maintainer.yml upgrades scripts/codemod-check.ts scripts/init.ts
+cp .env.example .env
+cp .env.test.example .env.test
+```
+
+Then edit `name` in `package.json`, delete the `init` script entry, and keep `boilerplate.version`.
+
+## Choose your setup
+
+### Email
+
+Planned. See the roadmap issue.
+
+### Storage
+
+Planned. See the roadmap issue.
+
+### Background jobs
+
+Planned. See the roadmap issue.
+
+### Auth
+
+Planned. See the roadmap issue.
+
+### Deployment
+
+Planned. See the roadmap issue.
+
+## Project structure
+
+| Path              | Role                                                                       |
+| ----------------- | -------------------------------------------------------------------------- |
+| `src/app.ts`      | Composition root: the Elysia app that the server and tests import          |
+| `test/`           | Tests, run with `bun test`                                                 |
+| `docs/`           | The manual, starting at [docs/README.md](docs/README.md)                   |
+| `docker/`         | Files mounted into the development compose services                        |
+| `scripts/`        | Project scripts                                                            |
+| `.agents/skills/` | Skills for AI agents; `.claude/skills` and `.commandcode/skills` link here |
+
+The full layout is in [project structure](docs/getting-started/project-structure.md).
+
+## Scripts
+
+| Command             | Description                                                |
+| ------------------- | ---------------------------------------------------------- |
+| `bun run build`     | Bundle the app into `dist/`                                |
+| `bun run typecheck` | Type-check with `tsc --noEmit`                             |
+| `bun run lint`      | Lint and check formatting with Biome                       |
+| `bun run format`    | Apply Biome fixes and formatting                           |
+| `bun test`          | Run the test suite                                         |
+| `bun run init`      | Turn a template copy into a clean project (removes itself) |
+
+## Documentation
+
+Start at [docs/README.md](docs/README.md). It groups every page under Getting started, Guides, Examples, Recipes, Deployment, Upgrading and Reference.
+
+| Page                                                           | Summary                                      |
+| -------------------------------------------------------------- | -------------------------------------------- |
+| [Installation](docs/getting-started/installation.md)           | Prerequisites, creating a project, first run |
+| [Configuration](docs/getting-started/configuration.md)         | How `.env` and `.env.test` are loaded        |
+| [Project structure](docs/getting-started/project-structure.md) | Folder roles and where to add code           |
+| [Feature coverage](docs/reference/feature-coverage.md)         | Status of every feature                      |
+
+## Upgrading
+
+Planned. See the roadmap issue.
+
+## Contributing
+
+Issues and pull requests are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) first: branches, Conventional Commits and the official-commands-first rule are described there.
+
+## License
+
+[MIT](LICENSE)
