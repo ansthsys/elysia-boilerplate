@@ -1,4 +1,4 @@
-import { count, desc, eq } from 'drizzle-orm'
+import { count, desc, eq, sum } from 'drizzle-orm'
 import { db } from '#infra/db/client'
 import { files } from '#infra/db/schema/files'
 import type { FileListQuery } from './model'
@@ -30,4 +30,9 @@ export async function insert(row: typeof files.$inferInsert) {
 
 export async function remove(id: string) {
 	await db.delete(files).where(eq(files.id, id))
+}
+
+export async function stats() {
+	const [row] = await db.select({ total: count(), totalBytes: sum(files.size) }).from(files)
+	return { total: row?.total ?? 0, totalBytes: Number(row?.totalBytes ?? 0) }
 }

@@ -78,3 +78,7 @@ export async function remove(actor: Actor, id: string) {
 		logger.warn({ err: error, fileId: id }, 'stored bytes could not be deleted')
 	}
 }
+
+export async function stats() {
+	return repository.stats()
+}
