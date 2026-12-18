@@ -14,6 +14,7 @@ Each release lists the files that changed and links to an upgrade page in `docs/
 - Maintainer CI check that keeps the code compatible with the official Elysia 2 codemod.
 - Dockerfile and development compose (PostgreSQL, Mailpit, optional S3) with persistent named volumes.
 - README, documentation index, getting-started guides and the `bun run init` project initializer.
+- Validated environment configuration with a single startup error listing every problem.
 
 ### Changed
 
