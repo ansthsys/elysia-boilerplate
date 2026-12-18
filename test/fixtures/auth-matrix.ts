@@ -30,6 +30,7 @@ const checks: Check[] = [
 	{ name: 'adminRouteAsAdmin', method: 'GET', path: '/__test/admin', as: 'admin' },
 	{ name: 'adminRouteAsMember', method: 'GET', path: '/__test/admin', as: 'member' },
 	{ name: 'adminOverview', method: 'GET', path: '/api/admin/overview', as: 'admin' },
+	{ name: 'auditList', method: 'GET', path: '/api/audit', as: 'admin' },
 ]
 
 const results: Record<string, number> = {}
