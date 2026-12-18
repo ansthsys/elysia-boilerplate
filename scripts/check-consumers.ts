@@ -4,7 +4,7 @@ import { basename, join } from 'node:path'
 
 const root = process.cwd()
 const fixtures = join(root, 'test/consumers')
-const skipped = new Set(['node_modules', '.git', 'dist', 'openapi.json'])
+const skipped = new Set(['node_modules', '.git', 'dist', 'openapi.json', '.env', '.env.test'])
 
 async function run(cmd: string[], cwd: string, env: Record<string, string> = {}) {
 	const proc = Bun.spawn(cmd, { cwd, env: { ...process.env, ...env }, stdout: 'pipe', stderr: 'pipe' })
@@ -52,6 +52,7 @@ const setups: Record<string, (dir: string) => Promise<void>> = {
 		await copyBackend(join(dir, 'be'))
 		await copyFixture('openapi', join(dir, 'fe'))
 		await run(['bun', 'install'], join(dir, 'be'))
+		await cp(join(dir, 'be/.env.example'), join(dir, 'be/.env'))
 		await run(['bun', 'run', 'openapi:export'], join(dir, 'be'), { NODE_ENV: 'development', OPENAPI_ENABLED: 'true' })
 		await run(['bunx', 'openapi-typescript@7', 'be/openapi.json', '-o', 'fe/src/api.d.ts'], dir)
 		await run(['bun', 'install'], join(dir, 'fe'))
