@@ -31,6 +31,12 @@ Every variable the app reads, grouped by area. Bun loads them from `.env` and `.
 | `RATE_LIMIT_WINDOW_MS` | `60000`                                          | no       | Window length in milliseconds, at least 1000                                                   |
 | `OPENAPI_ENABLED`      | `true` outside production, `false` in production | no       | Serves the OpenAPI document at `/docs/json` and the Scalar UI at `/docs`                       |
 
+## Database
+
+| Variable       | Default | Required | Description                                                                                                                                                  |
+| -------------- | ------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `DATABASE_URL` | —       | yes      | PostgreSQL connection URL (`postgres://` or `postgresql://`); add `?sslmode=require` for managed providers. In tests the database name must end with `_test` |
+
 ## Platform
 
 | Variable | Default | Required | Description                                                                                                  |

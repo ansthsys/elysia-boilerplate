@@ -21,6 +21,7 @@ Each release lists the files that changed and links to an upgrade page in `docs/
 - OpenAPI document and Scalar UI at /docs, with an export script for type generation.
 - Health endpoint, server entry with graceful shutdown, and container health check.
 - Typed client exports for Eden and OpenAPI consumers, verified against four project setups.
+- PostgreSQL via Drizzle on Bun SQL, migrations as a release step, seeding CLI and a disposable test database.
 
 ### Changed
 
