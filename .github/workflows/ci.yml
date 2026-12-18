@@ -67,6 +67,7 @@ jobs:
     env:
       DATABASE_URL: postgresql://postgres:postgres@db:5432/app
       APP_URL: https://ci.example.test
+      BETTER_AUTH_SECRET: ci-secret-that-is-at-least-32-characters-long
     steps:
       - uses: actions/checkout@v4
       - run: docker build -t app:ci .
@@ -81,10 +82,10 @@ jobs:
           done
       - name: Run migrations
         run: |
-          docker run --rm --network ci -e DATABASE_URL=$DATABASE_URL -e APP_URL=$APP_URL app:ci bun dist/infra/db/migrate.js
+          docker run --rm --network ci -e DATABASE_URL=$DATABASE_URL -e APP_URL=$APP_URL -e BETTER_AUTH_SECRET=$BETTER_AUTH_SECRET app:ci bun dist/infra/db/migrate.js
       - name: Smoke test the container
         run: |
-          docker run -d --name api --network ci -p 3000:3000 -e DATABASE_URL=$DATABASE_URL -e APP_URL=$APP_URL app:ci
+          docker run -d --name api --network ci -p 3000:3000 -e DATABASE_URL=$DATABASE_URL -e APP_URL=$APP_URL -e BETTER_AUTH_SECRET=$BETTER_AUTH_SECRET app:ci
           for i in $(seq 1 30); do
             body=$(curl -fsS http://localhost:3000/health || true)
             if echo "$body" | grep -q '"database":"ok"'; then

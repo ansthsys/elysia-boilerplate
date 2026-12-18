@@ -37,6 +37,13 @@ Every variable the app reads, grouped by area. Bun loads them from `.env` and `.
 | -------------- | ------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `DATABASE_URL` | —       | yes      | PostgreSQL connection URL (`postgres://` or `postgresql://`); add `?sslmode=require` for managed providers. In tests the database name must end with `_test` |
 
+## Auth
+
+| Variable             | Default | Required                | Description                                                                                                                       |
+| -------------------- | ------- | ----------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| `AUTH_ENABLED`       | `true`  | no                      | `false` turns off Better Auth: `/api/auth/*` answers 404                                                                          |
+| `BETTER_AUTH_SECRET` | —       | yes when `AUTH_ENABLED` | Signs sessions and tokens; at least 32 characters (`openssl rand -base64 32`). The `.env.example` value is rejected in production |
+
 ## Platform
 
 | Variable | Default | Required | Description                                                                                                  |
