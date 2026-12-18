@@ -13,9 +13,10 @@ import pkg from '../package.json'
 export const app = new Elysia({ name: 'app' })
 	.use(securityHeaders)
 	.use(requestLogger)
+	// Before errorHandler: its onError adds Retry-After, and errorHandler ends the onError chain.
+	.use(rateLimitPlugin)
 	.use(errorHandler)
 	.use(corsPlugin)
-	.use(rateLimitPlugin)
 	.use(openapiPlugin)
 	.get('/', () => ok({ name: env.APP_NAME, version: pkg.version, docs: env.OPENAPI_ENABLED ? '/docs' : null }), {
 		detail: { hide: true },
