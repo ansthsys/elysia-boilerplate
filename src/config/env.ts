@@ -80,6 +80,7 @@ export const env = {
 	DATABASE_URL: str('DATABASE_URL'),
 	AUTH_ENABLED: bool('AUTH_ENABLED', true),
 	BETTER_AUTH_SECRET: read('BETTER_AUTH_SECRET') ?? '',
+	ADMIN_ENABLED: bool('ADMIN_ENABLED', true),
 	VERCEL: Boolean(read('VERCEL')),
 } as const
 
