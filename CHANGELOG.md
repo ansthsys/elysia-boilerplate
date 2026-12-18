@@ -26,6 +26,7 @@ Each release lists the files that changed and links to an upgrade page in `docs/
 - Database guide, switch-database recipe and backup/persistence guide.
 - Better Auth email/password authentication with cookie sessions, mounted at /api/auth and switchable with AUTH_ENABLED.
 - Route guards (auth, role, permission), role/permission table and can() helper for services.
+- Admin plugin with roles and user management, switchable with ADMIN_ENABLED without migrations.
 
 ### Changed
 
