@@ -4,6 +4,9 @@ import { startJobs, stopJobs } from '#jobs/index'
 import * as NotificationService from '#modules/notifications/service'
 import { actingAs, api, createPost, createUser } from './helpers'
 
+// Queued work is polled for up to 15 s; the test timeout must outlast that window (Bun's default is 5 s).
+const POLL_TIMEOUT_MS = 20_000
+
 beforeAll(async () => {
 	await startJobs({ runWorkers: true, pollingIntervalSeconds: 0.5 })
 })
@@ -57,23 +60,29 @@ describe('POST /api/notifications/read-all', () => {
 })
 
 describe('publishing', () => {
-	it('notifies the author when a post is published', async () => {
-		const { user: author, headers: authorHeaders } = await actingAs('member')
-		const post = await createPost({ authorId: author.id, status: 'pending_review' })
-		const { headers: adminHeaders } = await actingAs('admin')
-		await api.api.posts({ id: post.id }).publish.post(undefined, { headers: adminHeaders })
+	it(
+		'notifies the author when a post is published',
+		async () => {
+			const { user: author, headers: authorHeaders } = await actingAs('member')
+			const post = await createPost({ authorId: author.id, status: 'pending_review' })
+			const { headers: adminHeaders } = await actingAs('admin')
+			await api.api.posts({ id: post.id }).publish.post(undefined, { headers: adminHeaders })
 
-		const { data } = await api.api.notifications.get({ query, headers: authorHeaders })
-		expect(data?.data[0]).toMatchObject({ type: 'post.published', body: post.title })
+			const { data } = await api.api.notifications.get({ query, headers: authorHeaders })
+			expect(data?.data[0]).toMatchObject({ type: 'post.published', body: post.title })
 
-		const deadline = Date.now() + 10_000
-		let mail = recentMails.find(
-			(entry) => entry.to.includes(author.email) && entry.subject === 'Your post was published',
-		)
-		while (!mail && Date.now() < deadline) {
-			await Bun.sleep(100)
-			mail = recentMails.find((entry) => entry.to.includes(author.email) && entry.subject === 'Your post was published')
-		}
-		expect(mail?.text).toContain(post.title)
-	})
+			const deadline = Date.now() + 10_000
+			let mail = recentMails.find(
+				(entry) => entry.to.includes(author.email) && entry.subject === 'Your post was published',
+			)
+			while (!mail && Date.now() < deadline) {
+				await Bun.sleep(100)
+				mail = recentMails.find(
+					(entry) => entry.to.includes(author.email) && entry.subject === 'Your post was published',
+				)
+			}
+			expect(mail?.text).toContain(post.title)
+		},
+		POLL_TIMEOUT_MS,
+	)
 })
