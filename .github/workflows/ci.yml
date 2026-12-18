@@ -64,15 +64,31 @@ jobs:
   docker:
     name: docker
     runs-on: ubuntu-latest
+    env:
+      DATABASE_URL: postgresql://postgres:postgres@db:5432/app
+      APP_URL: https://ci.example.test
     steps:
       - uses: actions/checkout@v4
       - run: docker build -t app:ci .
+      - name: Start PostgreSQL
+        run: |
+          docker network create ci
+          docker run -d --name db --network ci -v pgdata:/var/lib/postgresql/data \
+            -e POSTGRES_PASSWORD=postgres -e POSTGRES_DB=app postgres:17-alpine
+          for i in $(seq 1 30); do
+            docker exec db pg_isready -h 127.0.0.1 -U postgres -d app && break
+            sleep 1
+          done
+      - name: Run migrations
+        run: |
+          docker run --rm --network ci -e DATABASE_URL=$DATABASE_URL -e APP_URL=$APP_URL app:ci bun dist/infra/db/migrate.js
       - name: Smoke test the container
         run: |
-          docker run -d --name api -p 3000:3000 -e APP_URL=https://ci.example.test app:ci
+          docker run -d --name api --network ci -p 3000:3000 -e DATABASE_URL=$DATABASE_URL -e APP_URL=$APP_URL app:ci
           for i in $(seq 1 30); do
-            if curl -fsS http://localhost:3000/health; then
-              echo
+            body=$(curl -fsS http://localhost:3000/health || true)
+            if echo "$body" | grep -q '"database":"ok"'; then
+              echo "$body"
               echo "health ok"
               exit 0
             fi
@@ -80,3 +96,16 @@ jobs:
           done
           docker logs api
           exit 1
+      - name: Check database persistence
+        run: |
+          docker exec db psql -U postgres -d app -c "CREATE TABLE persist_check (id int); INSERT INTO persist_check VALUES (1);"
+          docker rm -f db
+          docker run -d --name db --network ci -v pgdata:/var/lib/postgresql/data \
+            -e POSTGRES_PASSWORD=postgres -e POSTGRES_DB=app postgres:17-alpine
+          for i in $(seq 1 30); do
+            docker exec db pg_isready -h 127.0.0.1 -U postgres -d app && break
+            sleep 1
+          done
+          count=$(docker exec db psql -U postgres -d app -tAc "SELECT count(*) FROM persist_check")
+          echo "persisted rows: $count"
+          test "$count" = "1"

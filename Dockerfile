@@ -16,6 +16,7 @@ ENV NODE_ENV=production
 COPY --from=deps /app/node_modules ./node_modules
 COPY package.json ./
 COPY --from=build /app/dist ./dist
+COPY drizzle ./drizzle
 RUN mkdir -p /app/storage && chown -R bun:bun /app/storage
 USER bun
 EXPOSE 3000
