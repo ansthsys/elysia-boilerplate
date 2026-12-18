@@ -9,6 +9,7 @@ import { requestLogger } from '#http/plugins/request-logger'
 import { securityHeaders } from '#http/plugins/security-headers'
 import { ok } from '#http/responses'
 import { categoriesModule } from '#modules/categories/index'
+import { filesModule } from '#modules/files/index'
 import { healthModule } from '#modules/health/index'
 import { postsModule } from '#modules/posts/index'
 import pkg from '../package.json'
@@ -29,5 +30,6 @@ export const app = new Elysia({ name: 'app' })
 	// Examples: removable, see docs/recipes/remove-an-example.md
 	.use(categoriesModule)
 	.use(postsModule)
+	.use(filesModule)
 
 export type App = typeof app
