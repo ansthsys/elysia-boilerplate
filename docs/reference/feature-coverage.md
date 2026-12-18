@@ -41,3 +41,5 @@ Every Elysia capability and boilerplate feature has a status: **core** (always p
 | Docs-only | React Email templates | docs | docs/guides/email.md | — | docs/guides/email.md | — |
 | Docs-only | Bounce/complaint webhooks | docs | docs/reference/email-deliverability.md | — | docs/reference/email-deliverability.md | — |
 | Core | File storage (Bun.file / Bun S3Client) | core | src/infra/storage.ts | test/storage.test.ts | docs/guides/storage.md | unset S3_BUCKET for local |
+| Example | CRUD, ownership, pagination (posts/categories) | example | src/modules/posts, src/modules/categories | test/posts.test.ts, test/categories.test.ts | docs/examples/posts-categories.md | remove the example |
+| Core | Routing, groups, params, query | core | src/modules/* | test/posts.test.ts | docs/recipes/new-module.md | — |
