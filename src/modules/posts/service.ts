@@ -1,6 +1,8 @@
+import { env } from '#config/env'
 import { ConflictError, ForbiddenError, NotFoundError, UnprocessableError } from '#http/errors'
 import { type Actor, can } from '#infra/auth/access'
 import * as CategoryService from '#modules/categories/service'
+import * as NotificationService from '#modules/notifications/service'
 import { pageMeta } from '#shared'
 import type { MyPostsQuery, Post, PostCreate, PostListQuery, PostUpdate } from './model'
 import * as repository from './repository'
@@ -68,6 +70,14 @@ export async function publish(id: string) {
 	if (post.status === 'published') throw new ConflictError('Post is already published')
 	const published = await repository.update(id, { status: 'published', publishedAt: new Date() })
 	if (!published) throw new NotFoundError('Post')
+	// Example: notifications (docs/examples/notifications.md)
+	await NotificationService.notify(published.authorId, {
+		type: 'post.published',
+		title: 'Your post was published',
+		body: published.title,
+		url: `${env.APP_URL}/api/posts/${published.id}`,
+		email: true,
+	})
 	return published
 }
 
