@@ -18,6 +18,7 @@ describe('auth and admin switches', () => {
 			adminRouteAsAdmin: 200,
 			adminRouteAsMember: 403,
 			adminOverview: 200,
+			auditList: 200,
 		})
 		expect(docsPaths.some((path) => path.includes('/api/auth/admin'))).toBe(true)
 	})
@@ -33,6 +34,7 @@ describe('auth and admin switches', () => {
 			adminRouteAsAdmin: 404,
 			adminRouteAsMember: 404,
 			adminOverview: 404,
+			auditList: 404,
 		})
 		expect(docsPaths.some((path) => path.includes('/api/auth/admin'))).toBe(false)
 		expect(docsPaths.some((path) => path.includes('/__test/admin'))).toBe(false)
