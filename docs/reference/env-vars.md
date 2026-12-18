@@ -43,6 +43,7 @@ Every variable the app reads, grouped by area. Bun loads them from `.env` and `.
 | -------------------- | ------- | ----------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
 | `AUTH_ENABLED`       | `true`  | no                      | `false` turns off Better Auth: `/api/auth/*` answers 404                                                                          |
 | `BETTER_AUTH_SECRET` | —       | yes when `AUTH_ENABLED` | Signs sessions and tokens; at least 32 characters (`openssl rand -base64 32`). The `.env.example` value is rejected in production |
+| `ADMIN_ENABLED`      | `true`  | no                      | Roles, admin endpoints and `role` / `permission` guards; `false` hides them (404) and makes `can()` return `false`                |
 
 ## Platform
 
