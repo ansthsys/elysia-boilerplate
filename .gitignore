@@ -40,3 +40,14 @@ yarn-error.log*
 **/*.log
 package-lock.json
 **/*.bun
+
+# Boilerplate additions
+dist/
+.env
+.env.*
+!.env.example
+!.env.test.example
+!.env.production.example
+storage/*
+!storage/.gitkeep
+openapi.json
