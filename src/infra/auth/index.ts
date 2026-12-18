@@ -19,6 +19,10 @@ export const auth = betterAuth({
 			role: { type: 'string', required: false, input: false, defaultValue: DEFAULT_ROLE },
 		},
 	},
+	socialProviders:
+		env.GITHUB_CLIENT_ID && env.GITHUB_CLIENT_SECRET
+			? { github: { clientId: env.GITHUB_CLIENT_ID, clientSecret: env.GITHUB_CLIENT_SECRET } }
+			: {},
 	emailAndPassword: { enabled: true, minPasswordLength: 8, maxPasswordLength: 128 },
 	session: { expiresIn: 60 * 60 * 24 * 7, updateAge: 60 * 60 * 24 },
 	rateLimit: { enabled: env.RATE_LIMIT_ENABLED, window: 60, max: 20 },
