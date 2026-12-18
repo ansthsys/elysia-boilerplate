@@ -81,6 +81,7 @@ export const env = {
 	AUTH_ENABLED: bool('AUTH_ENABLED', true),
 	BETTER_AUTH_SECRET: read('BETTER_AUTH_SECRET') ?? '',
 	ADMIN_ENABLED: bool('ADMIN_ENABLED', true),
+	API_KEYS_ENABLED: bool('API_KEYS_ENABLED', false),
 	VERCEL: Boolean(read('VERCEL')),
 } as const
 
