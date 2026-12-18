@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'bun:test'
 import { app } from '#app'
+import { env } from '#config/env'
 
 describe('GET /health', () => {
 	it('returns ok', async () => {
@@ -8,5 +9,14 @@ describe('GET /health', () => {
 		const body = (await response.json()) as { data: { status: string; uptimeSeconds: number } }
 		expect(body.data.status).toBe('ok')
 		expect(body.data.uptimeSeconds).toBeGreaterThanOrEqual(0)
+	})
+})
+
+describe('GET /', () => {
+	it('returns app info at the root', async () => {
+		const response = await app.handle(new Request('http://localhost/'))
+		expect(response.status).toBe(200)
+		const body = (await response.json()) as { data: { name: string } }
+		expect(body.data.name).toBe(env.APP_NAME)
 	})
 })

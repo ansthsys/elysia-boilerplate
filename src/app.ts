@@ -1,11 +1,14 @@
 import { Elysia } from 'elysia'
+import { env } from '#config/env'
 import { corsPlugin } from '#http/plugins/cors'
 import { errorHandler } from '#http/plugins/error-handler'
 import { openapiPlugin } from '#http/plugins/openapi'
 import { rateLimitPlugin } from '#http/plugins/rate-limit'
 import { requestLogger } from '#http/plugins/request-logger'
 import { securityHeaders } from '#http/plugins/security-headers'
+import { ok } from '#http/responses'
 import { healthModule } from '#modules/health/index'
+import pkg from '../package.json'
 
 export const app = new Elysia({ name: 'app' })
 	.use(securityHeaders)
@@ -14,6 +17,9 @@ export const app = new Elysia({ name: 'app' })
 	.use(corsPlugin)
 	.use(rateLimitPlugin)
 	.use(openapiPlugin)
+	.get('/', () => ok({ name: env.APP_NAME, version: pkg.version, docs: env.OPENAPI_ENABLED ? '/docs' : null }), {
+		detail: { hide: true },
+	})
 	.use(healthModule)
 
 export type App = typeof app
