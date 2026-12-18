@@ -1,4 +1,5 @@
 export * from './auth'
 export * from './categories'
+export * from './files'
 export * from './posts'
 export * from './relations'

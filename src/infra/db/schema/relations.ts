@@ -1,6 +1,7 @@
 import { relations } from 'drizzle-orm'
 import { users } from './auth'
 import { categories } from './categories'
+import { files } from './files'
 import { posts } from './posts'
 
 export const postsRelations = relations(posts, ({ one }) => ({
@@ -10,4 +11,8 @@ export const postsRelations = relations(posts, ({ one }) => ({
 
 export const categoriesRelations = relations(categories, ({ many }) => ({
 	posts: many(posts),
+}))
+
+export const filesRelations = relations(files, ({ one }) => ({
+	owner: one(users, { fields: [files.ownerId], references: [users.id] }),
 }))
