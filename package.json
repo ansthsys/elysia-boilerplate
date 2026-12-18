@@ -6,7 +6,8 @@
 		"build": "bun build --target=bun --minify --sourcemap=linked --outdir=dist --root=src src/app.ts",
 		"typecheck": "tsc --noEmit",
 		"lint": "biome check .",
-		"format": "biome check --write ."
+		"format": "biome check --write .",
+		"init": "bun scripts/init.ts"
 	},
 	"dependencies": {
 		"@sinclair/typebox": "0.34.52",
