@@ -22,6 +22,13 @@
       "when": 1797604631945,
       "tag": "0002_api-keys",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1797611620077,
+      "tag": "0003_posts_categories",
+      "breakpoints": true
     }
   ]
 }
