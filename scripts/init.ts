@@ -11,6 +11,8 @@ const MAINTAINER_FILES = [
 	'.github/workflows/maintainer.yml',
 	'upgrades',
 	'scripts/codemod-check.ts',
+	'scripts/check-consumers.ts',
+	'test/consumers',
 ]
 
 const name = prompt('Project name (package.json "name"):')?.trim()
