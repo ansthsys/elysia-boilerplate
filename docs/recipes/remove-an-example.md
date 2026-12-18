@@ -1,0 +1,54 @@
+# Remove an example
+
+## Goal
+
+Delete an example module you do not need, cleanly: no dead code, no unused tables, no broken tests. Examples are registered in one block in `src/app.ts`, marked `// Examples: removable`.
+
+Some examples depend on others. Remove dependents first:
+
+```
+posts-categories ← notifications ← realtime
+posts-categories ← audit-log
+posts-categories ← cache
+posts-categories ← admin (post counts)
+jobs ← notifications (queued mail), posts digest (needs posts + admin)
+files (independent)
+```
+
+## Steps
+
+### Generic procedure
+
+1. Remove the example's `.use(...)` lines from the examples block in `src/app.ts`.
+2. Delete its module folder(s) in `src/modules/`, its schema files, factories and seeders.
+3. Remove its exports from `src/infra/db/schema/index.ts`, its relations from `relations.ts`, and its seeders from `seeders/index.ts`.
+4. Remove permission statements that only it uses from `src/shared/permissions.ts`.
+5. Generate a migration that drops its tables: `bun run db:generate --name remove-<example>`; review the SQL.
+6. Delete its tests, fixtures and docs pages; remove its rows from `docs/reference/feature-coverage.md` and its links from `docs/README.md`.
+7. Run the checks.
+
+### Posts and categories
+
+1. In `src/app.ts`, remove `.use(categoriesModule)` and `.use(postsModule)` and their imports.
+2. Delete `src/modules/posts/`, `src/modules/categories/`, `src/infra/db/schema/{posts,categories}.ts`, `src/infra/db/factories/{posts,categories}.ts` and `src/infra/db/seeders/{posts,categories}.ts`.
+3. Remove their exports from `src/infra/db/schema/index.ts` and delete `postsRelations` / `categoriesRelations` from `relations.ts`; remove `categoriesSeeder` and `postsSeeder` from `seeders/index.ts`; remove the factory re-exports from `test/helpers.ts`.
+4. Remove the `post` and `category` statements from `statements` and the roles in `src/shared/permissions.ts`.
+5. `bun run db:generate --name remove-posts` (drops `posts`, `categories` and the `post_status` enum).
+6. Delete `test/posts.test.ts`, `test/categories.test.ts`, `docs/examples/posts-categories.md` and its coverage row.
+7. Remove the dependent examples first: notifications, realtime, audit log, cache, admin post counts and the posts digest job.
+
+`optionalUser()` in `src/http/plugins/auth-guard.ts` is core; keep it.
+
+## Verify
+
+```bash
+bun run lint && bun run typecheck && bun test && bun run build
+bun scripts/codemod-check.ts
+```
+
+Expected: everything passes, and `/docs/json` no longer lists the removed tags.
+
+## References
+
+- [New module](new-module.md)
+- [New table](new-table.md)

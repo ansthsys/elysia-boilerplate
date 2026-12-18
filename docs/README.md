@@ -25,7 +25,7 @@ One page per topic: which options exist, which one to pick, what to change and h
 
 ## Examples
 
-- Posts and categories: CRUD module reference (planned)
+- [Posts and categories](examples/posts-categories.md): CRUD module reference
 - Files: upload and download (planned)
 - Admin: overview and user listing (planned)
 - Notifications: in-app and email (planned)
@@ -35,13 +35,13 @@ One page per topic: which options exist, which one to pick, what to change and h
 
 ## Recipes
 
-- New module: add a module with model, repository, service and controller (planned)
+- [New module](recipes/new-module.md): add a module with model, repository, service and controller
 - [New table](recipes/new-table.md): add a Drizzle table, migration and factory
 - [New auth plugin](recipes/new-auth-plugin.md): enable another Better Auth plugin
 - New job: add a pg-boss job and its worker (planned)
 - [Swap email provider](recipes/swap-email-provider.md): use a provider SDK instead of SMTP
 - [Switch database](recipes/switch-database.md): use another database with Drizzle
-- Remove an example: delete an example module cleanly (planned)
+- [Remove an example](recipes/remove-an-example.md): delete an example module cleanly
 - Add an Elysia plugin: register an official plugin in the app (planned)
 
 ## Deployment
