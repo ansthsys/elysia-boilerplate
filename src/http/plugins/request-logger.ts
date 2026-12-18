@@ -29,6 +29,7 @@ export const requestLogger = new Elysia({ name: 'plugin.request-logger' })
 				path: new URL(request.url).pathname,
 				status: typeof set.status === 'number' ? set.status : 200,
 				durationMs: entry ? Math.round(performance.now() - entry.startedAt) : undefined,
+				userId: entry?.userId,
 			},
 			'request completed',
 		)

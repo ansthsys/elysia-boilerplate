@@ -7,6 +7,7 @@ import { errorHandler } from '#http/plugins/error-handler'
 import { requestLogger } from '#http/plugins/request-logger'
 import { loggerOptions } from '#infra/logger'
 import type { ErrorBody } from '#shared'
+import { runFixture } from './helpers/run-fixture'
 
 describe('logger', () => {
 	it('redacts secrets', () => {
@@ -60,5 +61,18 @@ describe('requestLogger', () => {
 		const body = (await response.json()) as ErrorBody
 		expect(response.status).toBe(403)
 		expect(body.error.requestId).toBe(response.headers.get('x-request-id') ?? '')
+	})
+})
+
+describe('access log', () => {
+	it('logs the user id', async () => {
+		const result = await runFixture('request-user', { LOG_LEVEL: 'info' })
+		const { userId } = result.json()
+		const accessLine = result.stdout
+			.split('\n')
+			.filter((line) => line.startsWith('{"level"'))
+			.map((line) => JSON.parse(line) as { msg: string; path?: string; userId?: string })
+			.find((entry) => entry.msg === 'request completed' && entry.path === '/me')
+		expect(accessLine?.userId).toBe(userId)
 	})
 })
