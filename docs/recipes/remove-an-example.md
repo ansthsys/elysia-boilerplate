@@ -49,6 +49,16 @@ files (independent)
 6. Delete `test/files.test.ts`, `test/fixtures/files-oversize.ts`, `docs/examples/files.md` and its coverage row.
 7. Remove the admin overview's file counts first if the admin example stays.
 
+### Admin
+
+1. In `src/app.ts`, remove `.use(adminModule)` and its import.
+2. Delete `src/modules/admin/`.
+3. Remove `countByStatus` from the posts service and repository and `stats` from the files service and repository if nothing else uses them.
+4. Delete `test/admin.test.ts`, the `adminOverview` check in `test/fixtures/auth-matrix.ts` and `test/auth-matrix.test.ts`, `docs/examples/admin.md` and its coverage row.
+5. Remove or rewire the posts digest job first: it uses `AdminService.listAdminEmails()`.
+
+Better Auth's admin plugin stays; `ADMIN_ENABLED` controls it.
+
 ## Verify
 
 ```bash

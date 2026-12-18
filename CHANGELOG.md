@@ -36,6 +36,7 @@ Each release lists the files that changed and links to an upgrade page in `docs/
 - File storage on the local disk or any S3-compatible service using Bun's built-in APIs.
 - Posts and categories example with ownership, permissions, pagination, filters and a review workflow; new-module and remove-an-example recipes.
 - File upload example with content-type detection, ownership and local/S3 downloads.
+- Admin example with an overview and enriched user listing on top of Better Auth's admin endpoints.
 
 ### Changed
 
