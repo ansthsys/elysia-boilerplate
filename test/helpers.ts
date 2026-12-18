@@ -2,6 +2,7 @@ import { treaty } from '@elysia/eden'
 import { app } from '#app'
 import { auth } from '#infra/auth/index'
 import { createUser } from '#infra/db/factories/users'
+import type { Role } from '#shared'
 
 /** Typed client bound to the app instance: no server or port needed. */
 export const api = treaty(app)
@@ -16,7 +17,7 @@ export async function signIn(email: string, password: string) {
 }
 
 /** Creates a user with the given role and returns it with headers for authenticated requests. */
-export async function actingAs(role: 'member' | 'admin' = 'member') {
+export async function actingAs(role: Role = 'member') {
 	const user = await createUser({ role })
 	return { user, headers: await signIn(user.email, user.password) }
 }

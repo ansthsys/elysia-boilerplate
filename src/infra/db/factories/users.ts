@@ -3,6 +3,7 @@ import { eq } from 'drizzle-orm'
 import { auth } from '#infra/auth/index'
 import { db } from '#infra/db/client'
 import { users } from '#infra/db/schema/auth'
+import type { Role } from '#shared'
 
 export function buildUser(overrides: { name?: string; email?: string; password?: string } = {}) {
 	return {
@@ -12,9 +13,7 @@ export function buildUser(overrides: { name?: string; email?: string; password?:
 	}
 }
 
-export async function createUser(
-	overrides: { name?: string; email?: string; password?: string; role?: 'member' | 'admin' } = {},
-) {
+export async function createUser(overrides: { name?: string; email?: string; password?: string; role?: Role } = {}) {
 	const input = buildUser(overrides)
 	const { user } = await auth.api.signUpEmail({ body: input })
 	if (overrides.role && overrides.role !== user.role)

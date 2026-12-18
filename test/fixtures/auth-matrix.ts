@@ -1,13 +1,14 @@
 import { app } from '#app'
 import { env } from '#config/env'
 import { closeDatabase } from '#infra/db/client'
+import type { Role } from '#shared'
 import { actingAs } from '../helpers'
 
 interface Check {
 	name: string
 	method: string
 	path: string
-	as?: 'member' | 'admin'
+	as?: Role
 }
 
 const checks: Check[] = [
