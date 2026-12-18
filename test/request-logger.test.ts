@@ -2,8 +2,11 @@ import { describe, expect, it } from 'bun:test'
 import { Writable } from 'node:stream'
 import { Elysia } from 'elysia'
 import pino from 'pino'
+import { ForbiddenError } from '#http/errors'
+import { errorHandler } from '#http/plugins/error-handler'
 import { requestLogger } from '#http/plugins/request-logger'
 import { loggerOptions } from '#infra/logger'
+import type { ErrorBody } from '#shared'
 
 describe('logger', () => {
 	it('redacts secrets', () => {
@@ -21,7 +24,13 @@ describe('logger', () => {
 	})
 })
 
-const app = new Elysia().use(requestLogger).get('/ok', () => 'ok')
+const app = new Elysia()
+	.use(requestLogger)
+	.use(errorHandler)
+	.get('/ok', () => 'ok')
+	.get('/forbidden', () => {
+		throw new ForbiddenError()
+	})
 
 const get = (path: string, headers?: Record<string, string>) =>
 	app.handle(new Request(`http://localhost${path}`, { headers }))
@@ -44,5 +53,12 @@ describe('requestLogger', () => {
 		const id = response.headers.get('x-request-id')
 		expect(id).not.toBe('bad id!')
 		expect(id).toMatch(/^[0-9a-f-]{36}$/)
+	})
+
+	it('adds the request id to error bodies', async () => {
+		const response = await get('/forbidden')
+		const body = (await response.json()) as ErrorBody
+		expect(response.status).toBe(403)
+		expect(body.error.requestId).toBe(response.headers.get('x-request-id') ?? '')
 	})
 })
