@@ -114,6 +114,8 @@ export const env = {
 	S3_ENDPOINT: read('S3_ENDPOINT'),
 	S3_ACCESS_KEY_ID: read('S3_ACCESS_KEY_ID'),
 	S3_SECRET_ACCESS_KEY: read('S3_SECRET_ACCESS_KEY'),
+	JOBS_IN_PROCESS: bool('JOBS_IN_PROCESS', true),
+	POSTS_DIGEST_ENABLED: bool('POSTS_DIGEST_ENABLED', false),
 	VERCEL: Boolean(read('VERCEL')),
 } as const
 
