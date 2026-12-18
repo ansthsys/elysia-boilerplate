@@ -48,6 +48,18 @@ Every variable the app reads, grouped by area. Bun loads them from `.env` and `.
 | `GITHUB_CLIENT_ID`     | —       | no                      | GitHub OAuth app client ID; set together with the secret to enable GitHub sign-in. Callback URL: `${APP_URL}/api/auth/callback/github` |
 | `GITHUB_CLIENT_SECRET` | —       | no                      | GitHub OAuth app client secret; set together with the ID                                                                               |
 
+## Mail
+
+| Variable        | Default                                   | Required                                | Description                                                                                                                                      |
+| --------------- | ----------------------------------------- | --------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `MAIL_FROM`     | `Elysia Boilerplate <no-reply@localhost>` | production: yes when `SMTP_HOST` is set | Sender, `Name <address>` or an address. In production the domain must be yours (not `localhost`, `example.*`, `resend.dev`, `*.test`, `*.local`) |
+| `MAIL_REPLY_TO` | —                                         | no                                      | Reply-to address                                                                                                                                 |
+| `SMTP_HOST`     | —                                         | no                                      | SMTP server; empty prints emails to the console. `.env.example` points to Mailpit (`localhost`)                                                  |
+| `SMTP_PORT`     | `587`                                     | no                                      | SMTP port (`1025` for Mailpit, `465` for implicit TLS)                                                                                           |
+| `SMTP_SECURE`   | `false`                                   | no                                      | `true` for implicit TLS (usually port 465); `false` uses STARTTLS when offered                                                                   |
+| `SMTP_USER`     | —                                         | no                                      | SMTP user name                                                                                                                                   |
+| `SMTP_PASSWORD` | —                                         | when `SMTP_USER` is set                 | SMTP password or provider API key                                                                                                                |
+
 ## Platform
 
 | Variable | Default | Required | Description                                                                                                  |

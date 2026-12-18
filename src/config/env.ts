@@ -60,11 +60,13 @@ const NODE_ENV = oneOf('NODE_ENV', ['development', 'test', 'production'] as cons
 export const isProduction = NODE_ENV === 'production'
 export const isTest = NODE_ENV === 'test'
 
+const APP_NAME = str('APP_NAME', 'Elysia Boilerplate')
+
 export const env = {
 	NODE_ENV,
 	HOST: str('HOST', '0.0.0.0'),
 	PORT: int('PORT', 3000, 1, 65535),
-	APP_NAME: str('APP_NAME', 'Elysia Boilerplate'),
+	APP_NAME,
 	APP_URL: url('APP_URL', 'http://localhost:3000'),
 	LOG_LEVEL: oneOf<Level>(
 		'LOG_LEVEL',
@@ -84,6 +86,13 @@ export const env = {
 	API_KEYS_ENABLED: bool('API_KEYS_ENABLED', false),
 	GITHUB_CLIENT_ID: read('GITHUB_CLIENT_ID'),
 	GITHUB_CLIENT_SECRET: read('GITHUB_CLIENT_SECRET'),
+	MAIL_FROM: str('MAIL_FROM', `${APP_NAME} <no-reply@localhost>`),
+	MAIL_REPLY_TO: read('MAIL_REPLY_TO'),
+	SMTP_HOST: read('SMTP_HOST'),
+	SMTP_PORT: int('SMTP_PORT', 587, 1, 65535),
+	SMTP_SECURE: bool('SMTP_SECURE', false),
+	SMTP_USER: read('SMTP_USER'),
+	SMTP_PASSWORD: read('SMTP_PASSWORD'),
 	VERCEL: Boolean(read('VERCEL')),
 } as const
 
@@ -94,6 +103,19 @@ if (env.DATABASE_URL && !/^postgres(ql)?:\/\//.test(env.DATABASE_URL))
 
 if (Boolean(env.GITHUB_CLIENT_ID) !== Boolean(env.GITHUB_CLIENT_SECRET))
 	errors.push('GITHUB_CLIENT_ID and GITHUB_CLIENT_SECRET must be set together')
+
+const PLACEHOLDER_MAIL_DOMAINS = ['localhost', 'example.com', 'example.org', 'example.net', 'resend.dev']
+const mailFromDomain = (env.MAIL_FROM.match(/<([^>]+)>/)?.[1] ?? env.MAIL_FROM).split('@')[1]?.toLowerCase() ?? ''
+if (env.SMTP_USER && !env.SMTP_PASSWORD) errors.push('SMTP_PASSWORD is required when SMTP_USER is set')
+if (
+	isProduction &&
+	env.SMTP_HOST &&
+	(PLACEHOLDER_MAIL_DOMAINS.includes(mailFromDomain) ||
+		mailFromDomain.endsWith('.test') ||
+		mailFromDomain.endsWith('.local'))
+)
+	errors.push('MAIL_FROM must use a domain you own in production')
+if (env.MAIL_REPLY_TO && !env.MAIL_REPLY_TO.includes('@')) errors.push('MAIL_REPLY_TO must be an email address')
 
 const EXAMPLE_AUTH_SECRET = 'replace-me-with-openssl-rand-base64-32-output'
 if (env.AUTH_ENABLED && env.BETTER_AUTH_SECRET.length < 32)
