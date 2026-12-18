@@ -21,3 +21,5 @@ Every Elysia capability and boilerplate feature has a status: **core** (always p
 | Core | Health check | core | src/modules/health | test/health.test.ts | docs/deployment/overview.md | — |
 | Core | Graceful shutdown | core | src/index.ts | test/entry.test.ts | docs/deployment/overview.md | — |
 | Core | Eden Treaty typing | core | src/client.ts | test/client.test.ts + maintainer consumers job | docs/guides/client-typing.md | use OpenAPI types |
+| Core | Drizzle ORM on Bun SQL (PostgreSQL) | core | src/infra/db | test/db.test.ts | docs/guides/database.md | — |
+| Core | Testing (bun test + Eden + disposable DB) | core | test/ | all | docs/guides/testing.md | — |

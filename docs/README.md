@@ -20,7 +20,7 @@ One page per topic: which options exist, which one to pick, what to change and h
 - [Validation and errors](guides/validation-and-errors.md): error model and response envelope
 - [Security](guides/security.md): headers, CORS and rate limiting
 - [OpenAPI](guides/openapi.md): generated API documentation
-- Testing: test database, helpers and factories (planned)
+- [Testing](guides/testing.md): test database, helpers and factories
 - [Client typing](guides/client-typing.md): typed client exports for consumers
 
 ## Examples
