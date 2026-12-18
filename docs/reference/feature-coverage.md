@@ -37,3 +37,6 @@ Every Elysia capability and boilerplate feature has a status: **core** (always p
 | Core | Email (SMTP via Nodemailer, console fallback) | core | src/infra/mail.ts | test/mail.test.ts | docs/guides/email.md | unset SMTP_HOST |
 | Core | Mail templates (pure functions) | core | src/mail | test/mail.test.ts | docs/guides/email.md | — |
 | Core | Email verification and password reset | core | src/infra/auth/index.ts, src/mail | test/auth-emails.test.ts | docs/guides/email.md | AUTH_REQUIRE_EMAIL_VERIFICATION=false |
+| Docs-only | Resend / provider SDKs | docs | docs/recipes/swap-email-provider.md | — | docs/recipes/swap-email-provider.md | follow the recipe |
+| Docs-only | React Email templates | docs | docs/guides/email.md | — | docs/guides/email.md | — |
+| Docs-only | Bounce/complaint webhooks | docs | docs/reference/email-deliverability.md | — | docs/reference/email-deliverability.md | — |
