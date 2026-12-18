@@ -6,10 +6,16 @@
     "dev": "bun run --watch src/index.ts"
   },
   "dependencies": {
-    "elysia": "latest"
+    "@sinclair/typebox": "0.34.52",
+    "elysia": "1.4.32"
   },
+  "module": "src/index.js",
   "devDependencies": {
-    "bun-types": "latest"
+    "@biomejs/biome": "2.6.11",
+    "@types/bun": "1.4.5",
+    "typescript": "7.0.2"
   },
-  "module": "src/index.js"
+  "overrides": {
+    "@sinclair/typebox": "0.34.52"
+  }
 }
