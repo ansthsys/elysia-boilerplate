@@ -12,7 +12,7 @@ One page per topic: which options exist, which one to pick, what to change and h
 
 - [Auth](guides/auth.md): sessions, roles, permissions, API keys and GitHub OAuth
 - [Database](guides/database.md): Drizzle on Bun SQL, migrations, seeding
-- Email: console and SMTP transports, templates (planned)
+- [Email](guides/email.md): console and SMTP transports, templates
 - Storage: local disk and S3-compatible storage (planned)
 - Background jobs: pg-boss workers (planned)
 - Scheduling: recurring jobs (planned)
@@ -39,7 +39,7 @@ One page per topic: which options exist, which one to pick, what to change and h
 - [New table](recipes/new-table.md): add a Drizzle table, migration and factory
 - [New auth plugin](recipes/new-auth-plugin.md): enable another Better Auth plugin
 - New job: add a pg-boss job and its worker (planned)
-- Swap email provider: use a provider SDK instead of SMTP (planned)
+- [Swap email provider](recipes/swap-email-provider.md): use a provider SDK instead of SMTP
 - [Switch database](recipes/switch-database.md): use another database with Drizzle
 - Remove an example: delete an example module cleanly (planned)
 - Add an Elysia plugin: register an official plugin in the app (planned)
@@ -63,4 +63,4 @@ One page per topic: which options exist, which one to pick, what to change and h
 - [Scripts](reference/scripts.md): every `package.json` script
 - Choices: the opinions this project takes and how to opt out (planned)
 - [Feature coverage](reference/feature-coverage.md): status of every feature
-- Email deliverability (planned)
+- [Email deliverability](reference/email-deliverability.md): SPF, DKIM, DMARC and sending reputation
