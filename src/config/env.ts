@@ -57,6 +57,9 @@ function url(name: string, fallback?: string): string {
 
 const NODE_ENV = oneOf('NODE_ENV', ['development', 'test', 'production'] as const, 'development')
 
+export const isProduction = NODE_ENV === 'production'
+export const isTest = NODE_ENV === 'test'
+
 export const env = {
 	NODE_ENV,
 	HOST: str('HOST', '0.0.0.0'),
@@ -73,10 +76,8 @@ export const env = {
 	RATE_LIMIT_ENABLED: bool('RATE_LIMIT_ENABLED', true),
 	RATE_LIMIT_MAX: int('RATE_LIMIT_MAX', 100, 1),
 	RATE_LIMIT_WINDOW_MS: int('RATE_LIMIT_WINDOW_MS', 60000, 1000),
+	OPENAPI_ENABLED: bool('OPENAPI_ENABLED', !isProduction),
 } as const
-
-export const isProduction = env.NODE_ENV === 'production'
-export const isTest = env.NODE_ENV === 'test'
 
 if (isProduction && !env.APP_URL.startsWith('https://')) errors.push('APP_URL must use https:// in production')
 
