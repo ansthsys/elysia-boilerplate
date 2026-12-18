@@ -23,13 +23,14 @@ flowchart LR
 
 `src/http/plugins/error-handler.ts` registers a global `onError` hook. It checks the error with `instanceof`:
 
-| Error                                | Status       | Code               |
-| ------------------------------------ | ------------ | ------------------ |
-| `AppError` subclass                  | its `status` | its `code`         |
-| Elysia `ValidationError`             | 422          | `VALIDATION_ERROR` |
-| Elysia `NotFoundError` (no route)    | 404          | `NOT_FOUND`        |
-| Elysia `ParseError` (malformed body) | 400          | `BAD_REQUEST`      |
-| anything else                        | 500          | `INTERNAL_ERROR`   |
+| Error                                                       | Status       | Code                     |
+| ----------------------------------------------------------- | ------------ | ------------------------ |
+| `AppError` subclass                                         | its `status` | its `code`               |
+| Elysia `ValidationError`                                    | 422          | `VALIDATION_ERROR`       |
+| Elysia `NotFoundError` (no route)                           | 404          | `NOT_FOUND`              |
+| Elysia `ParseError` (malformed body)                        | 400          | `BAD_REQUEST`            |
+| Elysia `InvalidFileType` (`fileType()`, `t.File({ type })`) | 415          | `UNSUPPORTED_MEDIA_TYPE` |
+| anything else                                               | 500          | `INTERNAL_ERROR`         |
 
 Unknown errors always answer `Internal server error`. The original message never reaches the client.
 
@@ -68,19 +69,19 @@ Build success bodies with `ok(data)` and `paginated(items, meta)` from `#http/re
 
 ## Error codes
 
-| Code                     | Status | Raised by                                                      |
-| ------------------------ | ------ | -------------------------------------------------------------- |
-| `BAD_REQUEST`            | 400    | `BadRequestError`, malformed request body                      |
-| `UNAUTHORIZED`           | 401    | `UnauthorizedError`                                            |
-| `FORBIDDEN`              | 403    | `ForbiddenError`                                               |
-| `NOT_FOUND`              | 404    | `NotFoundError`, unknown routes                                |
-| `CONFLICT`               | 409    | `ConflictError`                                                |
-| `PAYLOAD_TOO_LARGE`      | 413    | `PayloadTooLargeError`                                         |
-| `UNSUPPORTED_MEDIA_TYPE` | 415    | `UnsupportedMediaTypeError`                                    |
-| `VALIDATION_ERROR`       | 422    | schema validation, `UnprocessableError`                        |
-| `RATE_LIMITED`           | 429    | the rate limiter                                               |
-| `INTERNAL_ERROR`         | 500    | any other error; the message is always `Internal server error` |
-| `SERVICE_UNAVAILABLE`    | 503    | `ServiceUnavailableError`                                      |
+| Code                     | Status | Raised by                                                                             |
+| ------------------------ | ------ | ------------------------------------------------------------------------------------- |
+| `BAD_REQUEST`            | 400    | `BadRequestError`, malformed request body                                             |
+| `UNAUTHORIZED`           | 401    | `UnauthorizedError`                                                                   |
+| `FORBIDDEN`              | 403    | `ForbiddenError`                                                                      |
+| `NOT_FOUND`              | 404    | `NotFoundError`, unknown routes                                                       |
+| `CONFLICT`               | 409    | `ConflictError`                                                                       |
+| `PAYLOAD_TOO_LARGE`      | 413    | `PayloadTooLargeError`                                                                |
+| `UNSUPPORTED_MEDIA_TYPE` | 415    | `UnsupportedMediaTypeError`, upload content checks (`fileType()`, `t.File({ type })`) |
+| `VALIDATION_ERROR`       | 422    | schema validation, `UnprocessableError`                                               |
+| `RATE_LIMITED`           | 429    | the rate limiter                                                                      |
+| `INTERNAL_ERROR`         | 500    | any other error; the message is always `Internal server error`                        |
+| `SERVICE_UNAVAILABLE`    | 503    | `ServiceUnavailableError`                                                             |
 
 `ErrorCode` and the `ErrorBody` type are exported from `#shared`, which is safe to import in a frontend.
 

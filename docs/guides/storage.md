@@ -107,13 +107,12 @@ Validate in the route schema, then check the real content with magic bytes, beca
 
 ```ts
 .post('/', async ({ body, user }) => {
-	const valid = await fileType(body.file, ['image/png', 'image/jpeg']).catch(() => false)
-	if (!valid) throw new UnsupportedMediaTypeError('Only PNG and JPEG images are accepted')
+	await fileType(body.file, ['image/png', 'image/jpeg'])
 	await writeFile(`avatars/${user.id}/${crypto.randomUUID()}`, body.file)
 }, { auth: true, body: t.Object({ file: t.File({ maxSize: '5m' }) }) })
 ```
 
-`t.File` and `fileType` come from `elysia`; `fileType` reads the file's magic bytes with the `file-type` package, which Bun installs as Elysia's peer dependency. It throws on a mismatch, so catch it and answer 415 yourself. Use the value of `STORAGE_MAX_FILE_SIZE` for `maxSize`. For large files, let the browser upload directly to S3 with a presigned `PUT` URL, so the bytes never pass through the API:
+`t.File` and `fileType` come from `elysia`. `fileType` reads the file's magic bytes with the `file-type` package (a pinned dependency) and throws on a mismatch; the error handler answers `415 UNSUPPORTED_MEDIA_TYPE`. `t.File({ type: [...] })` runs the same check during validation. Use the value of `STORAGE_MAX_FILE_SIZE` for `maxSize`. For large files, let the browser upload directly to S3 with a presigned `PUT` URL, so the bytes never pass through the API:
 
 ```ts
 const url = s3?.file(`uploads/${user.id}/${name}`).presign({ method: 'PUT', expiresIn: 300 })
@@ -138,14 +137,14 @@ Then set `S3_*` and restart. Rows in the database keep working because they stor
 
 ## Troubleshooting
 
-| Symptom                                   | Cause                                                                 | Fix                                                                 |
-| ----------------------------------------- | --------------------------------------------------------------------- | ------------------------------------------------------------------- |
-| `SignatureDoesNotMatch`                   | Wrong region or endpoint, wrong secret, or a skewed clock             | Use the region from the provider table; sync the server clock (NTP) |
-| `NoSuchBucket`                            | The bucket does not exist, or the endpoint points elsewhere           | Create the bucket; check `S3_ENDPOINT`                              |
-| Requests go to `<bucket>.<host>` and fail | The provider expects path-style, or the reverse                       | Toggle `virtualHostedStyle` on the `S3Client`                       |
-| `EACCES` writing to `/app/storage`        | The volume is owned by root, the app runs as `bun`                    | `chown` the volume to the `bun` user, or recreate it from the image |
-| 500 on an invalid upload type             | `fileType()` or `t.File({ type })` threw and the error was not caught | Catch `fileType()` as above; avoid the `type` option of `t.File`    |
-| `Invalid storage key`                     | The key has `..`, a leading `/` or other characters                   | Build keys from ids and sanitized names                             |
+| Symptom                                   | Cause                                                                                              | Fix                                                                 |
+| ----------------------------------------- | -------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------- |
+| `SignatureDoesNotMatch`                   | Wrong region or endpoint, wrong secret, or a skewed clock                                          | Use the region from the provider table; sync the server clock (NTP) |
+| `NoSuchBucket`                            | The bucket does not exist, or the endpoint points elsewhere                                        | Create the bucket; check `S3_ENDPOINT`                              |
+| Requests go to `<bucket>.<host>` and fail | The provider expects path-style, or the reverse                                                    | Toggle `virtualHostedStyle` on the `S3Client`                       |
+| `EACCES` writing to `/app/storage`        | The volume is owned by root, the app runs as `bun`                                                 | `chown` the volume to the `bun` user, or recreate it from the image |
+| 415 for a file that looks valid           | Its content (magic bytes) is not one of the allowed types, whatever its extension or declared type | Check the real file type; extend the allowed list if needed         |
+| `Invalid storage key`                     | The key has `..`, a leading `/` or other characters                                                | Build keys from ids and sanitized names                             |
 
 ## References
 
