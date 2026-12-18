@@ -77,6 +77,7 @@ export const env = {
 	RATE_LIMIT_MAX: int('RATE_LIMIT_MAX', 100, 1),
 	RATE_LIMIT_WINDOW_MS: int('RATE_LIMIT_WINDOW_MS', 60000, 1000),
 	OPENAPI_ENABLED: bool('OPENAPI_ENABLED', !isProduction),
+	VERCEL: Boolean(read('VERCEL')),
 } as const
 
 if (isProduction && !env.APP_URL.startsWith('https://')) errors.push('APP_URL must use https:// in production')
