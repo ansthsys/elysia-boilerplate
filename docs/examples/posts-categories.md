@@ -107,11 +107,10 @@ Follow [Remove an example → Posts and categories](../recipes/remove-an-example
 
 ## Troubleshooting
 
-| Symptom                            | Cause                                                             | Fix                                          |
-| ---------------------------------- | ----------------------------------------------------------------- | -------------------------------------------- |
-| 404 for a post that exists         | It is a draft or pending, and you are not its author or an editor | Sign in as the author, or publish it         |
-| Category routes answer 404         | `ADMIN_ENABLED=false` hides `permission` routes                   | Enable admin, or change the guard            |
-| Eden requires `page` and `perPage` | The client types treat fields with defaults as required           | Pass them; plain HTTP requests may omit them |
+| Symptom                    | Cause                                                             | Fix                                  |
+| -------------------------- | ----------------------------------------------------------------- | ------------------------------------ |
+| 404 for a post that exists | It is a draft or pending, and you are not its author or an editor | Sign in as the author, or publish it |
+| Category routes answer 404 | `ADMIN_ENABLED=false` hides `permission` routes                   | Enable admin, or change the guard    |
 
 ## References
 
