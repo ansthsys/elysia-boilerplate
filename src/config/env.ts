@@ -1,4 +1,5 @@
-type Level = 'fatal' | 'error' | 'warn' | 'info' | 'debug' | 'trace' | 'silent'
+import type { FileUnit } from 'elysia/type-system/types'
+import type { LevelWithSilent } from 'pino'
 
 const errors: string[] = []
 
@@ -37,17 +38,15 @@ function oneOf<T extends string>(name: string, allowed: readonly T[], fallback: 
 	return value as T
 }
 
-type FileSize = number | `${number}k` | `${number}m`
-
 // Elysia's t.File({ maxSize }) takes a number of bytes or a `<n>k` / `<n>m` string, so the value keeps that type.
-function fileSize(name: string, fallback: FileSize): FileSize {
+function fileSize(name: string, fallback: FileUnit): FileUnit {
 	const value = read(name)
 	if (value === undefined) return fallback
 	if (!/^\d+[km]?$/.test(value)) {
 		errors.push(`${name} must be a number of bytes with an optional k or m suffix, e.g. 5m`)
 		return fallback
 	}
-	return /\d$/.test(value) ? Number(value) : (value as FileSize)
+	return /\d$/.test(value) ? Number(value) : (value as FileUnit)
 }
 
 function list(name: string, fallback: string): string[] {
@@ -81,7 +80,7 @@ export const env = {
 	PORT: int('PORT', 3000, 1, 65535),
 	APP_NAME,
 	APP_URL: url('APP_URL', 'http://localhost:3000'),
-	LOG_LEVEL: oneOf<Level>(
+	LOG_LEVEL: oneOf<LevelWithSilent>(
 		'LOG_LEVEL',
 		['fatal', 'error', 'warn', 'info', 'debug', 'trace', 'silent'],
 		NODE_ENV === 'test' ? 'silent' : 'info',
