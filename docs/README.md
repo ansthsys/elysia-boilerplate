@@ -43,7 +43,7 @@ One page per topic: which options exist, which one to pick, what to change and h
 - [Swap email provider](recipes/swap-email-provider.md): use a provider SDK instead of SMTP
 - [Switch database](recipes/switch-database.md): use another database with Drizzle
 - [Remove an example](recipes/remove-an-example.md): delete an example module cleanly
-- Add an Elysia plugin: register an official plugin in the app (planned)
+- [Add an Elysia plugin](recipes/add-elysia-plugin.md): register an official plugin, and the Elysia features not wired in
 
 ## Deployment
 
@@ -62,6 +62,6 @@ One page per topic: which options exist, which one to pick, what to change and h
 
 - [Environment variables](reference/env-vars.md): every variable, its default and validation rule
 - [Scripts](reference/scripts.md): every `package.json` script
-- Choices: the opinions this project takes and how to opt out (planned)
+- [Choices](reference/choices.md): the opinions this project takes and how to opt out
 - [Feature coverage](reference/feature-coverage.md): status of every feature
 - [Email deliverability](reference/email-deliverability.md): SPF, DKIM, DMARC and sending reputation
