@@ -9,7 +9,7 @@ const app = new Elysia()
 	.use(authGuard)
 	.get('/me', ({ user }) => ({ id: user.id }), { auth: true })
 	.get('/admin', ({ user }) => ({ id: user.id }), { role: 'admin' })
-	.get('/can-delete', ({ user }) => ({ id: user.id }), { permission: { post: ['delete'] } })
+	.get('/can-ban', ({ user }) => ({ id: user.id }), { permission: { user: ['ban'] } })
 
 const get = (path: string, headers?: { cookie: string }) =>
 	app.handle(new Request(`http://localhost${path}`, { headers }))
@@ -38,11 +38,11 @@ describe('auth guard', () => {
 
 	it('permission: returns 403 for a member', async () => {
 		const { headers } = await actingAs('member')
-		expect((await get('/can-delete', headers)).status).toBe(403)
+		expect((await get('/can-ban', headers)).status).toBe(403)
 	})
 
 	it('permission: allows an admin', async () => {
 		const { headers } = await actingAs('admin')
-		expect((await get('/can-delete', headers)).status).toBe(200)
+		expect((await get('/can-ban', headers)).status).toBe(200)
 	})
 })
