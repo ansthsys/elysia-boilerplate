@@ -151,3 +151,36 @@ jobs:
       - name: Build with the Vercel CLI
         if: env.VERCEL_TOKEN != ''
         run: bunx vercel@69.5.1 build --yes --token "$VERCEL_TOKEN"
+
+  upgrade-rehearsal:
+    name: upgrade-rehearsal
+    if: github.repository == 'ansthsys/elysia-boilerplate'
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    env:
+      NODE_ENV: test
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: app
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+      mailpit:
+        image: axllent/mailpit:v1.35.1
+        ports: ["1025:1025", "8025:8025"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+      - run: cp .env.test.example .env.test
+      - name: Rehearse the Elysia 2 upgrade
+        run: bash scripts/upgrade-rehearsal.sh 2>&1 | tee upgrade-rehearsal.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: upgrade-rehearsal
+          path: upgrade-rehearsal.log
