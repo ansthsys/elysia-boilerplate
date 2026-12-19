@@ -20,3 +20,16 @@ Every `package.json` script, run with `bun run <script>` (`bun test` runs the te
 | `openapi:export` | `bun scripts/openapi-export.ts`                                                                                                                        | Write the OpenAPI document to `openapi.json` (git-ignored)                                            |
 | `mail:test`      | `bun scripts/send-test-mail.ts`                                                                                                                        | Send a test email: `bun run mail:test you@example.com` (Mailpit in development)                       |
 | `init`           | `bun scripts/init.ts`                                                                                                                                  | Turn a template copy into your project; removes itself when done                                      |
+| `prepare`        | `husky`                                                                                                                                                | Runs on `bun install`; points git at the hooks in `.husky/`                                           |
+
+## Git hooks
+
+`.husky/pre-commit` runs `lint-staged`, which runs `biome check --write` on the staged files only (config: `lint-staged` in `package.json`). Fixes are staged with the commit; a lint error that Biome cannot fix stops the commit. Unstaged lines of a partially staged file are set aside while the hook runs and restored after, so they are never committed.
+
+Typecheck and tests are not in the hook, to keep commits fast; CI runs them on every pull request.
+
+**Gotchas**
+
+- Skip the hook for one commit with `git commit --no-verify`, or for a shell with `HUSKY=0`.
+- Hooks are installed by `prepare` on `bun install`. Without a `.git` folder (Docker builds, archives) husky prints a notice and does nothing.
+- To remove the hook: `bun remove husky lint-staged`, `bun pm pkg delete scripts.prepare lint-staged`, delete `.husky/`, and run `git config --unset core.hooksPath`.
