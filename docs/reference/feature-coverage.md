@@ -53,3 +53,4 @@ Every Elysia capability and boilerplate feature has a status: **core** (always p
 | Example | Audit log | example | src/modules/audit | test/audit.test.ts | docs/examples/audit-log.md | remove the example |
 | Example | WebSocket (Elysia .ws) | example | src/modules/realtime | test/realtime.test.ts | docs/examples/realtime.md | remove the example |
 | Docs-only | Server-Sent Events / streaming | docs | docs/examples/realtime.md | — | docs/examples/realtime.md | — |
+| Example | Cache (Bun.redis cache-aside) | example | src/infra/redis.ts, src/modules/posts/service.ts | test/cache.test.ts | docs/examples/cache.md | unset REDIS_URL |

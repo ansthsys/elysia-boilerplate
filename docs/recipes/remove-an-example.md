@@ -94,6 +94,13 @@ Better Auth's admin plugin stays; `ADMIN_ENABLED` controls it.
 2. In `src/app.ts`, remove `.use(realtimeModule)` and its import.
 3. Delete `src/modules/realtime/`, `test/realtime.test.ts`, `docs/examples/realtime.md` and its coverage rows.
 
+### Cache
+
+1. In `src/modules/posts/service.ts`, delete the cache block (under `// Example: cache`), restore `listPublished` to the plain repository call, and delete the `invalidateLists()` calls and the `redis` import.
+2. Delete `src/infra/redis.ts`; remove `REDIS_URL` from `src/config/env.ts`, `.env.example` and the environment reference.
+3. Remove the `redis` service and the `redis_data` volume from `docker-compose.yml`, and the `redis` service from the `test` job in `.github/workflows/ci.yml`.
+4. Delete `test/cache.test.ts`, `test/fixtures/cache.ts`, `docs/examples/cache.md` and its coverage row.
+
 ## Verify
 
 ```bash
