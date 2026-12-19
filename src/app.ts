@@ -15,6 +15,7 @@ import { filesModule } from '#modules/files/index'
 import { healthModule } from '#modules/health/index'
 import { notificationsModule } from '#modules/notifications/index'
 import { postsModule } from '#modules/posts/index'
+import { realtimeModule } from '#modules/realtime/index'
 import pkg from '../package.json'
 
 export const app = new Elysia({ name: 'app' })
@@ -37,5 +38,6 @@ export const app = new Elysia({ name: 'app' })
 	.use(adminModule)
 	.use(notificationsModule)
 	.use(auditModule)
+	.use(realtimeModule)
 
 export type App = typeof app
