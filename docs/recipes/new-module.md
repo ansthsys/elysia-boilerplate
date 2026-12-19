@@ -43,11 +43,7 @@ Queries only, with `db` and the table. Return the row or `undefined`; let the se
 ### 6. Write the controller
 
 ```ts
-export const bookmarksModule = new Elysia({
-	name: 'module.bookmarks',
-	prefix: '/api/bookmarks',
-	detail: { tags: ['Bookmarks'] },
-})
+export const bookmarksModule = new Elysia({ name: 'module.bookmarks', prefix: '/api/bookmarks' })
 	.use(authGuard)
 	.post('/', async ({ body, user, status }) => status(201, ok(await BookmarkService.create(user, body))), {
 		auth: true,
@@ -57,7 +53,7 @@ export const bookmarksModule = new Elysia({
 	})
 ```
 
-Inline handlers, an object literal as the third argument, `response` with `errorResponses(...)` and `detail.summary` on every route, no comments between route arguments.
+Add `detail: { tags: ['Bookmarks'] }` to the constructor options so the routes group in the OpenAPI UI. Inline handlers, an object literal as the third argument, `response` with `errorResponses(...)` and `detail.summary` on every route, no comments between route arguments.
 
 ### 7. Register it in `src/app.ts`
 
