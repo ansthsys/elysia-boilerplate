@@ -87,6 +87,10 @@ jobs:
       BETTER_AUTH_SECRET: ci-secret-that-is-at-least-32-characters-long
     steps:
       - uses: actions/checkout@v4
+      - name: Validate the production compose file
+        run: |
+          cp .env.production.example .env.production
+          docker compose --env-file .env.production -f compose.prod.yml config --quiet
       - run: docker build -t app:ci .
       - name: Start PostgreSQL
         run: |
