@@ -32,7 +32,7 @@ One page per topic: which options exist, which one to pick, what to change and h
 - [Notifications](examples/notifications.md): in-app and email
 - [Audit log](examples/audit-log.md): who changed what
 - [Realtime](examples/realtime.md): authenticated WebSocket
-- Cache: Redis cache-aside (planned)
+- [Cache](examples/cache.md): Redis cache-aside
 
 ## Recipes
 
