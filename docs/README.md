@@ -56,7 +56,8 @@ One page per topic: which options exist, which one to pick, what to change and h
 
 ## Upgrading
 
-- Elysia 2: moving this project from Elysia 1.4 to 2 (planned)
+- [Upgrading](upgrading/README.md): versioning and the manual template update
+- [Elysia 2](upgrading/elysia-v2.md): moving this project from Elysia 1.4 to 2 with the official codemod
 
 ## Reference
 

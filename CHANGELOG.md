@@ -46,6 +46,7 @@ Each release lists the files that changed and links to an upgrade page in `docs/
 - Pre-commit hook (husky + lint-staged) that runs Biome on staged files.
 - Deployment guides for Docker Compose on a VPS, container platforms, Vercel and Bun with systemd, plus a production compose file.
 - Complete feature coverage matrix, documented choices with opt-outs, and consistency tests for env and scripts documentation.
+- Upgrade guides for Elysia 2 (official codemod) and for newer boilerplate versions, with a CI rehearsal.
 
 ### Changed
 
