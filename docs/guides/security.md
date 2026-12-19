@@ -101,12 +101,13 @@ RATE_LIMIT_MAX=300
 RATE_LIMIT_WINDOW_MS=60000
 ```
 
-A stricter limit for some routes uses a second instance on a group:
+A stricter limit for some routes uses a second instance on a group (`docs/snippets/security-1.ts`):
 
 ```ts
+import { Elysia } from 'elysia'
 import { rateLimit } from 'elysia-rate-limit'
 
-app.group('/api/auth', (group) =>
+export const app = new Elysia().group('/api/auth', (group) =>
 	group.use(
 		rateLimit({
 			max: 10,
