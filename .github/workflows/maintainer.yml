@@ -131,3 +131,23 @@ jobs:
       - run: bun run typecheck
       - run: bun test
       - run: bun run build
+
+  vercel-build:
+    name: vercel-build
+    if: github.repository == 'ansthsys/elysia-boilerplate'
+    runs-on: ubuntu-latest
+    env:
+      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+      VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+      VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+    steps:
+      - name: Skip without a Vercel token
+        if: env.VERCEL_TOKEN == ''
+        run: echo "VERCEL_TOKEN is not set; skipping the Vercel build check"
+      - uses: actions/checkout@v4
+        if: env.VERCEL_TOKEN != ''
+      - uses: oven-sh/setup-bun@v2
+        if: env.VERCEL_TOKEN != ''
+      - name: Build with the Vercel CLI
+        if: env.VERCEL_TOKEN != ''
+        run: bunx vercel@69.5.1 build --yes --token "$VERCEL_TOKEN"
