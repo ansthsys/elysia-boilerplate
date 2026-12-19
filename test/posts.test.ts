@@ -26,6 +26,12 @@ describe('GET /api/posts', () => {
 		expect(data?.meta.totalPages).toBeGreaterThanOrEqual(2)
 	})
 
+	it('applies the page defaults when the typed client omits them', async () => {
+		const { status, data } = await api.api.posts.get({ query: { q: unique() } })
+		expect(status).toBe(200)
+		expect(data?.meta).toMatchObject({ page: 1, perPage: 20 })
+	})
+
 	it('filters by q', async () => {
 		const author = await createUser()
 		const title = unique()
