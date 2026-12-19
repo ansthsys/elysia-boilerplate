@@ -31,7 +31,7 @@ Every example line in a core file sits under a pointer comment (`// Examples: re
 6. Delete `JOBS_IN_PROCESS`, `POSTS_DIGEST_ENABLED` and `REDIS_URL` (property and validation) from `src/config/env.ts`, their blocks from `.env.example` and `.env.test.example`, and the Jobs and Cache sections from `docs/reference/env-vars.md`.
 7. `bun pm pkg delete scripts.worker`, remove `src/worker.ts` from the `build` script with `bun pm pkg set scripts.build="..."`, then `bun remove pg-boss`.
 8. Delete `test/{posts,categories,files,admin,jobs,notifications,audit,realtime,cache}.test.ts` and `test/fixtures/{files-oversize,cache}.ts`; remove the factory re-exports for categories, files and posts from `test/helpers.ts`, and the `adminOverview` / `auditList` checks from `test/fixtures/auth-matrix.ts` and `test/auth-matrix.test.ts`.
-9. Delete `docs/examples/*.md`, `docs/guides/background-jobs.md`, `docs/guides/scheduling.md` and `docs/recipes/new-job.md`, and their links in `docs/README.md`.
+9. Delete `docs/examples/*.md`, `docs/guides/background-jobs.md`, `docs/guides/scheduling.md` and `docs/recipes/new-job.md`. In `README.md` and every page under `docs/`, delete the lines that link to them (example links sit on their own line). Delete the example rows in `docs/reference/feature-coverage.md`, the `(example...)` lines in `docs/getting-started/project-structure.md`, the Redis lines in `docs/getting-started/installation.md`, the `worker` script row and `src/worker.ts` in `docs/reference/scripts.md`, and the `queueMail` line in `docs/guides/logging.md`.
 10. Migrations:
     - existing project with data: `bun run db:generate --name remove-examples` and review the `DROP TABLE` statements, then `DROP SCHEMA pgboss CASCADE` once;
     - fresh project: delete `drizzle/` and run `bun run db:generate --name init`.
@@ -45,7 +45,7 @@ Every example line in a core file sits under a pointer comment (`// Examples: re
 3. Remove its exports from `src/infra/db/schema/index.ts`, its relations from `relations.ts`, and its seeders from `seeders/index.ts`.
 4. Remove permission statements that only it uses from `src/shared/permissions.ts`.
 5. Generate a migration that drops its tables: `bun run db:generate --name remove-<example>`; review the SQL.
-6. Delete its tests, fixtures and docs pages; remove its rows from `docs/reference/feature-coverage.md` and its links from `docs/README.md`.
+6. Delete its tests, fixtures and docs pages; remove its rows from `docs/reference/feature-coverage.md` and every line that links to its pages (`grep -rn "examples/<name>" README.md docs`).
 7. Run the checks.
 
 ### Posts and categories
