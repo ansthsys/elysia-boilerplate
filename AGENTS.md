@@ -22,6 +22,7 @@ Full list: `docs/reference/scripts.md`.
 
 - Follow the recipe in `docs/recipes/` for the task at hand (new module, table, job, auth plugin, ...).
 - Use official library APIs directly; do not add wrappers, registries or driver layers.
+- Import types a library already exports (for example pino's `LevelWithSilent`, Elysia's `FileUnit`); never re-declare them.
 - Official commands first: create, install and generate with each tool's documented command (for example `bun add --exact`, `bun pm pkg set`, `bun run db:generate`, `bun run auth:generate`, a UI library's own CLI such as `shadcn add` in a frontend). Commit the raw output, then adjust. Never hand-write files, dependency entries, migrations or components that a command can generate.
 - `process.env` is read only in `src/config/env.ts`.
 - Comments explain why, never what.
