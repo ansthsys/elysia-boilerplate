@@ -47,7 +47,7 @@ edit src/shared/permissions.ts -E \
 
 # 6. Example environment variables.
 edit src/config/env.ts -E -e '/(JOBS_IN_PROCESS|POSTS_DIGEST_ENABLED|REDIS_URL)/d'
-for file in .env.example .env.test.example; do
+for file in .env.example .env.test.example .env.production.example; do
 	edit "$file" -e '/^# Background jobs (example)$/,/^$/d' -e '/^# Cache (example)/,/^$/d'
 done
 edit docs/reference/env-vars.md -e '/^## Jobs$/,/^## Platform$/{/^## Platform$/!d;}'
@@ -76,14 +76,18 @@ edit docs/getting-started/project-structure.md -E -e '/\(example: |\(example\)/d
 edit docs/getting-started/installation.md -E -e '/REDIS_PORT|Redis \(cache example\)|redis_data/d'
 edit docs/reference/scripts.md -E -e '/^\| `worker`/d' -e 's# src/worker\.ts##' -e 's/server, worker, migration/server, migration/'
 edit docs/guides/logging.md -e '/queueMail/d'
+for file in docs/deployment/*.md; do
+	edit "$file" -E -e '/worker\.js|JOBS_IN_PROCESS/d'
+done
 
 # 10. Migrations: a fresh project starts from the core tables only.
 rm -rf drizzle
 bun run db:generate --name init
 
-# 11. Redis service in compose and CI.
+# 11. Redis service in compose and CI, and the worker service in the production compose.
 edit docker-compose.yml -e '/^  redis:$/,/^$/d' -e '/^  redis_data:$/d'
 edit .github/workflows/ci.yml -e '/^      redis:$/{N;N;d;}'
+edit compose.prod.yml -e '/^  worker:$/,/^$/d'
 
 bun run format
 echo "Examples removed. Next: bun install && bun run lint && bun run typecheck && bun test && bun run build"

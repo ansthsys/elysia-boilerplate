@@ -10,7 +10,7 @@ PostgreSQL data lives in a named Docker volume, so it survives restarts, rebuild
 
 ## How it works
 
-`docker-compose.yml` mounts `postgres_data:/var/lib/postgresql/data`. The production compose file (added with the deployment guides) uses the same pattern.
+`docker-compose.yml` mounts `postgres_data:/var/lib/postgresql/data`. `compose.prod.yml` uses the same pattern ([Docker Compose on a VPS](docker-compose-vps.md)); there the user and database come from `POSTGRES_USER` and `POSTGRES_DB`.
 
 | Command                                    | Data                              |
 | ------------------------------------------ | --------------------------------- |

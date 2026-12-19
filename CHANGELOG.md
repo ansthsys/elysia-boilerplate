@@ -44,6 +44,7 @@ Each release lists the files that changed and links to an upgrade page in `docs/
 - Redis cache-aside example for the posts list using Bun's built-in Redis client.
 - Complete example removal recipe, verified by a core-only CI build.
 - Pre-commit hook (husky + lint-staged) that runs Biome on staged files.
+- Deployment guides for Docker Compose on a VPS, container platforms, Vercel and Bun with systemd, plus a production compose file.
 
 ### Changed
 

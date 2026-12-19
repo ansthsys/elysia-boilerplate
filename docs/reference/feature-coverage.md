@@ -54,3 +54,8 @@ Every Elysia capability and boilerplate feature has a status: **core** (always p
 | Example | WebSocket (Elysia .ws) | example | src/modules/realtime | test/realtime.test.ts | docs/examples/realtime.md | remove the example |
 | Docs-only | Server-Sent Events / streaming | docs | docs/examples/realtime.md | — | docs/examples/realtime.md | — |
 | Example | Cache (Bun.redis cache-aside) | example | src/infra/redis.ts, src/modules/posts/service.ts | test/cache.test.ts | docs/examples/cache.md | unset REDIS_URL |
+| Core | Deployment: Docker / VPS | core | Dockerfile, compose.prod.yml | ci docker job | docs/deployment/docker-compose-vps.md | — |
+| Example | Deployment: Vercel | example | vercel.json, server.ts | manual (not CI-verified); maintainer vercel-build when VERCEL_TOKEN is set | docs/deployment/vercel.md | delete vercel.json, server.ts and the vercel-build script |
+| Docs-only | Deployment: container platforms, systemd | docs | docs/deployment | — | docs/deployment | — |
+| Excluded | Cloudflare Workers / edge runtimes | excluded | docs/deployment/overview.md | — | docs/deployment/overview.md | Bun APIs unavailable |
+| Excluded | Node.js adapter | excluded | docs/deployment/overview.md | — | docs/deployment/overview.md | Bun APIs used throughout |
