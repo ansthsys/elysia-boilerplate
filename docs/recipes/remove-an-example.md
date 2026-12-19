@@ -15,7 +15,28 @@ jobs ← notifications (queued mail), posts digest (needs posts + admin)
 files (independent)
 ```
 
+To remove them one by one, go in this order: realtime, notifications, audit log, cache, background jobs, admin, files, posts and categories. To drop all of them at once, use [Remove all examples](#remove-all-examples).
+
 ## Steps
+
+### Remove all examples
+
+Every example line in a core file sits under a pointer comment (`// Examples: removable` in `src/app.ts`, `// Example: <name>` in `src/index.ts` and `src/infra/auth/index.ts`), so each step is a plain deletion.
+
+1. `src/app.ts`: delete the examples block (from `// Examples: removable` to the end of the chain) and the imports from `#modules/{posts,categories,files,admin,notifications,audit,realtime}/index`.
+2. `src/index.ts`: delete the two `// Example: background jobs` lines with the line under each, and the `#jobs/index` import. `src/infra/auth/index.ts`: delete `databaseHooks: welcomeHooks` with its pointer comment, and the `#jobs/welcome` import.
+3. Delete `src/modules/{posts,categories,files,admin,notifications,audit,realtime}`, `src/jobs`, `src/worker.ts`, `src/infra/boss.ts`, `src/infra/redis.ts`, `src/infra/db/schema/{categories,posts,files,notifications,audit-logs,relations}.ts`, `src/infra/db/factories/{categories,posts,files}.ts`, `src/infra/db/seeders/{categories,posts}.ts` and `src/mail/{welcome,posts-pending-review,notification}.ts`.
+4. `src/infra/db/schema/index.ts`: keep only `export * from './auth'`. `src/infra/db/seeders/index.ts`: keep only `usersSeeder`.
+5. `src/shared/permissions.ts`: delete the `post`, `category`, `file` and `audit` statements in `statements` and in the `admin` role; the `member` role becomes `ac.newRole({})`.
+6. Delete `JOBS_IN_PROCESS`, `POSTS_DIGEST_ENABLED` and `REDIS_URL` (property and validation) from `src/config/env.ts`, their blocks from `.env.example` and `.env.test.example`, and the Jobs and Cache sections from `docs/reference/env-vars.md`.
+7. `bun pm pkg delete scripts.worker`, remove `src/worker.ts` from the `build` script with `bun pm pkg set scripts.build="..."`, then `bun remove pg-boss`.
+8. Delete `test/{posts,categories,files,admin,jobs,notifications,audit,realtime,cache}.test.ts` and `test/fixtures/{files-oversize,cache}.ts`; remove the factory re-exports for categories, files and posts from `test/helpers.ts`, and the `adminOverview` / `auditList` checks from `test/fixtures/auth-matrix.ts` and `test/auth-matrix.test.ts`.
+9. Delete `docs/examples/*.md`, `docs/guides/background-jobs.md`, `docs/guides/scheduling.md` and `docs/recipes/new-job.md`, and their links in `docs/README.md`.
+10. Migrations:
+    - existing project with data: `bun run db:generate --name remove-examples` and review the `DROP TABLE` statements, then `DROP SCHEMA pgboss CASCADE` once;
+    - fresh project: delete `drizzle/` and run `bun run db:generate --name init`.
+11. Remove the `redis` service and `redis_data` volume from `docker-compose.yml`, and the `redis` service from the `test` job in `.github/workflows/ci.yml`.
+12. `bun run format`, then run the checks in [Verify](#verify).
 
 ### Generic procedure
 
