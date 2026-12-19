@@ -28,14 +28,14 @@ Every example line in a core file sits under a pointer comment (`// Examples: re
 3. Delete `src/modules/{posts,categories,files,admin,notifications,audit,realtime}`, `src/jobs`, `src/worker.ts`, `src/infra/boss.ts`, `src/infra/redis.ts`, `src/infra/db/schema/{categories,posts,files,notifications,audit-logs,relations}.ts`, `src/infra/db/factories/{categories,posts,files}.ts`, `src/infra/db/seeders/{categories,posts}.ts` and `src/mail/{welcome,posts-pending-review,notification}.ts`.
 4. `src/infra/db/schema/index.ts`: keep only `export * from './auth'`. `src/infra/db/seeders/index.ts`: keep only `usersSeeder`.
 5. `src/shared/permissions.ts`: delete the `post`, `category`, `file` and `audit` statements in `statements` and in the `admin` role; the `member` role becomes `ac.newRole({})`.
-6. Delete `JOBS_IN_PROCESS`, `POSTS_DIGEST_ENABLED` and `REDIS_URL` (property and validation) from `src/config/env.ts`, their blocks from `.env.example` and `.env.test.example`, and the Jobs and Cache sections from `docs/reference/env-vars.md`.
+6. Delete `JOBS_IN_PROCESS`, `POSTS_DIGEST_ENABLED` and `REDIS_URL` (property and validation) from `src/config/env.ts`, their blocks from `.env.example`, `.env.test.example` and `.env.production.example`, and the Jobs and Cache sections from `docs/reference/env-vars.md`.
 7. `bun pm pkg delete scripts.worker`, remove `src/worker.ts` from the `build` script with `bun pm pkg set scripts.build="..."`, then `bun remove pg-boss`.
 8. Delete `test/{posts,categories,files,admin,jobs,notifications,audit,realtime,cache}.test.ts` and `test/fixtures/{files-oversize,cache}.ts`; remove the factory re-exports for categories, files and posts from `test/helpers.ts`, and the `adminOverview` / `auditList` checks from `test/fixtures/auth-matrix.ts` and `test/auth-matrix.test.ts`.
-9. Delete `docs/examples/*.md`, `docs/guides/background-jobs.md`, `docs/guides/scheduling.md` and `docs/recipes/new-job.md`. In `README.md` and every page under `docs/`, delete the lines that link to them (example links sit on their own line). Delete the example rows in `docs/reference/feature-coverage.md`, the `(example...)` lines in `docs/getting-started/project-structure.md`, the Redis lines in `docs/getting-started/installation.md`, the `worker` script row and `src/worker.ts` in `docs/reference/scripts.md`, and the `queueMail` line in `docs/guides/logging.md`.
+9. Delete `docs/examples/*.md`, `docs/guides/background-jobs.md`, `docs/guides/scheduling.md` and `docs/recipes/new-job.md`. In `README.md` and every page under `docs/`, delete the lines that link to them (example links sit on their own line). Delete the example rows in `docs/reference/feature-coverage.md`, the `(example...)` lines in `docs/getting-started/project-structure.md`, the Redis lines in `docs/getting-started/installation.md`, the `worker` script row and `src/worker.ts` in `docs/reference/scripts.md`, the `queueMail` line in `docs/guides/logging.md`, and the worker lines (`worker.js`, `JOBS_IN_PROCESS`) in `docs/deployment/*.md`.
 10. Migrations:
     - existing project with data: `bun run db:generate --name remove-examples` and review the `DROP TABLE` statements, then `DROP SCHEMA pgboss CASCADE` once;
     - fresh project: delete `drizzle/` and run `bun run db:generate --name init`.
-11. Remove the `redis` service and `redis_data` volume from `docker-compose.yml`, and the `redis` service from the `test` job in `.github/workflows/ci.yml`.
+11. Remove the `redis` service and `redis_data` volume from `docker-compose.yml`, the `redis` service from the `test` job in `.github/workflows/ci.yml`, and the `worker` service from `compose.prod.yml`.
 12. `bun run format`, then run the checks in [Verify](#verify).
 
 ### Generic procedure
@@ -85,8 +85,8 @@ Better Auth's admin plugin stays; `ADMIN_ENABLED` controls it.
 1. In `src/index.ts`, delete the `startJobs(...)` and `stopJobs()` lines (each under `// Example: background jobs`) and the import.
 2. In `src/infra/auth/index.ts`, delete `databaseHooks: welcomeHooks` (under its pointer comment) and the import.
 3. Delete `src/jobs/`, `src/infra/boss.ts`, `src/worker.ts`, `src/mail/welcome.ts` and `src/mail/posts-pending-review.ts`.
-4. Remove `JOBS_IN_PROCESS` and `POSTS_DIGEST_ENABLED` from `src/config/env.ts`, `.env.example`, `.env.test.example` and the environment reference.
-5. `bun pm pkg delete scripts.worker`, drop `src/worker.ts` from the `build` script, then `bun remove pg-boss`.
+4. Remove `JOBS_IN_PROCESS` and `POSTS_DIGEST_ENABLED` from `src/config/env.ts`, `.env.example`, `.env.test.example`, `.env.production.example` and the environment reference.
+5. `bun pm pkg delete scripts.worker`, drop `src/worker.ts` from the `build` script, then `bun remove pg-boss`. Remove the `worker` service from `compose.prod.yml` and the worker lines from `docs/deployment/*.md`.
 6. Remove `PostService.listPendingReview()` and `AdminService.listAdminEmails()` if nothing else uses them.
 7. Delete `test/jobs.test.ts`, `docs/guides/background-jobs.md`, `docs/guides/scheduling.md`, `docs/recipes/new-job.md`, `docs/examples/background-jobs.md` and their coverage rows. Drop the `pgboss` schema in existing databases: `DROP SCHEMA pgboss CASCADE`.
 8. Notifications queue their emails with `queueMail`: remove them first, or switch them to `sendMail`.

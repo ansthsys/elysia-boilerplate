@@ -105,7 +105,14 @@ Details: [Auth guide](docs/guides/auth.md).
 
 ### Deployment
 
-Planned. See the roadmap issue.
+| Option                  | Use when                                            | You change                                  |
+| ----------------------- | --------------------------------------------------- | ------------------------------------------- |
+| Docker Compose on a VPS | one server you control (default)                    | `.env.production`, a domain, a TLS proxy    |
+| Container platform      | managed containers (Railway, Fly.io, Render, Koyeb) | platform env, release command, health check |
+| Vercel                  | the API is request/response only                    | `vercel.json`, project env, pooled database |
+| Bun with systemd        | a bare VM without Docker                            | a systemd unit, an env file, a proxy        |
+
+Details: [Deployment overview](docs/deployment/overview.md).
 
 ## Project structure
 

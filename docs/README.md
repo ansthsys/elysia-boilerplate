@@ -47,11 +47,11 @@ One page per topic: which options exist, which one to pick, what to change and h
 
 ## Deployment
 
-- Overview: comparison of the deployment options (planned)
-- Docker Compose on a VPS (planned)
-- Container platforms (planned)
-- Vercel (planned)
-- Bun with systemd (planned)
+- [Overview](deployment/overview.md): comparison of the deployment options and the production checklist
+- [Docker Compose on a VPS](deployment/docker-compose-vps.md): production compose, TLS with Caddy, updates
+- [Container platforms](deployment/container-platforms.md): Railway, Fly.io, Render and Koyeb
+- [Vercel](deployment/vercel.md): the API as a Bun function, and what does not work there
+- [Bun with systemd](deployment/bun-systemd.md): a bare VM with a systemd unit
 - [Database backups](deployment/database-backups.md): dump, restore and a nightly job
 
 ## Upgrading
