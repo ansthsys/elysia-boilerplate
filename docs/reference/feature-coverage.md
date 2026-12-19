@@ -51,3 +51,5 @@ Every Elysia capability and boilerplate feature has a status: **core** (always p
 | Docs-only | Serverless background work (waitUntil, push queues) | docs | docs/guides/background-jobs.md | — | docs/guides/background-jobs.md | — |
 | Example | Notifications (database + email) | example | src/modules/notifications | test/notifications.test.ts | docs/examples/notifications.md | remove the example |
 | Example | Audit log | example | src/modules/audit | test/audit.test.ts | docs/examples/audit-log.md | remove the example |
+| Example | WebSocket (Elysia .ws) | example | src/modules/realtime | test/realtime.test.ts | docs/examples/realtime.md | remove the example |
+| Docs-only | Server-Sent Events / streaming | docs | docs/examples/realtime.md | — | docs/examples/realtime.md | — |

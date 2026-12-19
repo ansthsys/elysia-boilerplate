@@ -88,11 +88,16 @@ Better Auth's admin plugin stays; `ADMIN_ENABLED` controls it.
 5. `bun run db:generate --name remove-audit-logs` (drops `audit_logs`).
 6. Delete `test/audit.test.ts`, the `auditList` check in the auth-matrix fixture and test, `docs/examples/audit-log.md` and its coverage row.
 
+### Realtime
+
+1. In `src/modules/notifications/service.ts`, delete the `RealtimeService.publishToUser(...)` call (under its pointer comment) and the import.
+2. In `src/app.ts`, remove `.use(realtimeModule)` and its import.
+3. Delete `src/modules/realtime/`, `test/realtime.test.ts`, `docs/examples/realtime.md` and its coverage rows.
+
 ## Verify
 
 ```bash
 bun run lint && bun run typecheck && bun test && bun run build
-bun scripts/codemod-check.ts
 ```
 
 Expected: everything passes, and `/docs/json` no longer lists the removed tags.

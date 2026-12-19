@@ -40,6 +40,7 @@ Each release lists the files that changed and links to an upgrade page in `docs/
 - Background jobs and schedules with pg-boss (queued email, welcome email, weekday digest), in-process or as a separate worker.
 - Notifications example with unread state and queued email, triggered when a post is published.
 - Audit log example recording post and category changes, queryable by admins.
+- Authenticated WebSocket example that pushes notifications to connected users.
 
 ### Changed
 
