@@ -74,7 +74,8 @@ done
 edit docs/reference/feature-coverage.md -E -e '/docs\/examples\/|docs\/guides\/(background-jobs|scheduling)\.md/d'
 edit docs/getting-started/project-structure.md -E -e '/\(example: |\(example\)/d'
 edit docs/getting-started/installation.md -E -e '/REDIS_PORT|Redis \(cache example\)|redis_data/d'
-edit docs/reference/scripts.md -E -e '/^\| `worker`/d'
+edit docs/reference/scripts.md -E -e '/^\| `worker`/d' -e 's# src/worker\.ts##' -e 's/server, worker, migration/server, migration/'
+edit docs/guides/logging.md -e '/queueMail/d'
 
 # 10. Migrations: a fresh project starts from the core tables only.
 rm -rf drizzle
