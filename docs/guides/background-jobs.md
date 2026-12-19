@@ -62,6 +62,31 @@ await db.transaction(async (tx) => {
 })
 ```
 
+## Throughput
+
+By default a worker fetches one job per poll (`pollingIntervalSeconds`, 2 s), so a burst of N jobs takes about 2·N seconds. The `send-mail` worker sets two options from [pg-boss workers](https://pgboss.io/api/workers):
+
+| Option                     | Effect                                                           |
+| -------------------------- | ---------------------------------------------------------------- |
+| `localConcurrency: 4`      | four workers in each process, each handling one job at a time    |
+| `burstWhenBatchFull: true` | after a full fetch, fetch again at once until the queue is empty |
+
+Measured with 10 queued jobs: 20 s with the defaults, 2.2 s with both options.
+
+**Change**
+
+Set the same options on any queue that receives bursts:
+
+```ts
+await boss.work(EXPORT_REPORT, { pollingIntervalSeconds, localConcurrency: 4, burstWhenBatchFull: true }, handler)
+```
+
+**Gotchas**
+
+- Keep `batchSize` at 1 for side effects such as email: the handler receives a batch as one unit, so one failing job retries the whole batch and repeats the jobs that already succeeded.
+- `localConcurrency` is per process; with several workers the total is multiplied. Keep it within what the mail provider or API accepts.
+- `burstWhenReadyExceeds` reads queue counts from a stats cache refreshed every 60 s, so it does not react to short bursts.
+
 ## Separate worker
 
 **Change**
@@ -110,13 +135,14 @@ Follow [Remove an example → Background jobs](../recipes/remove-an-example.md#b
 
 ## Troubleshooting
 
-| Symptom                                  | Cause                                                        | Fix                                                   |
-| ---------------------------------------- | ------------------------------------------------------------ | ----------------------------------------------------- |
-| Jobs are queued but never run            | `JOBS_IN_PROCESS=false` and no worker                        | Start `bun run worker`, or set `JOBS_IN_PROCESS=true` |
-| `welcome email not queued` in the logs   | pg-boss was not started in that process (seed, scripts)      | Expected outside the server and worker                |
-| `relation "pgboss.queue" does not exist` | `boss.send` before any process ran `boss.start()`            | Start the server or worker once against that database |
-| A schedule fires twice                   | Two schedules with different keys, or cron set in two places | `await boss.getSchedules()`; remove the duplicate     |
-| The worker cannot connect                | Wrong `DATABASE_URL` in the worker's environment             | Give the worker the same variables as the API         |
+| Symptom                                  | Cause                                                        | Fix                                                                         |
+| ---------------------------------------- | ------------------------------------------------------------ | --------------------------------------------------------------------------- |
+| Jobs are queued but never run            | `JOBS_IN_PROCESS=false` and no worker                        | Start `bun run worker`, or set `JOBS_IN_PROCESS=true`                       |
+| `welcome email not queued` in the logs   | pg-boss was not started in that process (seed, scripts)      | Expected outside the server and worker                                      |
+| `relation "pgboss.queue" does not exist` | `boss.send` before any process ran `boss.start()`            | Start the server or worker once against that database                       |
+| A schedule fires twice                   | Two schedules with different keys, or cron set in two places | `await boss.getSchedules()`; remove the duplicate                           |
+| A burst of jobs runs one every 2 s       | The queue uses the default worker options                    | Set `localConcurrency` and `burstWhenBatchFull` ([Throughput](#throughput)) |
+| The worker cannot connect                | Wrong `DATABASE_URL` in the worker's environment             | Give the worker the same variables as the API                               |
 
 ## References
 
