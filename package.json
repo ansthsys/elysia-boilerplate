@@ -72,5 +72,10 @@
 	"exports": {
 		"./client": "./src/client.ts",
 		"./shared": "./src/shared/index.ts"
+	},
+	"lint-staged": {
+		"*": [
+			"biome check --write --no-errors-on-unmatched --files-ignore-unknown=true"
+		]
 	}
 }
