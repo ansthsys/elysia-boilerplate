@@ -6,7 +6,7 @@ import { redis } from '#infra/redis'
 import * as AuditService from '#modules/audit/service'
 import * as CategoryService from '#modules/categories/service'
 import * as NotificationService from '#modules/notifications/service'
-import { pageMeta } from '#shared'
+import { type PaginationMeta, pageMeta } from '#shared'
 import type { MyPostsQuery, Post, PostCreate, PostListQuery, PostUpdate } from './model'
 import * as repository from './repository'
 
@@ -22,7 +22,7 @@ async function assertCategory(categoryId: string | null | undefined) {
 const LIST_TTL_SECONDS = 30
 const LIST_VERSION_KEY = 'posts:version'
 
-type PublishedPage = { items: Post[]; meta: ReturnType<typeof pageMeta> }
+type PublishedPage = { items: Post[]; meta: PaginationMeta }
 
 async function listCacheKey(query: PostListQuery) {
 	if (!redis) return null
