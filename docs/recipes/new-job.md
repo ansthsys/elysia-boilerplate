@@ -34,7 +34,7 @@ export async function workExportReport(pollingIntervalSeconds?: number) {
 }
 ```
 
-Throw to fail the job; pg-boss retries it until `retryLimit`.
+Throw to fail the job; pg-boss retries it until `retryLimit`. For a queue that receives bursts, add `localConcurrency` and `burstWhenBatchFull` (see [Throughput](../guides/background-jobs.md#throughput)).
 
 ### 2. Register it
 
