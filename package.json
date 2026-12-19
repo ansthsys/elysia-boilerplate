@@ -18,7 +18,8 @@
 		"auth:generate": "ADMIN_ENABLED=true API_KEYS_ENABLED=true bunx --bun auth@1.7.30 generate --config src/infra/auth/index.ts --output src/infra/db/schema/auth.ts --yes",
 		"mail:test": "bun scripts/send-test-mail.ts",
 		"worker": "bun src/worker.ts",
-		"prepare": "husky"
+		"prepare": "husky",
+		"vercel-build": "bun run build"
 	},
 	"dependencies": {
 		"@better-auth/api-key": "1.7.30",
