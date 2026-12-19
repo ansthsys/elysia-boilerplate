@@ -147,6 +147,7 @@ Expected: status 422 and `details[0].path` equal to `/title`.
 **Gotchas**
 
 - Query and path values arrive as strings. `t.Integer` and `t.Number` coerce `"2"` to `2`; `t.String` does not.
+- Elysia 1.4 limitation: a constraint error on a coerced number in the query or path (`?page=0` against `minimum: 1`) has an empty `path`; the `message` still names the rule. Type errors (`?page=abc`) and body errors keep their path. Elysia 2 reports it.
 - Import `t` only from `elysia`.
 
 ## Field errors
@@ -184,12 +185,13 @@ A new error code needs an entry in `ErrorCode`, a class in `src/http/errors.ts` 
 
 ## Troubleshooting
 
-| Symptom                                     | Cause                                            | Fix                                                                           |
-| ------------------------------------------- | ------------------------------------------------ | ----------------------------------------------------------------------------- |
-| `Type instantiation is excessively deep`    | `createInsertSchema(...)` spread into `t.Object` | Assign it to a variable first, or nest it in `t.Pick`                         |
-| A refined column loses its constraints      | The refinement was passed as an object           | Pass a function: `title: (schema) => t.String({ ...schema, maxLength: 200 })` |
-| A query number fails with `Expected number` | The field uses `t.String` or a custom schema     | Use `t.Integer` or `t.Number`                                                 |
-| A 500 hides the real cause                  | Unknown errors are never returned to the client  | Read the server log for the original error                                    |
+| Symptom                                     | Cause                                                                    | Fix                                                                                                    |
+| ------------------------------------------- | ------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------ |
+| `Type instantiation is excessively deep`    | `createInsertSchema(...)` spread into `t.Object`                         | Assign it to a variable first, or nest it in `t.Pick`                                                  |
+| A refined column loses its constraints      | The refinement was passed as an object                                   | Pass a function: `title: (schema) => t.String({ ...schema, maxLength: 200 })`                          |
+| A query number fails with `Expected number` | The field uses `t.String` or a custom schema                             | Use `t.Integer` or `t.Number`                                                                          |
+| `details[0].path` is `""` for `?page=0`     | Elysia 1.4 drops the path for constraint errors on coerced query numbers | Known limitation; read `message`, or validate the range in the service with `UnprocessableError.field` |
+| A 500 hides the real cause                  | Unknown errors are never returned to the client                          | Read the server log for the original error                                                             |
 
 ## References
 
