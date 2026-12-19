@@ -1,21 +1,27 @@
 # Project structure
 
-The layout separates HTTP concerns, infrastructure clients and business modules. Some entries in the tree arrive with the feature that needs them; the folders you work in daily are `src/modules`, `src/infra` and `test`.
+The layout separates HTTP concerns, infrastructure clients and business modules. The folders you work in daily are `src/modules`, `src/infra` and `test`.
 
 ## Layout
 
 ```text
 .
-├── .agents/skills/{elysiajs-v1,elysiajs,elysia-boilerplate}/
+├── .agents/skills/{elysiajs-v1,elysiajs}/
 ├── .claude/skills -> ../.agents/skills
 ├── .commandcode/skills -> ../.agents/skills
 ├── .github/
 │   ├── dependabot.yml
-│   └── workflows/ci.yml
+│   ├── pull_request_template.md   (maintainer)
+│   ├── ISSUE_TEMPLATE/            (maintainer)
+│   └── workflows/{ci.yml, maintainer.yml (maintainer)}
+├── .husky/pre-commit
+├── docker/postgres-init.sql
 ├── docs/
 │   └── snippets/*.ts
 ├── drizzle/
-├── scripts/openapi-export.ts
+├── scripts/
+│   ├── init.ts, openapi-export.ts, send-test-mail.ts
+│   └── codemod-check.ts, check-consumers.ts, remove-examples.sh   (maintainer)
 ├── src/
 │   ├── app.ts            composition root
 │   ├── index.ts          server entry
@@ -39,13 +45,16 @@ The layout separates HTTP concerns, infrastructure clients and business modules.
 │   ├── jobs/             (example: jobs)
 │   ├── modules/<name>/{index,model,service,repository}.ts
 │   └── shared/{index,errors,permissions,pagination}.ts
-├── test/{setup.ts, helpers.ts, fixtures/, *.test.ts}
-├── AGENTS.md, CLAUDE.md
+├── test/{setup.ts, helpers.ts, helpers/, fixtures/, consumers/ (maintainer), *.test.ts}
+├── AGENTS.md, CLAUDE.md, skills-lock.json
 ├── README.md, LICENSE
-├── Dockerfile, .dockerignore, docker-compose.yml, compose.prod.yml, vercel.json
+├── CHANGELOG.md, CONTRIBUTING.md, SECURITY.md, SUPPORT.md, CODE_OF_CONDUCT.md   (maintainer)
+├── Dockerfile, .dockerignore, docker-compose.yml
 ├── biome.json, tsconfig.json, bunfig.toml, drizzle.config.ts
 └── .env.example, .env.test.example, .gitignore
 ```
+
+`(maintainer)` files keep this repository healthy; `bun run init` removes them from your project.
 
 ## Folder roles
 
@@ -72,8 +81,8 @@ A folder index must be imported explicitly, for example `#infra/auth/index`, bec
 
 ## Customizing
 
-- Add a module by copying the module shape; the recipe is planned.
-- Remove an example by following the removal recipe (planned); core folders stay.
+- Add a module with the [new module recipe](../recipes/new-module.md).
+- Remove an example with the [removal recipe](../recipes/remove-an-example.md); core folders stay.
 
 ## References
 

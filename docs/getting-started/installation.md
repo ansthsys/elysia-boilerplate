@@ -32,13 +32,14 @@ flowchart LR
 
 Docker Compose reads these optional variables from your shell or a `.env` file next to `docker-compose.yml`. They only move host ports.
 
-| Variable             | Default | Required | Description                                 |
-| -------------------- | ------- | -------- | ------------------------------------------- |
-| `POSTGRES_PORT`      | `5432`  | no       | Host port for PostgreSQL                    |
-| `MAILPIT_SMTP_PORT`  | `1025`  | no       | Host port for the Mailpit SMTP server       |
-| `MAILPIT_UI_PORT`    | `8025`  | no       | Host port for the Mailpit web UI            |
-| `MINIO_PORT`         | `9000`  | no       | Host port for the S3 API (profile `s3`)     |
-| `MINIO_CONSOLE_PORT` | `9001`  | no       | Host port for the S3 console (profile `s3`) |
+| Variable             | Default | Required | Description                                          |
+| -------------------- | ------- | -------- | ---------------------------------------------------- |
+| `POSTGRES_PORT`      | `5432`  | no       | Host port for PostgreSQL                             |
+| `MAILPIT_SMTP_PORT`  | `1025`  | no       | Host port for the Mailpit SMTP server                |
+| `MAILPIT_UI_PORT`    | `8025`  | no       | Host port for the Mailpit web UI                     |
+| `MINIO_PORT`         | `9000`  | no       | Host port for the S3 API (profile `s3`)              |
+| `MINIO_CONSOLE_PORT` | `9001`  | no       | Host port for the S3 console (profile `s3`)          |
+| `REDIS_PORT`         | `6379`  | no       | Host port for Redis (profile `redis`, cache example) |
 
 Application variables are described in [Configuration](configuration.md).
 
@@ -112,13 +113,14 @@ docker compose up -d
 bun dev
 ```
 
-| Service                       | URL or port                                      | Started by                                |
-| ----------------------------- | ------------------------------------------------ | ----------------------------------------- |
-| API                           | `http://localhost:3000`                          | `bun dev`                                 |
-| PostgreSQL                    | `localhost:5432`, databases `app` and `app_test` | `docker compose up -d`                    |
-| Mailpit UI                    | `http://localhost:8025`                          | `docker compose up -d`                    |
-| Mailpit SMTP                  | `localhost:1025`                                 | `docker compose up -d`                    |
-| S3-compatible API and console | `localhost:9000`, `localhost:9001`               | `docker compose --profile s3 up -d minio` |
+| Service                       | URL or port                                      | Started by                                   |
+| ----------------------------- | ------------------------------------------------ | -------------------------------------------- |
+| API                           | `http://localhost:3000`                          | `bun dev`                                    |
+| PostgreSQL                    | `localhost:5432`, databases `app` and `app_test` | `docker compose up -d`                       |
+| Mailpit UI                    | `http://localhost:8025`                          | `docker compose up -d`                       |
+| Mailpit SMTP                  | `localhost:1025`                                 | `docker compose up -d`                       |
+| S3-compatible API and console | `localhost:9000`, `localhost:9001`               | `docker compose --profile s3 up -d minio`    |
+| Redis (cache example)         | `localhost:6379`                                 | `docker compose --profile redis up -d redis` |
 
 **Verify**
 
@@ -131,6 +133,7 @@ Expected: `postgres` is `healthy` and `mailpit` is `running`.
 **Gotchas**
 
 - Data lives in the named volumes `postgres_data` and `minio_data`. It survives `docker compose down` and image rebuilds.
+- The cache example keeps Redis data (append-only file) in the named volume `redis_data`.
 - `docker compose down -v` deletes those volumes and all their data.
 - The `app_test` database is created on the first start of an empty `postgres_data` volume only.
 

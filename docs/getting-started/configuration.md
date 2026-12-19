@@ -27,7 +27,7 @@ Invalid environment:
 | ---------- | ------------- | -------- | ------------------------------------- |
 | `NODE_ENV` | `development` | no       | `development`, `test` or `production` |
 
-Every variable is added together with the feature that uses it, to `.env.example`, `.env.test.example` and the environment variables reference (planned).
+Every variable is added together with the feature that uses it, to `.env.example`, `.env.test.example` and the [environment variables reference](../reference/env-vars.md).
 
 ## Set up the files
 
