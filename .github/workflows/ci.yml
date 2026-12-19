@@ -48,6 +48,9 @@ jobs:
       mailpit:
         image: axllent/mailpit:v1.35.1
         ports: ["1025:1025", "8025:8025"]
+      redis:
+        image: redis:8-alpine
+        ports: ["6379:6379"]
     steps:
       - uses: actions/checkout@v4
       - uses: oven-sh/setup-bun@v2
