@@ -44,14 +44,15 @@ Responses from `/api/auth/*` use Better Auth's own error shape (`{ "message", "c
 
 ## Configuration
 
-| Variable               | Default | Required            | Description                                                                                     |
-| ---------------------- | ------- | ------------------- | ----------------------------------------------------------------------------------------------- |
-| `AUTH_ENABLED`         | `true`  | no                  | `false` turns auth off: `/api/auth/*` answers 404                                               |
-| `BETTER_AUTH_SECRET`   | —       | yes when auth is on | at least 32 characters (`openssl rand -base64 32`); the example value is rejected in production |
-| `ADMIN_ENABLED`        | `true`  | no                  | roles, admin endpoints and `role` / `permission` guards                                         |
-| `API_KEYS_ENABLED`     | `false` | no                  | `auth: true` routes also accept `X-Api-Key`                                                     |
-| `GITHUB_CLIENT_ID`     | —       | no                  | set together with the secret to enable GitHub sign-in                                           |
-| `GITHUB_CLIENT_SECRET` | —       | no                  | set together with the ID                                                                        |
+| Variable                          | Default | Required            | Description                                                                                     |
+| --------------------------------- | ------- | ------------------- | ----------------------------------------------------------------------------------------------- |
+| `AUTH_ENABLED`                    | `true`  | no                  | `false` turns auth off: `/api/auth/*` answers 404                                               |
+| `BETTER_AUTH_SECRET`              | —       | yes when auth is on | at least 32 characters (`openssl rand -base64 32`); the example value is rejected in production |
+| `ADMIN_ENABLED`                   | `true`  | no                  | roles, admin endpoints and `role` / `permission` guards                                         |
+| `API_KEYS_ENABLED`                | `false` | no                  | `auth: true` routes also accept `X-Api-Key`                                                     |
+| `AUTH_REQUIRE_EMAIL_VERIFICATION` | `false` | no                  | users must verify their email before signing in; in production it requires `SMTP_HOST`          |
+| `GITHUB_CLIENT_ID`                | —       | no                  | set together with the secret to enable GitHub sign-in                                           |
+| `GITHUB_CLIENT_SECRET`            | —       | no                  | set together with the ID                                                                        |
 
 `APP_URL` is Better Auth's base URL (callbacks, redirects) and `CORS_ORIGINS` its trusted origins.
 
