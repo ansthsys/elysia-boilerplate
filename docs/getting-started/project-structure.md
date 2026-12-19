@@ -17,11 +17,12 @@ The layout separates HTTP concerns, infrastructure clients and business modules.
 ├── .husky/pre-commit
 ├── docker/postgres-init.sql
 ├── docs/
-│   └── snippets/*.ts
+│   ├── snippets/*.ts
+│   └── upgrading/_template.md     (maintainer)
 ├── drizzle/
 ├── scripts/
 │   ├── init.ts, openapi-export.ts, send-test-mail.ts
-│   └── codemod-check.ts, check-consumers.ts, remove-examples.sh   (maintainer)
+│   └── codemod-check.ts, check-consumers.ts, remove-examples.sh, upgrade-rehearsal.sh   (maintainer)
 ├── src/
 │   ├── app.ts            composition root
 │   ├── index.ts          server entry
@@ -46,12 +47,14 @@ The layout separates HTTP concerns, infrastructure clients and business modules.
 │   ├── modules/<name>/{index,model,service,repository}.ts
 │   └── shared/{index,errors,permissions,pagination}.ts
 ├── test/{setup.ts, helpers.ts, helpers/, fixtures/, consumers/ (maintainer), *.test.ts}
+├── upgrades/                      (maintainer)
 ├── AGENTS.md, CLAUDE.md, skills-lock.json
 ├── README.md, LICENSE
 ├── CHANGELOG.md, CONTRIBUTING.md, SECURITY.md, SUPPORT.md, CODE_OF_CONDUCT.md   (maintainer)
-├── Dockerfile, .dockerignore, docker-compose.yml
+├── Dockerfile, .dockerignore, docker-compose.yml, compose.prod.yml
+├── vercel.json, server.ts
 ├── biome.json, tsconfig.json, bunfig.toml, drizzle.config.ts
-└── .env.example, .env.test.example, .gitignore
+└── .env.example, .env.test.example, .env.production.example, .gitignore
 ```
 
 `(maintainer)` files keep this repository healthy; `bun run init` removes them from your project.
