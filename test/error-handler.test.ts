@@ -16,6 +16,7 @@ const app = new Elysia()
 		throw new Error('db password leaked')
 	})
 	.post('/posts', ({ body }) => body, { body: t.Object({ title: t.String({ minLength: 1 }) }) })
+	.get('/list', ({ query }) => query, { query: t.Object({ page: t.Integer({ minimum: 1 }) }) })
 	.post(
 		'/check-type',
 		async ({ body }) => {
@@ -54,6 +55,15 @@ describe('errorHandler', () => {
 		const body = (await response.json()) as ErrorBody
 		expect(body.error.code).toBe('VALIDATION_ERROR')
 		expect(body.error.details?.[0]?.path).toBe('/title')
+	})
+
+	// Elysia 1.4 checks the constraints of a coerced query number without its property path; Elysia 2 reports it.
+	it('returns 422 with an empty path for a query number constraint on Elysia 1.4', async () => {
+		const response = await request('/list?page=0')
+		expect(response.status).toBe(422)
+		const body = (await response.json()) as ErrorBody
+		expect(body.error.code).toBe('VALIDATION_ERROR')
+		expect(body.error.details?.[0]).toMatchObject({ path: '', message: 'Expected integer to be greater or equal to 1' })
 	})
 
 	it('maps malformed JSON to 400', async () => {
