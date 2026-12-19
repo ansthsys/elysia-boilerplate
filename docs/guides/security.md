@@ -130,7 +130,7 @@ Expected: 100 responses with `200` and 1 with `429` (with the defaults).
 **Gotchas**
 
 - Never set `TRUST_PROXY=true` when clients reach the app directly: anyone could send a fake `X-Forwarded-For` and get a fresh bucket.
-- Counters live in process memory. Several instances each count separately; a shared limit needs a shared store such as Redis (see [Cache → Other Redis uses](../examples/cache.md#other-redis-uses)).
+- Counters live in process memory. Several instances each count separately; a shared limit needs a shared store such as Redis, passed through the `context` option of [elysia-rate-limit](https://github.com/rayriffy/elysia-rate-limit).
 - Unknown routes (404) are not counted.
 
 ## Production checklist

@@ -65,11 +65,16 @@ edit test/helpers.ts -E -e "/factories\/(categories|files|posts)'/d"
 edit test/fixtures/auth-matrix.ts -E -e '/(adminOverview|auditList)/d'
 edit test/auth-matrix.test.ts -E -e '/(adminOverview|auditList):/d'
 
-# 9. Example docs pages and their index links.
-rm -f \
-	docs/examples/{posts-categories,files,admin,background-jobs,notifications,audit-log,realtime,cache}.md \
-	docs/guides/{background-jobs,scheduling}.md docs/recipes/new-job.md
-edit docs/README.md -E -e '/\]\((examples\/[a-z-]+|guides\/(background-jobs|scheduling)|recipes\/new-job)\.md\)/d'
+# 9. Example docs pages, every line that links to them, and example rows and mentions in core pages.
+rm -rf docs/examples
+rm -f docs/guides/{background-jobs,scheduling}.md docs/recipes/new-job.md
+for file in README.md $(find docs -name '*.md'); do
+	edit "$file" -E -e '/\]\(([./]*|docs\/)(examples\/[a-z-]+|(guides\/)?(background-jobs|scheduling)|(recipes\/)?new-job)\.md(#[a-z-]*)?\)/d'
+done
+edit docs/reference/feature-coverage.md -E -e '/docs\/examples\/|docs\/guides\/(background-jobs|scheduling)\.md/d'
+edit docs/getting-started/project-structure.md -E -e '/\(example: |\(example\)/d'
+edit docs/getting-started/installation.md -E -e '/REDIS_PORT|Redis \(cache example\)|redis_data/d'
+edit docs/reference/scripts.md -E -e '/^\| `worker`/d'
 
 # 10. Migrations: a fresh project starts from the core tables only.
 rm -rf drizzle

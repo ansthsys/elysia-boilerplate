@@ -144,7 +144,9 @@ await sendMail(user.email, welcome({ appName: env.APP_NAME, name: user.name, app
 | `await sendMail`        | adds the provider round trip, typically 100–500 ms | the request fails with 500 | low volume; the user must know it was sent |
 | Queued (background job) | none                                               | retries in the worker      | high volume, slow providers, bulk mail     |
 
-Verification and password-reset emails are awaited on purpose: it is correct on every platform. `queueMail()` from the [background jobs example](../examples/background-jobs.md) is the queued version. On serverless platforms, do not start work after the response without the platform's `waitUntil`.
+Verification and password-reset emails are awaited on purpose: it is correct on every platform. On serverless platforms, do not start work after the response without the platform's `waitUntil`.
+
+The [background jobs example](../examples/background-jobs.md) adds `queueMail()`, the queued version with retries.
 
 ## Customizing
 
