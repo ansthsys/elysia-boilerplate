@@ -40,6 +40,21 @@ describe('jobs', () => {
 	)
 
 	it(
+		'drains a burst of queued emails without waiting for each poll',
+		async () => {
+			const subject = `Burst ${Bun.randomUUIDv7()}`
+			const started = Date.now()
+			await Promise.all(
+				Array.from({ length: 8 }, (_, index) => queueMail(`b${index}@example.test`, { subject, text: 'x' })),
+			)
+			await waitFor(() => recentMails.filter((entry) => entry.subject === subject).length === 8 || undefined)
+			// One job per 0.5 s poll would need about 4 s.
+			expect(Date.now() - started).toBeLessThan(2_500)
+		},
+		POLL_TIMEOUT_MS,
+	)
+
+	it(
 		'retries a failing job',
 		async () => {
 			const queue = `test-retry-${Bun.randomUUIDv7()}`
