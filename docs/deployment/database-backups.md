@@ -4,7 +4,7 @@ PostgreSQL data lives in a named Docker volume, so it survives restarts, rebuild
 
 | Option                    | Use when                                    | You change                  | Details                                 |
 | ------------------------- | ------------------------------------------- | --------------------------- | --------------------------------------- |
-| Named volume (default)    | always, with Docker Compose                 | nothing                     | [Persistence](#persistence)             |
+| Named volume (default)    | always, with Docker Compose                 | nothing                     | [How it works](#how-it-works)           |
 | Nightly `pg_dump`         | self-hosted Postgres in Docker              | a cron job or systemd timer | [Backups](#backups)                     |
 | Provider backups and PITR | managed Postgres (Neon, Supabase, RDS, ...) | provider settings           | [Managed databases](#managed-databases) |
 
