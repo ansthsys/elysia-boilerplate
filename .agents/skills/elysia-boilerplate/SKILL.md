@@ -53,6 +53,6 @@ Any change inside a project created from this boilerplate: new endpoints, tables
 
 - [ ] `bun run lint && bun run typecheck && bun test && bun run build` pass.
 - [ ] The docs page for the area is updated, and snippets over 10 lines live in `docs/snippets/`.
-- [ ] A row in [feature coverage](../../../docs/reference/feature-coverage.md) for a new feature.
+- [ ] A row in [feature coverage](../../../docs/reference/feature-coverage.md) only for a new boilerplate capability, not for a product module.
 - [ ] New scripts are listed in [scripts](../../../docs/reference/scripts.md); new variables in the env reference (`test/docs.test.ts` checks both).
 - [ ] In the boilerplate repository itself: a `CHANGELOG.md` line under `[Unreleased]`.
