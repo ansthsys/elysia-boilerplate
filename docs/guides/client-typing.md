@@ -2,7 +2,7 @@
 
 A frontend gets the API's types either from the backend source through [Eden Treaty](https://elysiajs.com/eden/overview) (`treaty<App>`) or from the generated OpenAPI document. Four project setups are supported and checked on every change to this boilerplate. This is core.
 
-| Setup        | Types come from                                          | Use when                                                   | You change                                             |
+| Option       | Types come from                                          | Use when                                                   | You change                                             |
 | ------------ | -------------------------------------------------------- | ---------------------------------------------------------- | ------------------------------------------------------ |
 | Workspace    | `elysia-boilerplate/client` as a workspace package       | backend and frontend live in one Bun monorepo              | [root `package.json`, frontend dependency](#workspace) |
 | Side by side | `../be/src/client.ts` through `paths`                    | two folders next to each other, no workspace               | [frontend `tsconfig.json`](#side-by-side)              |

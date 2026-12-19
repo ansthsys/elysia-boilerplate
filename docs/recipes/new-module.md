@@ -24,7 +24,7 @@ mkdir src/modules/bookmarks
 cp src/modules/posts/{index,model,service,repository}.ts src/modules/bookmarks/
 ```
 
-Rename `Post`/`post`/`posts` to `Bookmark`/`bookmark`/`bookmarks` and delete what you do not need.
+Rename `Post`/`post`/`posts` to `Bookmark`/`bookmark`/`bookmarks` and delete what you do not need. If you removed the examples, create the four files from the shapes in steps 3–6 instead.
 
 ### 3. Write the schemas in `model.ts`
 

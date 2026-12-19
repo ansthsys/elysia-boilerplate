@@ -74,6 +74,12 @@ bun test test/realtime.test.ts
 - Bun's `publish` reaches sockets on the same process only. With several instances, see [Scaling](#scaling).
 - WebSockets need a long-running Bun process. They do not work on Vercel functions.
 
+## Endpoints
+
+| Method    | Path            | Guard        | Success                             | Errors                   |
+| --------- | --------------- | ------------ | ----------------------------------- | ------------------------ |
+| WebSocket | `/api/realtime` | `auth: true` | `101` upgrade, then a `ready` event | `401` before the upgrade |
+
 ## Scaling
 
 Relay events through Redis pub/sub so every instance publishes to its own sockets (uses the client from the cache example):

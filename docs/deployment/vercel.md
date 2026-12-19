@@ -31,13 +31,13 @@ Vercel runs the API as a function on its Bun runtime (beta): each request starts
 
 ## Configuration
 
-| Variable          | Default | Required    | Description                                                       |
-| ----------------- | ------- | ----------- | ----------------------------------------------------------------- |
-| `DATABASE_URL`    | —       | yes         | the provider's **pooled** connection string                       |
-| `APP_URL`         | —       | yes         | the production domain, `https://...`                              |
-| `S3_*`            | —       | for uploads | S3-compatible storage; the local folder does not persist          |
-| `JOBS_IN_PROCESS` | `true`  | no          | ignored on Vercel: the server entry that starts jobs does not run |
-| `VERCEL`          | —       | no          | set by the platform; never set it yourself                        |
+| Variable          | Default                 | Required    | Description                                                       |
+| ----------------- | ----------------------- | ----------- | ----------------------------------------------------------------- |
+| `DATABASE_URL`    | —                       | yes         | the provider's **pooled** connection string                       |
+| `APP_URL`         | `http://localhost:3000` | yes         | the production domain, `https://...`                              |
+| `S3_*`            | —                       | for uploads | S3-compatible storage; the local folder does not persist          |
+| `JOBS_IN_PROCESS` | `true`                  | no          | ignored on Vercel: the server entry that starts jobs does not run |
+| `VERCEL`          | —                       | no          | set by the platform; never set it yourself                        |
 
 Every other variable follows `.env.production.example` and [environment variables](../reference/env-vars.md).
 

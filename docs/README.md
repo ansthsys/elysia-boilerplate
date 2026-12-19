@@ -1,6 +1,6 @@
 # Documentation
 
-One page per topic: which options exist, which one to pick, what to change and how to verify it. Pages marked `(planned)` are tracked in the roadmap issue and get a link when they land.
+One page per topic: which options exist, which one to pick, what to change and how to verify it.
 
 ## Getting started
 
