@@ -1,6 +1,7 @@
 import { count, desc, eq, sum } from 'drizzle-orm'
 import { db } from '#infra/db/client'
 import { files } from '#infra/db/schema/files'
+import { pageWindow } from '#shared'
 import type { FileListQuery } from './model'
 
 export async function findById(id: string) {
@@ -9,15 +10,10 @@ export async function findById(id: string) {
 }
 
 export async function listByOwner(ownerId: string, query: FileListQuery) {
+	const { limit, offset } = pageWindow(query)
 	const where = eq(files.ownerId, ownerId)
 	const [rows, [total]] = await Promise.all([
-		db
-			.select()
-			.from(files)
-			.where(where)
-			.orderBy(desc(files.createdAt))
-			.limit(query.perPage)
-			.offset((query.page - 1) * query.perPage),
+		db.select().from(files).where(where).orderBy(desc(files.createdAt)).limit(limit).offset(offset),
 		db.select({ value: count() }).from(files).where(where),
 	])
 	return { rows, total: total?.value ?? 0 }

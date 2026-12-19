@@ -1,6 +1,7 @@
 import { and, count, desc, eq, ilike, isNull, ne, or, sql } from 'drizzle-orm'
 import { db } from '#infra/db/client'
 import { users } from '#infra/db/schema/auth'
+import { pageWindow } from '#shared'
 import type { AdminUserListQuery } from './model'
 
 export async function userCounts() {
@@ -15,6 +16,7 @@ export async function userCounts() {
 }
 
 export async function listUsers(query: AdminUserListQuery) {
+	const { limit, offset } = pageWindow(query)
 	const where = query.q ? or(ilike(users.name, `%${query.q}%`), ilike(users.email, `%${query.q}%`)) : undefined
 	const [rows, [total]] = await Promise.all([
 		db
@@ -29,8 +31,8 @@ export async function listUsers(query: AdminUserListQuery) {
 			.from(users)
 			.where(where)
 			.orderBy(desc(users.createdAt))
-			.limit(query.perPage)
-			.offset((query.page - 1) * query.perPage),
+			.limit(limit)
+			.offset(offset),
 		db.select({ value: count() }).from(users).where(where),
 	])
 	return { rows, total: total?.value ?? 0 }

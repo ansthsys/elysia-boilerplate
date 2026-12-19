@@ -1,17 +1,13 @@
 import { and, count, desc, eq, ilike, inArray, type SQL } from 'drizzle-orm'
 import { db } from '#infra/db/client'
 import { posts } from '#infra/db/schema/posts'
+import { type PageInput, pageWindow } from '#shared'
 import type { MyPostsQuery, PostCreate, PostListQuery, PostUpdate } from './model'
 
-async function page(where: SQL | undefined, query: { page: number; perPage: number }) {
+async function page(where: SQL | undefined, query: PageInput) {
+	const { limit, offset } = pageWindow(query)
 	const [rows, [total]] = await Promise.all([
-		db
-			.select()
-			.from(posts)
-			.where(where)
-			.orderBy(desc(posts.createdAt))
-			.limit(query.perPage)
-			.offset((query.page - 1) * query.perPage),
+		db.select().from(posts).where(where).orderBy(desc(posts.createdAt)).limit(limit).offset(offset),
 		db.select({ value: count() }).from(posts).where(where),
 	])
 	return { rows, total: total?.value ?? 0 }
