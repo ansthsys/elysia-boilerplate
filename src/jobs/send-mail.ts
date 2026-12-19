@@ -21,9 +21,14 @@ export async function queueMail(to: string | string[], message: MailMessage, req
 
 export async function workSendMail(pollingIntervalSeconds?: number) {
 	await boss.createQueue(SEND_MAIL)
-	await boss.work<SendMailJob>(SEND_MAIL, { pollingIntervalSeconds }, async ([job]) => {
-		if (!job) return
-		await sendMail(job.data.to, job.data.message)
-		logger.info({ jobId: job.id, queue: SEND_MAIL, requestId: job.data.requestId }, 'job completed')
-	})
+	// One job per fetch keeps retries per email; parallel workers and an immediate refetch drain bursts without resending.
+	await boss.work<SendMailJob>(
+		SEND_MAIL,
+		{ pollingIntervalSeconds, localConcurrency: 4, burstWhenBatchFull: true },
+		async ([job]) => {
+			if (!job) return
+			await sendMail(job.data.to, job.data.message)
+			logger.info({ jobId: job.id, queue: SEND_MAIL, requestId: job.data.requestId }, 'job completed')
+		},
+	)
 }
