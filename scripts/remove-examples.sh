@@ -77,6 +77,7 @@ edit docs/getting-started/project-structure.md -E -e '/\(example: |\(example\)/d
 edit docs/getting-started/installation.md -E -e '/REDIS_PORT|Redis \(cache example\)|redis_data/d'
 edit docs/reference/scripts.md -E -e '/^\| `worker`/d' -e 's# src/worker\.ts##' -e 's/server, worker, migration/server, migration/'
 edit docs/guides/logging.md -e '/queueMail/d'
+edit README.md -e '/^### Background jobs$/,/^### Auth$/{/^### Auth$/!d;}' -e '/^Examples are working, tested modules/d'
 for file in docs/deployment/*.md; do
 	edit "$file" -E -e '/worker\.js|JOBS_IN_PROCESS/d'
 done
