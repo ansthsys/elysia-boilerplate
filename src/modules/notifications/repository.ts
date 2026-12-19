@@ -2,6 +2,7 @@ import { and, count, desc, eq, isNull } from 'drizzle-orm'
 import { db } from '#infra/db/client'
 import { users } from '#infra/db/schema/auth'
 import { notifications } from '#infra/db/schema/notifications'
+import { pageWindow } from '#shared'
 import type { NotificationListQuery } from './model'
 
 export async function insert(row: typeof notifications.$inferInsert) {
@@ -15,15 +16,10 @@ export async function findById(id: string) {
 }
 
 export async function list(userId: string, query: NotificationListQuery) {
+	const { limit, offset } = pageWindow(query)
 	const where = and(eq(notifications.userId, userId), query.unread ? isNull(notifications.readAt) : undefined)
 	const [rows, [total]] = await Promise.all([
-		db
-			.select()
-			.from(notifications)
-			.where(where)
-			.orderBy(desc(notifications.createdAt))
-			.limit(query.perPage)
-			.offset((query.page - 1) * query.perPage),
+		db.select().from(notifications).where(where).orderBy(desc(notifications.createdAt)).limit(limit).offset(offset),
 		db.select({ value: count() }).from(notifications).where(where),
 	])
 	return { rows, total: total?.value ?? 0 }
