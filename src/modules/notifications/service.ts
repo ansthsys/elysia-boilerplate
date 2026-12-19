@@ -4,6 +4,7 @@ import type { Actor } from '#infra/auth/access'
 import { logger } from '#infra/logger'
 import { queueMail } from '#jobs/send-mail'
 import { notification } from '#mail/notification'
+import * as RealtimeService from '#modules/realtime/service'
 import { pageMeta } from '#shared'
 import type { NotificationListQuery, NotifyInput } from './model'
 import * as repository from './repository'
@@ -18,6 +19,8 @@ export async function notify(userId: string, input: NotifyInput) {
 		url: input.url,
 	})
 	if (!row) throw new Error('Insert returned no row')
+	// Example: realtime (docs/examples/realtime.md)
+	RealtimeService.publishToUser(userId, { type: 'notification', data: row })
 	if (input.email) {
 		// The in-app notification is the record; a queue that is not running must not fail the caller's action.
 		try {
