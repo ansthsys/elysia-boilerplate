@@ -2,14 +2,14 @@
 
 The API ships with safe default headers, an explicit CORS allow-list that works with cookie sessions, and per-IP rate limiting that trusts proxy headers only when told to. These are core plugins registered in `src/app.ts`.
 
-| Protection       | Where                                      | Default                                            | Details                                           |
-| ---------------- | ------------------------------------------ | -------------------------------------------------- | ------------------------------------------------- |
-| Security headers | `src/http/plugins/security-headers.ts`     | on                                                 | [Headers](#headers)                               |
-| CORS             | `src/http/plugins/cors.ts`                 | `http://localhost:5173` with credentials           | [CORS](#cors)                                     |
-| Rate limit       | `src/http/plugins/rate-limit.ts`           | 100 requests per minute per IP                     | [Rate limiting](#rate-limiting)                   |
-| Auth rate limit  | Better Auth's own limiter on `/api/auth/*` | 20 requests per 60 s, follows `RATE_LIMIT_ENABLED` | [Auth](auth.md)                                   |
-| Input validation | route schemas                              | every route                                        | [Validation and errors](validation-and-errors.md) |
-| Log redaction    | `src/infra/logger.ts`                      | on                                                 | [Logging](logging.md#what-is-never-logged)        |
+| Option           | Use when                                      | You change                                                       | Details                                           |
+| ---------------- | --------------------------------------------- | ---------------------------------------------------------------- | ------------------------------------------------- |
+| Security headers | always (on by default)                        | `src/http/plugins/security-headers.ts`                           | [Headers](#headers)                               |
+| CORS             | a browser frontend calls the API with cookies | `CORS_ORIGINS` (default `http://localhost:5173`)                 | [CORS](#cors)                                     |
+| Rate limit       | always; set `TRUST_PROXY=true` behind a proxy | `RATE_LIMIT_*` (default 100 requests per minute per IP)          | [Rate limiting](#rate-limiting)                   |
+| Auth rate limit  | sign-in and sign-up endpoints                 | Better Auth's limiter, 20 per 60 s; follows `RATE_LIMIT_ENABLED` | [Auth](auth.md)                                   |
+| Input validation | every route                                   | the route's `body`, `query` and `params` schemas                 | [Validation and errors](validation-and-errors.md) |
+| Log redaction    | always                                        | `src/infra/logger.ts`                                            | [Logging](logging.md#what-is-never-logged)        |
 
 ## How it works
 
@@ -17,13 +17,13 @@ The API ships with safe default headers, an explicit CORS allow-list that works 
 
 ## Configuration
 
-| Variable               | Default                 | Required | Description                                                                                    |
-| ---------------------- | ----------------------- | -------- | ---------------------------------------------------------------------------------------------- |
-| `CORS_ORIGINS`         | `http://localhost:5173` | no       | Comma-separated origins allowed to call the API with credentials; `*` is rejected              |
-| `TRUST_PROXY`          | `false`                 | no       | `true` only behind a reverse proxy: the client IP comes from the first `X-Forwarded-For` entry |
-| `RATE_LIMIT_ENABLED`   | `true`                  | no       | `false` disables the limiter (the test env does this)                                          |
-| `RATE_LIMIT_MAX`       | `100`                   | no       | Requests allowed per window and client IP, at least 1                                          |
-| `RATE_LIMIT_WINDOW_MS` | `60000`                 | no       | Window length in milliseconds, at least 1000                                                   |
+| Variable               | Default                                 | Required | Description                                                                                    |
+| ---------------------- | --------------------------------------- | -------- | ---------------------------------------------------------------------------------------------- |
+| `CORS_ORIGINS`         | `http://localhost:5173`                 | no       | Comma-separated origins allowed to call the API with credentials; `*` is rejected              |
+| `TRUST_PROXY`          | `false`                                 | no       | `true` only behind a reverse proxy: the client IP comes from the first `X-Forwarded-For` entry |
+| `RATE_LIMIT_ENABLED`   | `true` (`false` in `.env.test.example`) | no       | `false` disables the limiter                                                                   |
+| `RATE_LIMIT_MAX`       | `100`                                   | no       | Requests allowed per window and client IP, at least 1                                          |
+| `RATE_LIMIT_WINDOW_MS` | `60000`                                 | no       | Window length in milliseconds, at least 1000                                                   |
 
 ## Headers
 

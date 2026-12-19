@@ -36,6 +36,10 @@ Sign up a user (`POST /api/auth/sign-up/email`); within a few seconds `Welcome t
 
 - The welcome hook logs `welcome email not queued` instead of failing sign-up when pg-boss is not running in that process (tests, `db:seed`).
 
+## Endpoints
+
+None: the jobs start from sign-up (welcome email), from `queueMail()` calls and from the schedule.
+
 ## Removing
 
 Follow [Remove an example → Background jobs](../recipes/remove-an-example.md#background-jobs). It also removes the `databaseHooks` line in `src/infra/auth/index.ts` and the `startJobs` / `stopJobs` lines in `src/index.ts`.

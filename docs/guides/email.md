@@ -182,7 +182,7 @@ Install with `bun add @react-email/components react react-dom` and enable `"jsx"
 
 ## References
 
-- [Nodemailer SMTP transport](https://nodemailer.com/smtp/)
+- [Nodemailer SMTP transport](https://nodemailer.com/smtp)
 - [Mailpit](https://mailpit.axllent.org/docs/)
 - [Resend SMTP](https://resend.com/docs/send-with-smtp)
 - [Amazon SES SMTP endpoints](https://docs.aws.amazon.com/general/latest/gr/ses.html) and [credentials](https://docs.aws.amazon.com/ses/latest/dg/smtp-credentials.html)

@@ -51,6 +51,8 @@ Each release lists the files that changed and links to an upgrade page in `docs/
 
 ### Changed
 
+- Final documentation review with automated local link checking.
+
 ### Fixed
 
 - Uploads rejected by a file content check answer 415 instead of 500; `file-type` is now a pinned dependency.

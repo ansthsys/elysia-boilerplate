@@ -86,6 +86,10 @@ Any Redis-compatible service works with `rediss://` URLs: Upstash, Redis Cloud, 
 - Cache another read: copy the key, read, write and invalidate steps around that service function, with its own version key.
 - HTTP caching instead: `set.headers['cache-control'] = 'public, max-age=30'` on a public route lets a CDN cache it without Redis.
 
+## Endpoints
+
+None of its own: it caches the response data of `GET /api/posts` and clears it when a post changes.
+
 ## Removing
 
 Follow [Remove an example → Cache](../recipes/remove-an-example.md#cache).
