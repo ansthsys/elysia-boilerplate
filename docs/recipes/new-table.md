@@ -21,18 +21,35 @@ export const categories = pgTable('categories', {
 })
 ```
 
-| Rule                  | Convention                                                                     |
-| --------------------- | ------------------------------------------------------------------------------ |
-| Table name            | plural, snake_case                                                             |
-| Column names          | omitted; `casing: 'snake_case'` turns `createdAt` into `created_at`            |
-| Primary key           | `uuid().primaryKey().defaultRandom()`                                          |
-| Timestamps            | `createdAt` and `updatedAt` on every table, `withTimezone: true, mode: 'date'` |
-| Reference to a user   | `text()` referencing `users.id` (auth ids are text)                            |
-| Postgres-native types | allowed: `jsonb`, `numeric`, enums through `pgEnum`                            |
+| Rule                  | Convention                                                                                        |
+| --------------------- | ------------------------------------------------------------------------------------------------- |
+| Table name            | plural, snake_case                                                                                |
+| Column names          | omitted; `casing: 'snake_case'` turns `createdAt` into `created_at`                               |
+| Primary key           | `uuid().primaryKey().defaultRandom()`                                                             |
+| Timestamps            | `createdAt` and `updatedAt` on every table, `withTimezone: true, mode: 'date'`                    |
+| Reference to a user   | `text()` referencing `users.id` (auth ids are text); see the owner column below                   |
+| Delete behavior       | `onDelete: 'cascade'` removes the rows with their user; `'set null'` keeps them (nullable column) |
+| Indexes               | one per column you filter or join on, such as the owner: `index('<table>_<column>_idx')`          |
+| Postgres-native types | allowed: `jsonb`, `numeric`, enums through `pgEnum`                                               |
+
+An owner column, with its index (`import { users } from './auth'`, `index` from `drizzle-orm/pg-core`); add the other columns and the timestamps as above:
+
+```ts
+export const bookmarks = pgTable(
+	'bookmarks',
+	{
+		id: uuid().primaryKey().defaultRandom(),
+		userId: text()
+			.notNull()
+			.references(() => users.id, { onDelete: 'cascade' }),
+	},
+	(table) => [index('bookmarks_user_id_idx').on(table.userId)],
+)
+```
 
 ### 2. Export it
 
-Add `export * from './categories'` to `src/infra/db/schema/index.ts`. Relations go in `src/infra/db/schema/relations.ts`.
+Add `export * from './categories'` to `src/infra/db/schema/index.ts`. Relations go in `src/infra/db/schema/relations.ts`; they are needed only for relational queries (`db.query.<table>.findMany({ with: ... })`). Plain `select` and joins work without them.
 
 ### 3. Generate the migration
 
@@ -49,6 +66,8 @@ bun run db:migrate
 ```
 
 ### 5. Derive schemas in the module's `model.ts`
+
+When the table belongs to a new module, do this step in [New module](new-module.md) step 3, after the module folder exists.
 
 ```ts
 export const CategoryRow = createSelectSchema(categories)
@@ -90,6 +109,16 @@ export async function createCategory(overrides: Partial<NewCategory> = {}) {
 ```
 
 Imports: `faker` from `@faker-js/faker`, `db` from `#infra/db/client`, `categories` from `#infra/db/schema/categories`.
+
+A table with a required owner takes the owner id as a required override, so a test cannot forget it:
+
+```ts
+export function buildBookmark(overrides: Partial<NewBookmark> & { userId: string }): NewBookmark {
+	return { url: faker.internet.url(), title: faker.lorem.words(3), ...overrides }
+}
+```
+
+Re-export the factory from `test/helpers.ts` (`export * from '#infra/db/factories/<table>'`); tests import factories from `./helpers`.
 
 - Unique columns always get a random suffix, so tests sharing one database never collide.
 - Factories live in `src/` because seeders reuse them. `@faker-js/faker` is a dev dependency and `bun run db:seed` refuses production, so the production image never loads a factory.

@@ -15,14 +15,14 @@ Tiny modules may skip files (`health` has no repository).
 
 ## Steps
 
-1. Table first: [New table](../../../../docs/recipes/new-table.md), then `bun run db:generate --name add-<name>` and `bun run db:migrate`.
-2. `model.ts`: `createSelectSchema(table)` from `#infra/db/typebox`; bodies as `t.Pick(createInsertSchema(table, refinements), [...])`; list queries as `t.Composite([PageQuery, t.Object({...})])`; responses with `Ok(...)` / `Paginated(...)`.
+1. Table first: [New table](../../../../docs/recipes/new-table.md) (owner column `userId` with `onDelete` and an index), then `bun run db:generate --name add-<name>` and `bun run db:migrate`.
+2. `model.ts`: `createSelectSchema(table)` from `#infra/db/typebox`; bodies as `t.Pick(createInsertSchema(table, refinements), [...])`; list queries as `t.Composite([PageQuery, t.Object({...})])`, or `PageQuery` itself without filters; responses with `Ok(...)` / `Paginated(...)`.
 3. `repository.ts`: lists take `limit` and `offset` from `pageWindow(query)` (`#shared`).
-4. `service.ts`: throw `NotFoundError`, `ForbiddenError`, `UnprocessableError.field(path, message)` or `ConflictError` from `#http/errors`; check permissions with `can(actor, {...})`.
+4. `service.ts`: throw `NotFoundError`, `ForbiddenError`, `UnprocessableError.field(path, message)` or `ConflictError` from `#http/errors`; check permissions with `can(actor, {...})`. Private rows answer 404, not 403, so ids do not leak.
 5. `index.ts`: `.use(authGuard)`, then one route per endpoint with an inline handler and an object-literal hook holding `response: { 200: ..., ...errorResponses(401, 404) }` and `detail: { summary }`.
-6. Register with `.use(<name>Module)` in `src/app.ts`, after the core modules and outside the examples block.
-7. Permissions, if any: `statements` and roles in `src/shared/permissions.ts` ([references/auth.md](auth.md)).
-8. Factory in `src/infra/db/factories/<name>.ts`; tests in `test/<name>.test.ts`.
+6. Register with `.use(<name>Module)` in `src/app.ts`, right after `.use(authRoutes)` and before the `// Examples: removable` comment.
+7. Permissions only when someone other than the owner may act: `statements` and roles in `src/shared/permissions.ts` ([references/auth.md](auth.md)).
+8. Factory in `src/infra/db/factories/<name>.ts`, re-exported from `test/helpers.ts`; tests in `test/<name>.test.ts`.
 
 ## Tests
 
@@ -36,7 +36,7 @@ One `describe('METHOD /path')` per route, using `api` and `actingAs(role)` from 
 | invalid body | 422 with `details[0].path`  |
 | happy path   | 2xx and the stored values   |
 
-Tests share one database: create your own rows with factories and assert on them. Details: [Testing](../../../../docs/guides/testing.md).
+Apply each case where the route has it, and for user-owned rows test that a list returns only the caller's rows. Tests share one database: create your own rows with factories and assert on them. Details: [Testing](../../../../docs/guides/testing.md).
 
 ## Check before finishing
 
