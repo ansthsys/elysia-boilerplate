@@ -19,7 +19,8 @@
 		"mail:test": "bun scripts/send-test-mail.ts",
 		"worker": "bun src/worker.ts",
 		"prepare": "husky",
-		"vercel-build": "bun run build"
+		"vercel-build": "bun run build",
+		"docs:links": "bun scripts/check-links.ts"
 	},
 	"dependencies": {
 		"@better-auth/api-key": "1.7.30",
