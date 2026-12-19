@@ -116,6 +116,7 @@ export const env = {
 	S3_SECRET_ACCESS_KEY: read('S3_SECRET_ACCESS_KEY'),
 	JOBS_IN_PROCESS: bool('JOBS_IN_PROCESS', true),
 	POSTS_DIGEST_ENABLED: bool('POSTS_DIGEST_ENABLED', false),
+	REDIS_URL: read('REDIS_URL'),
 	VERCEL: Boolean(read('VERCEL')),
 } as const
 
@@ -146,6 +147,8 @@ if (isProduction && env.AUTH_ENABLED && env.AUTH_REQUIRE_EMAIL_VERIFICATION && !
 if (env.S3_ENDPOINT && !URL.canParse(env.S3_ENDPOINT)) errors.push('S3_ENDPOINT must be a valid URL')
 if (env.S3_BUCKET && !env.S3_ACCESS_KEY_ID) errors.push('S3_ACCESS_KEY_ID is required when S3_BUCKET is set')
 if (env.S3_BUCKET && !env.S3_SECRET_ACCESS_KEY) errors.push('S3_SECRET_ACCESS_KEY is required when S3_BUCKET is set')
+
+if (env.REDIS_URL && !/^rediss?:\/\//.test(env.REDIS_URL)) errors.push('REDIS_URL must be a redis:// or rediss:// URL')
 
 const EXAMPLE_AUTH_SECRET = 'replace-me-with-openssl-rand-base64-32-output'
 if (env.AUTH_ENABLED && env.BETTER_AUTH_SECRET.length < 32)
