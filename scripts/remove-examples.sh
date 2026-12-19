@@ -68,8 +68,9 @@ edit test/auth-matrix.test.ts -E -e '/(adminOverview|auditList):/d'
 # 9. Example docs pages, every line that links to them, and example rows and mentions in core pages.
 rm -rf docs/examples
 rm -f docs/guides/{background-jobs,scheduling}.md docs/recipes/new-job.md
-for file in README.md $(find docs -name '*.md'); do
-	edit "$file" -E -e '/\]\(([./]*|docs\/)(examples\/[a-z-]+|(guides\/)?(background-jobs|scheduling)|(recipes\/)?new-job)\.md(#[a-z-]*)?\)/d'
+edit .agents/skills/elysia-boilerplate/references/jobs-and-mail.md -e '/^## Jobs$/,$d'
+for file in README.md $(find docs .agents/skills/elysia-boilerplate -name '*.md'); do
+	edit "$file" -E -e '/\]\([./]*(docs\/)?(examples\/[a-z-]+|(guides\/)?(background-jobs|scheduling)|(recipes\/)?new-job)\.md(#[a-z-]*)?\)/d'
 done
 edit docs/reference/feature-coverage.md -E -e '/docs\/examples\/|docs\/guides\/(background-jobs|scheduling)\.md/d'
 edit docs/getting-started/project-structure.md -E -e '/\(example: |\(example\)/d'

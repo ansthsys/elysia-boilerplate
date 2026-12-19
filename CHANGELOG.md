@@ -47,6 +47,7 @@ Each release lists the files that changed and links to an upgrade page in `docs/
 - Deployment guides for Docker Compose on a VPS, container platforms, Vercel and Bun with systemd, plus a production compose file.
 - Complete feature coverage matrix, documented choices with opt-outs, and consistency tests for env and scripts documentation.
 - Upgrade guides for Elysia 2 (official codemod) and for newer boilerplate versions, with a CI rehearsal.
+- elysia-boilerplate agent skill that indexes the documentation and recipes.
 
 ### Changed
 
