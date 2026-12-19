@@ -65,7 +65,7 @@ No environment variables.
 }
 ```
 
-Build success bodies with `ok(data)` and `paginated(items, meta)` from `#http/responses`. `pageMeta(query, total)` from `#shared` computes `meta`.
+Build success bodies with `ok(data)` and `paginated(items, meta)` from `#http/responses`. `pageMeta(query, total)` from `#shared` computes `meta`; `pageWindow(query)` gives the `limit` and `offset` for the query.
 
 ## Error codes
 
@@ -128,13 +128,13 @@ Declare schemas with `t` from `elysia` on the route. Elysia validates before the
 .post('/', ({ body }) => ..., { body: t.Object({ title: t.String({ minLength: 1 }) }) })
 ```
 
-| Schema              | From                       | Shape                                                      |
-| ------------------- | -------------------------- | ---------------------------------------------------------- |
-| `PageQuery`         | `#http/schemas/pagination` | `page` ≥ 1 (default 1), `perPage` 1–100 (default 20)       |
-| `IdParams`          | `#http/schemas/params`     | `id` as UUID, for app tables                               |
-| `TextIdParams`      | `#http/schemas/params`     | `id` as 1–255 characters, for text ids such as auth tables |
-| `Ok(schema)`        | `#http/schemas/envelope`   | `{ data }`                                                 |
-| `Paginated(schema)` | `#http/schemas/envelope`   | `{ data: [], meta }`                                       |
+| Schema              | From                       | Shape                                                         |
+| ------------------- | -------------------------- | ------------------------------------------------------------- |
+| `PageQuery`         | `#http/schemas/pagination` | optional `page` ≥ 1 (default 1), `perPage` 1–100 (default 20) |
+| `IdParams`          | `#http/schemas/params`     | `id` as UUID, for app tables                                  |
+| `TextIdParams`      | `#http/schemas/params`     | `id` as 1–255 characters, for text ids such as auth tables    |
+| `Ok(schema)`        | `#http/schemas/envelope`   | `{ data }`                                                    |
+| `Paginated(schema)` | `#http/schemas/envelope`   | `{ data: [], meta }`                                          |
 
 **Verify**
 

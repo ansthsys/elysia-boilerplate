@@ -32,7 +32,7 @@ Four sections, in this order: table-derived (`createSelectSchema`), request bodi
 
 ### 4. Write the repository
 
-Queries only, with `db` and the table. Return the row or `undefined`; let the service decide what a missing row means.
+Queries only, with `db` and the table. Return the row or `undefined`; let the service decide what a missing row means. For lists, take `limit` and `offset` from `pageWindow(query)` (`#shared`): it applies the `PageQuery` defaults, which the static type leaves optional.
 
 ### 5. Write the service
 

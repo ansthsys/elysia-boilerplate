@@ -13,10 +13,10 @@ A frontend gets the API's types either from the backend source through [Eden Tre
 
 `src/client.ts` exports types only, so importing it never pulls server code into a frontend bundle:
 
-| Import                      | Exports                                                                                            |
-| --------------------------- | -------------------------------------------------------------------------------------------------- |
-| `elysia-boilerplate/client` | `App` (the app type for `treaty<App>`) and every type from `./shared`                              |
-| `elysia-boilerplate/shared` | client-safe values and types: `ErrorCode`, `ErrorBody`, `PAGINATION`, `PaginationMeta`, `pageMeta` |
+| Import                      | Exports                                                                                                          |
+| --------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| `elysia-boilerplate/client` | `App` (the app type for `treaty<App>`) and every type from `./shared`                                            |
+| `elysia-boilerplate/shared` | client-safe values and types: `ErrorCode`, `ErrorBody`, `PAGINATION`, `PaginationMeta`, `pageMeta`, `pageWindow` |
 
 Both paths are declared in `package.json#exports`. Tests use the same client bound to the app instance (`test/helpers.ts`), so no server or port is needed.
 
