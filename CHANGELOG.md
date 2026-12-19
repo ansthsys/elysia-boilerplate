@@ -43,6 +43,7 @@ Each release lists the files that changed and links to an upgrade page in `docs/
 - Authenticated WebSocket example that pushes notifications to connected users.
 - Redis cache-aside example for the posts list using Bun's built-in Redis client.
 - Complete example removal recipe, verified by a core-only CI build.
+- Pre-commit hook (husky + lint-staged) that runs Biome on staged files.
 
 ### Changed
 

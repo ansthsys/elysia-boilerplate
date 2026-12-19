@@ -21,6 +21,8 @@ docker compose up -d
 bun run lint && bun run typecheck && bun test && bun run build
 ```
 
+`bun install` also installs a pre-commit hook that formats and lints the staged files ([Git hooks](docs/reference/scripts.md#git-hooks)).
+
 ## Code and docs rules
 
 - Follow the conventions in `docs/` (start at `docs/README.md`) and keep the boilerplate a boilerplate: official libraries used directly, variations documented as recipes.
