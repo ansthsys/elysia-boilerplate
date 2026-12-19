@@ -12,6 +12,7 @@ const MAINTAINER_FILES = [
 	'upgrades',
 	'scripts/codemod-check.ts',
 	'scripts/check-consumers.ts',
+	'scripts/remove-examples.sh',
 	'test/consumers',
 ]
 
