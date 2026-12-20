@@ -1,14 +1,14 @@
 # Upgrade to Elysia 2
 
-This project runs on Elysia 1.4 and is written so the official `@elysia/codemod` does most of the move to Elysia 2. This page is the ordered checklist for this codebase: what the codemod changes, what it leaves, and what to retest. Elysia 2 is a release candidate; the versions below are the ones the maintainer rehearsal last ran against.
+This project runs on Elysia 1.4 and is written so the official `@elysia/codemod` does most of the move to Elysia 2. This page is the ordered checklist for this codebase: what the codemod changes, what it leaves, and what to retest. Elysia 2 is a release candidate. Steps 4–6 were applied on a copy of this codebase with the versions below: `bun run typecheck` reported no errors and `bun test` passed (131 pass, 4 environment skips). The maintainer rehearsal re-runs steps 1–4 on every change and reports drift.
 
-| Step | What                                  | Effort                            |
-| ---- | ------------------------------------- | --------------------------------- |
-| 1–3  | prerequisites, dry run, apply codemod | automatic                         |
-| 4    | dependency changes                    | one command block                 |
-| 5    | TypeBox adapter                       | one file, or a fallback per table |
-| 6    | manual items the codemod leaves       | about ten files                   |
-| 7–8  | retest behavior changes, run checks   | the test suite                    |
+| Step | What                                  | Effort                     |
+| ---- | ------------------------------------- | -------------------------- |
+| 1–3  | prerequisites, dry run, apply codemod | automatic                  |
+| 4    | dependency changes                    | one command block          |
+| 5    | table-derived schemas                 | about six `model.ts` files |
+| 6    | manual items the codemod leaves       | about fifteen files        |
+| 7–8  | retest behavior changes, run checks   | the test suite             |
 
 ## 1. Prerequisites
 
@@ -23,15 +23,15 @@ bunx @elysia/codemod@2.0.0-rc.0 --check
 
 Expected for this codebase:
 
-| Finding                                                   | Count | Kind            |
-| --------------------------------------------------------- | ----- | --------------- |
-| `verb(path, handler, hook)` → `verb(path, hook, handler)` | 35    | automatic       |
-| `NotFoundError` → `NotFound`                              | 19    | automatic       |
-| `{ as: 'global' }` → `'global'`                           | 2     | automatic       |
-| macro `resolve` → `derive`                                | 1     | automatic       |
-| `.ws()` needs `.use(websocket())`                         | 1     | automatic       |
-| `warning[elysia-warn-websocket]`                          | 1     | manual (step 6) |
-| `warning[elysia-warn-file-type]`                          | 1     | manual (step 6) |
+| Finding                                                   | Count | Kind                                 |
+| --------------------------------------------------------- | ----- | ------------------------------------ |
+| `verb(path, handler, hook)` → `verb(path, hook, handler)` | 35    | automatic                            |
+| `NotFoundError` → `NotFound`                              | 19    | automatic                            |
+| `{ as: 'global' }` → `'global'`                           | 2     | automatic; one more by hand (step 6) |
+| macro `resolve` → `derive`                                | 1     | automatic; two more by hand (step 6) |
+| `.ws()` needs `.use(websocket())`                         | 1     | automatic                            |
+| `warning[elysia-warn-websocket]`                          | 1     | manual (step 6)                      |
+| `warning[elysia-warn-file-type]`                          | 1     | manual (step 6)                      |
 
 ## 3. Apply
 
@@ -51,63 +51,84 @@ bun add --exact elysia@2.0.0-rc.10 @elysia/cors@2.0.0-rc.1 @elysia/openapi@2.0.0
 bun add -d --exact @elysia/eden@2.0.0-rc.2
 ```
 
-| Package             | 1.4 line               | 2.x line                              |
-| ------------------- | ---------------------- | ------------------------------------- |
-| `elysia`            | `1.4.x`                | `2.x` (needs `typebox` ≥ 1.3)         |
-| `@elysia/*` plugins | `1.4.x`                | `2.x`                                 |
-| `@sinclair/typebox` | `0.34.x` + `overrides` | removed; `typebox` `1.x`              |
-| `elysia-rate-limit` | `4.6.x`                | `5.x`                                 |
-| `drizzle-typebox`   | `0.3.x`                | no `typebox` 1.x release yet (step 5) |
+| Package             | 1.4 line               | 2.x line                      |
+| ------------------- | ---------------------- | ----------------------------- |
+| `elysia`            | `1.4.x`                | `2.x` (needs `typebox` ≥ 1.3) |
+| `@elysia/*` plugins | `1.4.x`                | `2.x`                         |
+| `@sinclair/typebox` | `0.34.x` + `overrides` | removed; `typebox` `1.x`      |
+| `elysia-rate-limit` | `4.6.x`                | `5.x`                         |
+| `drizzle-typebox`   | `0.3.x`                | removed (step 5)              |
 
 ## 5. TypeBox adapter
 
-`src/infra/db/typebox.ts` is the only file that imports TypeBox directly. Elysia 2's `t` is built on `typebox` 1.x, while `drizzle-typebox` 0.3 still types its output with `@sinclair/typebox` 0.34. The rehearsal shows the result: most typecheck errors are `'query' is of type 'unknown'` and `TObject<{}> is missing ... [Kind]` in `model.ts`, `repository.ts` and `service.ts` of modules with table-derived schemas.
+`drizzle-typebox` has no release for `typebox` 1.x (0.3.3 and its `1.0.0-beta` both peer on `@sinclair/typebox` 0.34). On Elysia 2 it breaks at runtime, not only in types: it builds objects with TypeBox 0.34, so `t.Pick` and `t.Omit` over a table-derived schema return an empty object. Table-derived schemas therefore cannot survive the upgrade as they are.
 
-Before:
+| Option                        | Change                                                                                                      | Status                                                                              |
+| ----------------------------- | ----------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
+| Hand-written schemas (proven) | `bun remove drizzle-typebox`; one `t.Object` per row and body in each `model.ts`; types from `UnwrapSchema` | typecheck and all tests pass on the rc versions above                               |
+| `drizzle-orm/typebox`         | the same factory from `drizzle-orm` 1.0, which peers on `typebox` 1.x                                       | needs the Drizzle 1.0 major upgrade (relations, `drizzle-kit up`); not covered here |
+
+Hand-written schemas in `src/modules/categories/model.ts`. Before:
 
 ```ts
-import { createSchemaFactory } from 'drizzle-typebox'
-import { t } from 'elysia'
-
-export const { createInsertSchema, createSelectSchema, createUpdateSchema } = createSchemaFactory({
-	typeboxInstance: t,
-})
-
-export type { Static, TSchema } from '@sinclair/typebox'
+export const CategoryRow = createSelectSchema(categories)
+export type Category = Static<typeof CategoryRow>
 ```
 
-After, once `drizzle-typebox` publishes a `typebox` 1.x release: the same file with `export type { Static, TSchema } from 'typebox'`. Until then, pick a fallback per table:
+After (`UnwrapSchema` from `elysia`):
 
-| Fallback                            | Change                                                                                                                   |
-| ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
-| Hand-written schemas                | replace `createSelectSchema(posts)` with a `t.Object({...})` that lists the columns                                      |
-| Standard Schema through drizzle-zod | `bun add --exact drizzle-zod zod`, then `createSelectSchema(posts)` from `drizzle-zod`; Elysia 2 accepts Standard Schema |
+```ts
+export const CategoryRow = t.Object({
+	id: t.String({ format: 'uuid' }),
+	name: t.String(),
+	createdAt: t.Date(),
+	updatedAt: t.Date(),
+})
+export type Category = UnwrapSchema<typeof CategoryRow>
+```
+
+- Use `UnwrapSchema` from `elysia`, not TypeBox's `Static`: in `typebox` 1.x, `Static` of `t.Date()` is the input union `string | number | Date`.
+- `src/infra/db/typebox.ts` shrinks to `export type { TSchema } from 'typebox'`.
+- A hand-written schema can drift from its table without a type error; keep the columns in the same order as the table to review them side by side.
 
 ## 6. Manual items
 
-Every item below comes from the rehearsal on this codebase.
+Each fix below was applied on a copy of this codebase after steps 3–5; with all of them, `bun run typecheck` reports no errors and `bun test` passes.
 
-| Where                                  | Change                                                                                                                                                            |
-| -------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `src/http/errors.ts` and its users     | the codemod renames this project's own `NotFoundError` to `NotFound` too. Keep it or rename it back, consistently                                                 |
-| `src/http/plugins/error-handler.ts`    | `InvalidFileType` is no longer exported: delete that branch. Validation details lose `summary`; read `message`                                                    |
-| `src/index.ts` and `src/modules/files` | call `setFileTypeDetector(...)` once at the entry with `file-type`; `fileType()` now returns a boolean, so throw `UnsupportedMediaTypeError` yourself to keep 415 |
-| `src/http/schemas/envelope.ts`         | `TSchema` is no longer exported by `elysia`; import it from `#infra/db/typebox`                                                                                   |
-| `src/http/plugins/auth-guard.ts`       | macro `derive` callbacks need typed parameters; check that `user` reaches route handlers again                                                                    |
-| `model.ts` files                       | `t.Composite([A, B])` becomes `t.Composite(A, B)` (typebox 1.x takes two arguments)                                                                               |
-| `src/modules/realtime/index.ts`        | `ws.data.*` is inlined onto `ws`; `server` can be `undefined`                                                                                                     |
-| `docs/snippets/security-1.ts`          | the scope `'scoped'` is now `'plugin'`                                                                                                                            |
+| Where                                                    | Change                                                                                                                                                                        |
+| -------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `src/http/errors.ts` and 6 files that use it             | the codemod renames the project's own `NotFoundError` to `NotFound`; rename it back. Elysia 2 has its own `NotFound` (the route 404), and every other class ends in `Error`   |
+| `src/http/plugins/rate-limit.ts`                         | the codemod misses `.onError({ as: 'global' }, ...)`; write `.onError('global', ...)`                                                                                         |
+| `docs/snippets/security-1.ts`, `docs/guides/security.md` | the scope `'scoped'` is now `'plugin'`                                                                                                                                        |
+| `src/http/schemas/envelope.ts`                           | `TSchema` is no longer exported by `elysia`: `import type { TSchema } from '#infra/db/typebox'`                                                                               |
+| `model.ts` files, `docs/recipes/new-module.md`           | `t.Composite([A, B])` becomes `t.Composite(A, B)`                                                                                                                             |
+| `src/app.ts`                                             | register a content sniffer once: `setFileTypeDetector(fileTypeFromBlob)` (`file-type`); without it every typed file is rejected                                               |
+| `src/modules/files/index.ts`                             | `fileType()` now returns a boolean: `if (!(await fileType(file, types))) throw new UnsupportedMediaTypeError(...)`                                                            |
+| `src/http/plugins/error-handler.ts`                      | delete the `InvalidFileType` branch (the export is gone); validation issues are `{ path, message }`, so map `error.all.map(({ path, message }) => ({ path, message }))`       |
+| `src/http/plugins/auth-guard.ts`                         | the codemod renames `resolve` to `derive` only in the object macro `auth`; rename it in the `role` and `permission` function macros too, or `user` is untyped on those routes |
+| `src/modules/realtime/index.ts`, `service.ts`            | `ws.data.user` is `ws.user`; the `onStart` `server` is `Server \| undefined`, not `\| null`                                                                                   |
+| `src/http/errors.ts`                                     | `UnprocessableError.field()` emits `path` without the leading `/`, to match Elysia 2 (see step 7)                                                                             |
 
-## 7. Behavior changes to retest
+## 7. Behavior changes
 
-| Change in Elysia 2                                                                | Retest here                                       |
-| --------------------------------------------------------------------------------- | ------------------------------------------------- |
-| a route schema overrides a guard schema; `schema: 'merge'` keeps both             | routes inside `.guard()` blocks                   |
-| a non-`undefined` `afterHandle` value replaces the response and skips later hooks | `test/request-logger.test.ts`                     |
-| the macro `resolve` is now `derive`, run after validation                         | `test/guards.test.ts`, `test/auth-matrix.test.ts` |
-| `abortSignal` is on by default; cancelled requests stop between lifecycle stages  | long uploads in `test/files.test.ts`              |
-| `t.UnionEnum` no longer defaults to its first value                               | query enums such as post `status`                 |
-| production redaction of error messages depends on the error type                  | `test/error-handler.test.ts` in production mode   |
+Seen in the test run (the tests were updated to the new behavior, not weakened):
+
+| Change                                                                                     | Effect on clients                                                                         |
+| ------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------- |
+| validation paths are dotted, without the leading `/`: `/title` → `title`                   | **breaking**: clients that read `details[].path` must drop the `/`                        |
+| a numeric query constraint now reports its path (`?page=0` → `page`), which 1.4 left empty | the 1.4 limitation in [Validation and errors](../guides/validation-and-errors.md) is gone |
+| validation messages are TypeBox 1.x defaults (`must be >= 1`)                              | message texts change; never match on them                                                 |
+| `t.File({ type })` with the wrong content is a 422 `VALIDATION_ERROR`, not a 415           | routes that need 415 call `fileType()` in the handler (the files example does)            |
+| `app.server` is `undefined` before `listen()`, not `null`                                  | none                                                                                      |
+
+Documented by Elysia, not exercised by these tests; retest if your code relies on them:
+
+| Change                                                                            | Retest                          |
+| --------------------------------------------------------------------------------- | ------------------------------- |
+| a route schema overrides a guard schema; `schema: 'merge'` keeps both             | routes inside `.guard()` blocks |
+| a non-`undefined` `afterHandle` value replaces the response and skips later hooks | custom `afterHandle` hooks      |
+| `abortSignal` is on by default; cancelled requests stop between lifecycle stages  | long uploads                    |
+| `t.UnionEnum` no longer defaults to its first value                               | optional enum fields            |
 
 ## 8. Verify
 
@@ -124,5 +145,6 @@ Change the version note in `.agents/skills/elysia-boilerplate/SKILL.md` to Elysi
 ## References
 
 - [Elysia 2.0 announcement](https://elysiajs.com/blog/elysia-20)
+- Elysia 2 skill: [migration](../../.agents/skills/elysiajs/references/migration.md), [validation](../../.agents/skills/elysiajs/references/validation.md), [errors](../../.agents/skills/elysiajs/references/errors.md), [drizzle](../../.agents/skills/elysiajs/references/drizzle.md), [websocket](../../.agents/skills/elysiajs/references/websocket.md), [composition](../../.agents/skills/elysiajs/references/composition.md)
 - [`@elysia/codemod` on npm](https://www.npmjs.com/package/@elysia/codemod)
 - [Upgrading this boilerplate](README.md)
