@@ -51,7 +51,7 @@ The opinions this project takes, why, and how to opt out. Each one is a default,
 ## TypeBox adapter isolation
 
 - **Choice:** `@sinclair/typebox` and `drizzle-typebox` are imported only in `src/infra/db/typebox.ts`; everything else uses `t` from `elysia`.
-- **Why:** Elysia 2 moves to `typebox` 1.x; one file changes instead of every model.
+- **Why:** Elysia 2 moves to `typebox` 1.x, so no model imports a TypeBox generation directly. `drizzle-typebox` has no `typebox` 1.x release yet, so the upgrade still rewrites the table-derived schemas in each `model.ts` ([Upgrade to Elysia 2 → step 5](../upgrading/elysia-v2.md#5-typebox-adapter)).
 - **Opt-out:** import TypeBox where you need it, and accept a wider Elysia 2 upgrade.
 
 ## Codemod-safe style
