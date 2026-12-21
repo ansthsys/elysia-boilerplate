@@ -85,4 +85,103 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: echo "placeholder until issue 4"
+      - uses: oven-sh/setup-bun@v2
+      - run: bun install --frozen-lockfile
+      - run: bun scripts/codemod-check.ts
+
+  consumers:
+    name: consumers
+    if: github.repository == 'ansthsys/elysia-boilerplate'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+      - run: bun install --frozen-lockfile
+      - run: bun scripts/check-consumers.ts
+
+  core-only:
+    name: core-only
+    if: github.repository == 'ansthsys/elysia-boilerplate'
+    runs-on: ubuntu-latest
+    env:
+      NODE_ENV: test
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: app
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+      mailpit:
+        image: axllent/mailpit:v1.35.1
+        ports: ["1025:1025", "8025:8025"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+      - run: bun install --frozen-lockfile
+      - name: Remove every example
+        run: bash scripts/remove-examples.sh
+      - run: bun install
+      - run: cp .env.test.example .env.test
+      - run: bun run lint
+      - run: bun run docs:links
+      - run: bun run typecheck
+      - run: bun test
+      - run: bun run build
+
+  vercel-build:
+    name: vercel-build
+    if: github.repository == 'ansthsys/elysia-boilerplate'
+    runs-on: ubuntu-latest
+    env:
+      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+      VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+      VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+    steps:
+      - name: Skip without a Vercel token
+        if: env.VERCEL_TOKEN == ''
+        run: echo "VERCEL_TOKEN is not set; skipping the Vercel build check"
+      - uses: actions/checkout@v4
+        if: env.VERCEL_TOKEN != ''
+      - uses: oven-sh/setup-bun@v2
+        if: env.VERCEL_TOKEN != ''
+      - name: Build with the Vercel CLI
+        if: env.VERCEL_TOKEN != ''
+        run: bunx vercel@69.5.1 build --yes --token "$VERCEL_TOKEN"
+
+  upgrade-rehearsal:
+    name: upgrade-rehearsal
+    if: github.repository == 'ansthsys/elysia-boilerplate'
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    env:
+      NODE_ENV: test
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: app
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+      mailpit:
+        image: axllent/mailpit:v1.35.1
+        ports: ["1025:1025", "8025:8025"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+      - run: cp .env.test.example .env.test
+      - name: Rehearse the Elysia 2 upgrade
+        run: bash scripts/upgrade-rehearsal.sh 2>&1 | tee upgrade-rehearsal.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: upgrade-rehearsal
+          path: upgrade-rehearsal.log

@@ -9,6 +9,9 @@ concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
 
+env:
+  NODE_ENV: test
+
 jobs:
   lint:
     name: lint
@@ -16,25 +19,116 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: oven-sh/setup-bun@v2
-      - run: if [ -f package.json ]; then bun install --frozen-lockfile && bun run lint; else echo "no package.json yet"; fi
+      - run: bun install --frozen-lockfile
+      - run: bun run lint
+      - run: bun run docs:links
+
   typecheck:
     name: typecheck
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: oven-sh/setup-bun@v2
-      - run: if [ -f package.json ]; then bun install --frozen-lockfile && bun run typecheck; else echo "no package.json yet"; fi
+      - run: bun install --frozen-lockfile
+      - run: bun run typecheck
+
   test:
     name: test
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: app
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+      mailpit:
+        image: axllent/mailpit:v1.35.1
+        ports: ["1025:1025", "8025:8025"]
+      redis:
+        image: redis:8-alpine
+        ports: ["6379:6379"]
     steps:
       - uses: actions/checkout@v4
       - uses: oven-sh/setup-bun@v2
-      - run: if [ -f package.json ]; then bun install --frozen-lockfile && bun test; else echo "no package.json yet"; fi
+      - run: bun install --frozen-lockfile
+      - run: cp .env.test.example .env.test
+      - name: Start S3-compatible server
+        run: |
+          docker run -d --name s3 -p 9000:9000 -e RUSTFS_ACCESS_KEY=minioadmin -e RUSTFS_SECRET_KEY=minioadmin rustfs/rustfs:1.0.7
+          for i in $(seq 1 30); do
+            curl -s -o /dev/null http://localhost:9000 && break
+            sleep 1
+          done
+          AWS_ACCESS_KEY_ID=minioadmin AWS_SECRET_ACCESS_KEY=minioadmin AWS_DEFAULT_REGION=us-east-1 \
+            aws --endpoint-url http://localhost:9000 s3 mb s3://test-bucket
+      - run: bun test
+        env:
+          S3_TEST_ENDPOINT: http://localhost:9000
+
   build:
     name: build
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: oven-sh/setup-bun@v2
-      - run: if [ -f package.json ]; then bun install --frozen-lockfile && bun run build; else echo "no package.json yet"; fi
+      - run: bun install --frozen-lockfile
+      - run: bun run build
+
+  docker:
+    name: docker
+    runs-on: ubuntu-latest
+    env:
+      DATABASE_URL: postgresql://postgres:postgres@db:5432/app
+      APP_URL: https://ci.example.test
+      BETTER_AUTH_SECRET: ci-secret-that-is-at-least-32-characters-long
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate the production compose file
+        run: |
+          cp .env.production.example .env.production
+          docker compose --env-file .env.production -f compose.prod.yml config --quiet
+      - run: docker build -t app:ci .
+      - name: Start PostgreSQL
+        run: |
+          docker network create ci
+          docker run -d --name db --network ci -v pgdata:/var/lib/postgresql/data \
+            -e POSTGRES_PASSWORD=postgres -e POSTGRES_DB=app postgres:17-alpine
+          for i in $(seq 1 30); do
+            docker exec db pg_isready -h 127.0.0.1 -U postgres -d app && break
+            sleep 1
+          done
+      - name: Run migrations
+        run: |
+          docker run --rm --network ci -e DATABASE_URL=$DATABASE_URL -e APP_URL=$APP_URL -e BETTER_AUTH_SECRET=$BETTER_AUTH_SECRET app:ci bun dist/infra/db/migrate.js
+      - name: Smoke test the container
+        run: |
+          docker run -d --name api --network ci -p 3000:3000 -e DATABASE_URL=$DATABASE_URL -e APP_URL=$APP_URL -e BETTER_AUTH_SECRET=$BETTER_AUTH_SECRET app:ci
+          for i in $(seq 1 30); do
+            body=$(curl -fsS http://localhost:3000/health || true)
+            if echo "$body" | grep -q '"database":"ok"'; then
+              echo "$body"
+              echo "health ok"
+              exit 0
+            fi
+            sleep 1
+          done
+          docker logs api
+          exit 1
+      - name: Check database persistence
+        run: |
+          docker exec db psql -U postgres -d app -c "CREATE TABLE persist_check (id int); INSERT INTO persist_check VALUES (1);"
+          docker rm -f db
+          docker run -d --name db --network ci -v pgdata:/var/lib/postgresql/data \
+            -e POSTGRES_PASSWORD=postgres -e POSTGRES_DB=app postgres:17-alpine
+          for i in $(seq 1 30); do
+            docker exec db pg_isready -h 127.0.0.1 -U postgres -d app && break
+            sleep 1
+          done
+          count=$(docker exec db psql -U postgres -d app -tAc "SELECT count(*) FROM persist_check")
+          echo "persisted rows: $count"
+          test "$count" = "1"
