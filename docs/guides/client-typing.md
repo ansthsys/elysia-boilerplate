@@ -77,7 +77,7 @@ cd fe && bunx tsc --noEmit -p .
 `fe/package.json`:
 
 ```json
-"dependencies": { "elysia-boilerplate": "file:../be", "@elysia/eden": "1.4.10", "elysia": "1.4.32" }
+"dependencies": { "elysia-boilerplate": "file:../be", "@elysia/eden": "1.4.10", "elysia": "1.4.34" }
 ```
 
 A git URL (`github:you/your-api`) works the same way. Import as in the workspace setup.
@@ -119,7 +119,7 @@ cd fe && bunx tsc --noEmit -p .
 
 | Rule                                                                 | Why                                                                         |
 | -------------------------------------------------------------------- | --------------------------------------------------------------------------- |
-| One `elysia` version on both sides (`1.4.32`)                        | Two copies produce incompatible types and `any`                             |
+| One `elysia` version on both sides (`1.4.34`)                        | Two copies produce incompatible types and `any`                             |
 | `"moduleResolution": "bundler"` and `"strict": true` in the frontend | Resolves `exports` and the backend's `#` imports; keeps literal types       |
 | `@types/bun` in the frontend's dev dependencies (side by side)       | The backend source uses Bun globals and is type-checked as frontend source  |
 | `credentials: 'include'` in the client's `fetch` options             | Sends the session cookie cross-origin; the origin must be in `CORS_ORIGINS` |
