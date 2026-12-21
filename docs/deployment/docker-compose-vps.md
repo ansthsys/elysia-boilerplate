@@ -60,6 +60,7 @@ Expected: `migrate` exited with code 0, `api` is `healthy`, and `{"data":{"statu
 
 - `docker compose down -v` deletes the `postgres_data` and `storage_data` volumes, and with them every row and upload. Use `down` without `-v`.
 - Without TLS, auth cookies are refused by browsers because `APP_URL` is `https://`.
+- To rehearse the stack on a development machine, add `export COMPOSE_PROJECT_NAME=vps` next to the other two variables. Without it the stack shares the project name and the `postgres_data` volume with the development compose file, so `migrate` fails with `password authentication failed` and the development database container is recreated. Remove the rehearsal with `docker compose down -v` in that shell.
 
 ## TLS with Caddy
 
