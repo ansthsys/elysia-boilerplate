@@ -51,6 +51,7 @@ Each release lists the files that changed and links to an upgrade page in `docs/
 
 ### Changed
 
+- Dependencies updated within Elysia 1.4: Elysia 1.4.34, Better Auth 1.7.31, Nodemailer 10.6.10, pg-boss 12.43.0 and TypeScript 7.1.2.
 - Final documentation review with automated local link checking.
 
 ### Fixed
