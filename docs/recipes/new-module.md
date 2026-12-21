@@ -62,6 +62,8 @@ Add `detail: { tags: ['Bookmarks'] }` to the constructor options so the routes g
 
 Add `.use(bookmarksModule)` right after `.use(authRoutes)`, before the `// Examples: removable` comment, so removing the examples never touches it.
 
+Import it with the folder index spelled out, among the other module imports: `import { bookmarksModule } from '#modules/bookmarks/index'`. The `#*` alias maps to `./src/*.ts`, so `#modules/bookmarks` alone does not resolve.
+
 ### 8. Add permissions if needed
 
 Only when someone other than the owner may act, for example an admin who deletes any bookmark. Owner-only modules need no permission; the ownership check in the service is enough.
