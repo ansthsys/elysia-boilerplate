@@ -6,6 +6,10 @@ Each release lists the files that changed and links to an upgrade page in `docs/
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-21
+
+First stable release. Nothing to migrate; see [Upgrade to 1.0.0](docs/upgrading/1.0.0.md).
+
 ### Added
 
 - Project tooling: Bun, TypeScript, Biome, package imports/exports.
@@ -62,5 +66,3 @@ Each release lists the files that changed and links to an upgrade page in `docs/
 - Typed clients may omit `page` and `perPage` on paginated routes; `pageWindow()` resolves the defaults on the server.
 - `bun run init` removes the README Contributing section, so a new project's `bun run docs:links` and CI lint pass.
 - The `send-mail` worker drains a burst of queued emails in seconds instead of one email per polling cycle.
-
-### Removed
