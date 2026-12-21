@@ -45,6 +45,7 @@ cd my-app
 bun install
 bun run init
 docker compose up -d
+bun run db:migrate
 bun dev
 ```
 
