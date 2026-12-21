@@ -33,6 +33,13 @@ delete pkg.repository
 delete pkg.scripts.init
 await Bun.write('package.json', `${JSON.stringify(pkg, null, '\t')}\n`)
 
+// The section links to CONTRIBUTING.md, which this script just deleted.
+const readme = await Bun.file('README.md').text()
+await Bun.write(
+	'README.md',
+	readme.replace('- [Contributing](#contributing)\n', '').replace(/## Contributing\n[\s\S]*?(?=## License)/, ''),
+)
+
 for (const [example, target] of [
 	['.env.example', '.env'],
 	['.env.test.example', '.env.test'],

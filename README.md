@@ -56,6 +56,7 @@ Prefer the browser? Use the **Use this template** button on GitHub, then clone y
 `bun run init` prepares a template copy:
 
 - removes the maintainer files (contribution guides, issue and PR templates, maintainer workflow, upgrade rules and rehearsal, codemod, consumer typing and core-only checks);
+- removes the Contributing section of this README, which links to a deleted file;
 - sets the package name, resets the version to `0.1.0` and drops the `repository` field and the `init` script;
 - creates `.env` and `.env.test` from the examples when they do not exist;
 - deletes itself.
@@ -68,7 +69,7 @@ cp .env.example .env
 cp .env.test.example .env.test
 ```
 
-Then edit `name` in `package.json`, delete the `init` script entry, and keep `boilerplate.version`.
+Then delete the `## Contributing` section and its contents entry from `README.md`, edit `name` in `package.json`, delete the `init` script entry, and keep `boilerplate.version`.
 
 ## Choose your setup
 

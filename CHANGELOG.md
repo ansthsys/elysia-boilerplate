@@ -60,6 +60,7 @@ Each release lists the files that changed and links to an upgrade page in `docs/
 - Rate-limited requests are logged with status 429 and their error body includes the request id.
 - `bun run init` also removes the maintainer-only consumer typing check.
 - Typed clients may omit `page` and `perPage` on paginated routes; `pageWindow()` resolves the defaults on the server.
+- `bun run init` removes the README Contributing section, so a new project's `bun run docs:links` and CI lint pass.
 - The `send-mail` worker drains a burst of queued emails in seconds instead of one email per polling cycle.
 
 ### Removed
