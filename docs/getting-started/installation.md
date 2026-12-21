@@ -15,10 +15,11 @@ flowchart LR
   A[Template copy] --> B[bun install]
   B --> C[bun run init]
   C --> D[docker compose up -d]
-  D --> E[bun dev]
+  D --> M[bun run db:migrate]
+  M --> E[bun dev]
 ```
 
-`bun run init` removes the maintainer files, renames the package and creates `.env` and `.env.test`. `docker compose up -d` starts the development services.
+`bun run init` removes the maintainer files, renames the package and creates `.env` and `.env.test`. `docker compose up -d` starts the development services and `bun run db:migrate` creates the tables.
 
 ## Prerequisites
 
@@ -110,6 +111,7 @@ bun run init
 
 ```bash
 docker compose up -d
+bun run db:migrate
 bun dev
 ```
 
@@ -128,7 +130,7 @@ bun dev
 docker compose ps
 ```
 
-Expected: `postgres` is `healthy` and `mailpit` is `running`.
+Expected: `postgres` is `healthy` and `mailpit` is `running`. With `bun dev` running, `curl -s localhost:3000/api/posts` answers 200 with an empty list; a 500 means the migrations were not applied.
 
 **Gotchas**
 
