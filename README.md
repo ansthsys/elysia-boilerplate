@@ -5,7 +5,7 @@
 [![elysia](https://img.shields.io/badge/elysia-1.4-blueviolet.svg)](https://elysiajs.com)
 [![bun](https://img.shields.io/badge/bun-%E2%89%A51.3-black.svg)](https://bun.com)
 
-Production-ready Elysia v1 + Bun REST API boilerplate: official libraries used directly, a manual in `docs/`, and variations documented as copy-paste recipes. It is under active construction; progress is tracked in the [roadmap issue](https://github.com/ansthsys/elysia-boilerplate/issues/53).
+Production-ready Elysia v1 + Bun REST API boilerplate: official libraries used directly, a manual in `docs/`, and variations documented as copy-paste recipes.
 
 ## Contents
 
