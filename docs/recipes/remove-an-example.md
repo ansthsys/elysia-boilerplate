@@ -64,11 +64,15 @@ Every example line in a core file sits under a pointer comment (`// Examples: re
 
 1. In `src/app.ts`, remove `.use(filesModule)` and its import.
 2. Delete `src/modules/files/`, `src/infra/db/schema/files.ts` and `src/infra/db/factories/files.ts`.
-3. Remove its export from `src/infra/db/schema/index.ts`, `filesRelations` from `relations.ts`, and the factory re-export from `test/helpers.ts`.
-4. Remove the `file` statement from `src/shared/permissions.ts` if nothing else uses it.
+3. Remove its export from `src/infra/db/schema/index.ts`, `filesRelations` (and the `files` import) from `relations.ts`, and the factory re-export from `test/helpers.ts`.
+4. Remove the `file` statement from `statements` and from the `admin` role in `src/shared/permissions.ts`.
 5. `bun run db:generate --name remove-files` (drops `files`). Stored bytes are not deleted: clean `STORAGE_PATH` or the bucket prefix `files/` yourself.
-6. Delete `test/files.test.ts`, `test/fixtures/files-oversize.ts`, `docs/examples/files.md` and its coverage row.
-7. Remove the admin overview's file counts first if the admin example stays.
+6. Delete `test/files.test.ts`, `test/fixtures/files-oversize.ts`, `docs/examples/files.md` and its coverage row. Delete the line that links to the page in `README.md` and `docs/README.md`, and the sentence "The files example implements upload and download..." in `docs/guides/storage.md`.
+7. If the admin example stays, remove the file counts from its overview:
+   - `src/modules/admin/service.ts`: drop `FileService.stats()` from `overview()` and the `#modules/files/service` import;
+   - `src/modules/admin/model.ts`: drop the `files` property of `AdminOverview`;
+   - `test/admin.test.ts`: drop the `createFile` call and the two `files` assertions;
+   - `docs/examples/admin.md`: drop `files: { total, totalBytes }` from the overview response.
 
 ### Admin
 
