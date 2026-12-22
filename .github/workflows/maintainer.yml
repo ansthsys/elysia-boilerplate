@@ -180,7 +180,7 @@ jobs:
       - run: cp .env.test.example .env.test
       - name: Rehearse the Elysia 2 upgrade
         run: bash scripts/upgrade-rehearsal.sh 2>&1 | tee upgrade-rehearsal.log
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: upgrade-rehearsal
