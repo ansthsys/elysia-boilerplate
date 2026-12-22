@@ -6,6 +6,10 @@ Each release lists the files that changed and links to an upgrade page in `docs/
 
 ## [Unreleased]
 
+### Fixed
+
+- Dependabot now uses the `bun` ecosystem, so dependency updates work with `bun.lock` (#134).
+
 ## [1.0.0] - 2026-12-21
 
 First stable release. Nothing to migrate; see [Upgrade to 1.0.0](docs/upgrading/1.0.0.md).
